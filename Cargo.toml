@@ -1,0 +1,32 @@
+[workspace]
+members = [
+    "crates/synchord-protocol",
+    "crates/agentd",
+    "crates/synchord-test-client",
+    "crates/synchord-platform",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+version = "1.0.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[workspace.dependencies]
+base64 = "0.22.1"
+# `rc` as every test build already has it: agentd's dev-dependency on the ACP
+# SDK turns it on there, so code serializing an `Arc<str>` passed the tests and
+# clippy and failed only the release build.
+serde = { version = "1.0.219", features = ["derive", "rc"] }
+serde_json = "1.0.143"
+thiserror = "2.0.16"
+ts-rs = { version = "12.0.1", features = ["serde-json-impl"] }
+tokio = { version = "1.47.1", features = ["io-std", "io-util", "macros", "process", "rt-multi-thread", "sync", "time"] }
+uuid = { version = "1.18.0", features = ["v4", "serde"] }

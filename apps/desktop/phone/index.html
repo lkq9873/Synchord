@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="phone-html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The status bar takes the page's own background, light or dark. It is
+         opaque (no apple-mobile-web-app-status-bar-style): drawn under it,
+         a Home Screen app's header is blurred by iOS 26's edge effect. -->
+    <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Synchord" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <title>Synchord</title>
+  </head>
+  <body class="phone-body">
+    <div id="root"></div>
+    <script type="module" src="../src/phone/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,982 @@
+{
+  "claude": {
+    "revision": "dbe8354d2fc8",
+    "base": "https://github.com/lkq9873/Synchord/releases/download/companions-claude-dbe8354d2fc8/",
+    "files": [
+      {
+        "name": "claude-idle-enter.webm",
+        "bytes": 539206,
+        "sha256": "3d3fc3891ab91339977cee647eabd835bc3a6dbb421f9f038bb63a48655d385a"
+      },
+      {
+        "name": "claude-idle-hold.webm",
+        "bytes": 1342769,
+        "sha256": "2c2068c04ff9ad1fa0706de2deef26b210bebc6698b16f7c88bcc6fc2990c822"
+      },
+      {
+        "name": "claude-idle-exit.webm",
+        "bytes": 385505,
+        "sha256": "c64ea9f971157d566a492b22b2cb490e1a7b6e1176577bf1a670540481d49017"
+      },
+      {
+        "name": "claude-thinking-enter.webm",
+        "bytes": 1030797,
+        "sha256": "5a7f6a1485750259ba461b0cc7eab94a42fa03e64af7ea329a8ff61371185e75"
+      },
+      {
+        "name": "claude-thinking-hold.webm",
+        "bytes": 469665,
+        "sha256": "a49a0181a3d9721fe5214b7e7072b246746607ecdc68c616b2976c7bce9bee85"
+      },
+      {
+        "name": "claude-thinking-exit.webm",
+        "bytes": 769064,
+        "sha256": "cd54e65406bc9684807d1aec31ec282a71d67f73f2e2aab8b823d9d4bcb34ac7"
+      },
+      {
+        "name": "claude-working-enter.webm",
+        "bytes": 791558,
+        "sha256": "3a998534ed17815cfe99c7f319a6e5456ff72f9ee714c2c15ab162d29ec369e3"
+      },
+      {
+        "name": "claude-working-hold.webm",
+        "bytes": 818716,
+        "sha256": "fbbc20cf109a825a893c3040e6835654461a03043f1795695f67f36699a97f3e"
+      },
+      {
+        "name": "claude-working-exit.webm",
+        "bytes": 816100,
+        "sha256": "4ddf5b96c6d195da899f33b83438091102cc59a093e54d3252587a023610b22d"
+      },
+      {
+        "name": "claude-approval-enter.webm",
+        "bytes": 574551,
+        "sha256": "5ef571ba3ea872c9c3410b25be1a83a1532c8a223bf330ff054026d807876124"
+      },
+      {
+        "name": "claude-approval-hold.webm",
+        "bytes": 984818,
+        "sha256": "f8c33c88a64346fc6d51b8f13e906658c7ec5ef475b81af402cd6bdc22553aa4"
+      },
+      {
+        "name": "claude-approval-exit.webm",
+        "bytes": 868982,
+        "sha256": "4fc04a13989dd1dec839168fcc6629b6ec7df2962d2507bc53761b22b653d4ba"
+      },
+      {
+        "name": "claude-wave.webm",
+        "bytes": 2493285,
+        "sha256": "3a7c14849c12eb31a64f14ce3434fcdc780ad9b00a3241b07610606c7aeebfa7"
+      },
+      {
+        "name": "claude-completed.webm",
+        "bytes": 2362364,
+        "sha256": "f2739de94a3fc46f64edd2c9a2560a689093c61ccf8ef88133f87b8ef361aa11"
+      },
+      {
+        "name": "claude-error.webm",
+        "bytes": 2214873,
+        "sha256": "b808e532e080a9a8b4142bf695991a2b2fae78275c14d8fb2ab454c34fefff36"
+      },
+      {
+        "name": "claude-talk.webm",
+        "bytes": 2219436,
+        "sha256": "e70a1c3fa03d22f3936574ee3ac47846bf5babe77b440f3e01c64cac7e3d3112"
+      },
+      {
+        "name": "claude-poke.webm",
+        "bytes": 2345546,
+        "sha256": "9512feda6de0d72b072cd41559d6c35580c280e519762b2852c7913c965c72f9"
+      },
+      {
+        "name": "claude-catch.webm",
+        "bytes": 2651746,
+        "sha256": "39196faacfb171b2468049e6b93c37a4f1501b485fe71ade52f776578b4d2e0b"
+      },
+      {
+        "name": "claude-land.webm",
+        "bytes": 2378395,
+        "sha256": "12f6d1b94af5ec12412d0e7edf81f4f794235556762669c53ced50e36a441ae9"
+      },
+      {
+        "name": "claude-stretch.webm",
+        "bytes": 3357947,
+        "sha256": "0e185b3d005a2b7d3871efaef424ac4a2c1427d84d1af910769e8303dc6a517a"
+      },
+      {
+        "name": "claude-wake.webm",
+        "bytes": 2744774,
+        "sha256": "6d6f8b021e8efa20fb0eb6c65df2d0114154d7e102e5798e8a31462eec94cc8c"
+      },
+      {
+        "name": "claude-walk-left-enter.webm",
+        "bytes": 851089,
+        "sha256": "b28eb31d883e144cef7c23e54716f7bb2a715f91ad08439014c6ae912a46f7ef"
+      },
+      {
+        "name": "claude-walk-left-hold.webm",
+        "bytes": 1359108,
+        "sha256": "a1cb4cf5581656336d89f7d2eb3ef2f2687552adc9f8d7fd7dd4f8b28a57856f"
+      },
+      {
+        "name": "claude-walk-left-exit.webm",
+        "bytes": 1281168,
+        "sha256": "bbfa8f64eb17a09baacc122a7249125f2b80beb0ff2419fadda266d84d521e7e"
+      },
+      {
+        "name": "claude-walk-right-enter.webm",
+        "bytes": 992335,
+        "sha256": "67e8cf2f2539ce25e583b178e03f5d7146bb7b78fa38a1ee47051d3f36ff0dc2"
+      },
+      {
+        "name": "claude-walk-right-hold.webm",
+        "bytes": 1593044,
+        "sha256": "3c1cfff008ad079ef7f427035d5485628a9733869aa740245d34fdeab40891a3"
+      },
+      {
+        "name": "claude-walk-right-exit.webm",
+        "bytes": 998807,
+        "sha256": "85cfa31f4a562e8b89aafd298bde26ef747e7a4d5083cdc666d21f06078e3cf6"
+      },
+      {
+        "name": "claude-lifted-enter.webm",
+        "bytes": 1418994,
+        "sha256": "a21bead091dcb39f18c9bbbedc7be0fb17e3fafb151480bd0b0577097f2d9a55"
+      },
+      {
+        "name": "claude-lifted-hold.webm",
+        "bytes": 1205030,
+        "sha256": "470db8e5f24c8299521388d9a214e04dc77ef6346a1e16f50759ad93b1580af4"
+      },
+      {
+        "name": "claude-lifted-exit.webm",
+        "bytes": 900581,
+        "sha256": "fcb03523472e6c25d762be288885689f67edeafdf3395b1fa1a70965b972a7f4"
+      },
+      {
+        "name": "claude-doze-enter.webm",
+        "bytes": 703246,
+        "sha256": "d1fc57a766cdcc244bf0a28b56b33a59aa6b291a6979b7170a1ce8c6ded92b19"
+      },
+      {
+        "name": "claude-doze-hold.webm",
+        "bytes": 1021048,
+        "sha256": "5187a3157747171a4e8d304ef68627be92a5f0141ca4748ea38d9f38d59da796"
+      },
+      {
+        "name": "claude-doze-exit.webm",
+        "bytes": 826543,
+        "sha256": "de9c4a40191efc822a5472dd57bf4e7129df68a47cd2ab2c78de0c49061da09d"
+      },
+      {
+        "name": "claude-agent-enter.webm",
+        "bytes": 105205,
+        "sha256": "ff1ba7e9db6014db050b41e3f3ed76cf364f22f5035845ea01b9b1777fc681a7"
+      },
+      {
+        "name": "claude-agent-hold.webm",
+        "bytes": 4143112,
+        "sha256": "173420394aacd8e973e2439f6224a30b008abe1dedbd06d88e2fb305c72000f5"
+      },
+      {
+        "name": "claude-agent-exit.webm",
+        "bytes": 109274,
+        "sha256": "52ed575b95a87dcacbd5a5a75d208404462b1d6941358c77253ff69725863c97"
+      },
+      {
+        "name": "claude-transform.webm",
+        "bytes": 3140090,
+        "sha256": "53f9f42b1a5703d9b66759443aa4e8734db27f327e9b203de4def7256502f6a2"
+      },
+      {
+        "name": "claude-revert.webm",
+        "bytes": 3391225,
+        "sha256": "d1534b0d1e5b8b00839c4960cb4366bc652a1b67a494e4fd9631726e8736cc1d"
+      }
+    ]
+  },
+  "gemini": {
+    "revision": "5c4b5e063b94",
+    "base": "https://github.com/lkq9873/Synchord/releases/download/companions-gemini-5c4b5e063b94/",
+    "files": [
+      {
+        "name": "gemini-idle-enter.webm",
+        "bytes": 712558,
+        "sha256": "6621129c74809802488a7ead60acfc56542b7f9b00cda2fc6c399d66ab5ff0ef"
+      },
+      {
+        "name": "gemini-idle-hold.webm",
+        "bytes": 2188877,
+        "sha256": "e76cd5d8730d85719c60d4e1daa6cda47160da126e9c3a2544b3405fd5384729"
+      },
+      {
+        "name": "gemini-idle-exit.webm",
+        "bytes": 632714,
+        "sha256": "deffe6372ddda15e5aa58782d3278e2ef7bf18398daec88f320d83ac23001621"
+      },
+      {
+        "name": "gemini-thinking-enter.webm",
+        "bytes": 876151,
+        "sha256": "b297082bd4589c7abcaa5aefda8c04be82d4126d9a098826604f7c0cfc89a40e"
+      },
+      {
+        "name": "gemini-thinking-hold.webm",
+        "bytes": 1157094,
+        "sha256": "6718b6c08688221b490ebc0102c2aa7c1ba13a920517be44496a55b21297c814"
+      },
+      {
+        "name": "gemini-thinking-exit.webm",
+        "bytes": 1081867,
+        "sha256": "be20c27b7b0790809ac150bd15e701a7cfd9493a8fb2304d0366b53a28b4408a"
+      },
+      {
+        "name": "gemini-working-enter.webm",
+        "bytes": 1078118,
+        "sha256": "22ebf7f09fa369ae42d63a39f0b54c1c771fab495082ef2a62b4327fea3f2c13"
+      },
+      {
+        "name": "gemini-working-hold.webm",
+        "bytes": 809787,
+        "sha256": "06f4789fff0b8ae27c402a609b83b1b472986692e0d10f2e6c95e40109ca3168"
+      },
+      {
+        "name": "gemini-working-exit.webm",
+        "bytes": 1331656,
+        "sha256": "38ca4c6c337a18b036044b3f53a65b400b0756a577a999392c580391b8393122"
+      },
+      {
+        "name": "gemini-approval-enter.webm",
+        "bytes": 806112,
+        "sha256": "d205976a08413e69a265e6176661d4e38840f8354e395c0aaa46e1eddcc1a4de"
+      },
+      {
+        "name": "gemini-approval-hold.webm",
+        "bytes": 1947306,
+        "sha256": "40592cdc5511bcdd91cf14a9d6e9d59a1ad40f84d01fcb1c805819a6ff48fa15"
+      },
+      {
+        "name": "gemini-approval-exit.webm",
+        "bytes": 1864936,
+        "sha256": "c705e43115720e288ed505f0436a64285ae4c11f4277f134b07c23ba9a5bba71"
+      },
+      {
+        "name": "gemini-wave.webm",
+        "bytes": 3317583,
+        "sha256": "748213407b96863e41f98035231a2d1e14181031ff72738c1e8a3807faa1ec7b"
+      },
+      {
+        "name": "gemini-completed.webm",
+        "bytes": 2896684,
+        "sha256": "d4d8b814921afe8e31e5daf644c8191b7e72c9f2c920a5cd61250bf33e31db28"
+      },
+      {
+        "name": "gemini-error.webm",
+        "bytes": 3436554,
+        "sha256": "73849f61dc5060c21ceaec27b8bfe9d1325bd6eaa30961be15083fafde3ee25c"
+      },
+      {
+        "name": "gemini-talk.webm",
+        "bytes": 3341200,
+        "sha256": "ea0254184b8325030dd05a451976a3f5e741f61bfbe20c08bc1e83d50f1b5f0c"
+      },
+      {
+        "name": "gemini-poke.webm",
+        "bytes": 3294785,
+        "sha256": "f590c4da604ca656c4aa9615bd9e9439bb60bdb988f3fa4e9207cebc8c338c9f"
+      },
+      {
+        "name": "gemini-catch.webm",
+        "bytes": 3244019,
+        "sha256": "2ea56dd21f17b0a0db78310653b27a7303f46670a29e1c7304e84f5d46718f0f"
+      },
+      {
+        "name": "gemini-land.webm",
+        "bytes": 3476561,
+        "sha256": "47dc8728f70b79f33c67508b5da758618d39fce23fe8ed4394df1e9468034f38"
+      },
+      {
+        "name": "gemini-stretch.webm",
+        "bytes": 3734895,
+        "sha256": "082101592b3b553c02eafbfd996bff6c3e374c1a16a11f714e4a0196517c5e1d"
+      },
+      {
+        "name": "gemini-wake.webm",
+        "bytes": 3270751,
+        "sha256": "492f117bfeb68be49202d96fc7e6bcfa4cb39b46f6841f5f37aa0d0ab85b052b"
+      },
+      {
+        "name": "gemini-walk-left-enter.webm",
+        "bytes": 1348440,
+        "sha256": "ba0eee5a0f04ace4274d62573130485dc5c6bd51517e459b9849eb49a6e14b60"
+      },
+      {
+        "name": "gemini-walk-left-hold.webm",
+        "bytes": 2377461,
+        "sha256": "21b762b5d71547282f835ab1c34d17adff4f94c228c6d0412a97c53f6e3b2dac"
+      },
+      {
+        "name": "gemini-walk-left-exit.webm",
+        "bytes": 1615319,
+        "sha256": "e6cf65c060e0841f4521f3d31cc5c73707a502afa177d5b3af08743b4c3986be"
+      },
+      {
+        "name": "gemini-walk-right-enter.webm",
+        "bytes": 1353086,
+        "sha256": "33b600d3ec663cd4389d04d45570403303dc4590bd60d6257b29511c8b7343e8"
+      },
+      {
+        "name": "gemini-walk-right-hold.webm",
+        "bytes": 2330190,
+        "sha256": "5e4aa3e91d1c63b8befb73a544fc4727cbdd5941065a930ac7ad00b07a75b5b5"
+      },
+      {
+        "name": "gemini-walk-right-exit.webm",
+        "bytes": 1444045,
+        "sha256": "72f175bf032a0a88948daeb0ce53e5a1bdfba8d73cd33879be95b89e9b638edd"
+      },
+      {
+        "name": "gemini-lifted-enter.webm",
+        "bytes": 1133934,
+        "sha256": "98753f47f91f0bfd11f4c0ec4a08f9fba2a0025b0cc63340832fa08e70c83d9e"
+      },
+      {
+        "name": "gemini-lifted-hold.webm",
+        "bytes": 1750563,
+        "sha256": "bbe4e0d93d6bd8735200918f8b59168b9c186a647be66610755bea529572794e"
+      },
+      {
+        "name": "gemini-lifted-exit.webm",
+        "bytes": 2193034,
+        "sha256": "c1e61fbeac2aca76489b403325391d59c4bff186a6e23447d74be0c9842ea626"
+      },
+      {
+        "name": "gemini-doze-enter.webm",
+        "bytes": 832068,
+        "sha256": "76b8d7012f0d3d83e97209b70c50f7c9aad9902c425fa7c439a198e830264544"
+      },
+      {
+        "name": "gemini-doze-hold.webm",
+        "bytes": 935678,
+        "sha256": "21081ff1f744cc423826a557e5059c3ee59d24ff579cab2deff06af4824b45d2"
+      },
+      {
+        "name": "gemini-doze-exit.webm",
+        "bytes": 1509423,
+        "sha256": "9c50d2195fb89c93fb04e9b050775cd789e55a8fe56a7a8db720d11e25f88195"
+      },
+      {
+        "name": "gemini-agent-enter.webm",
+        "bytes": 67481,
+        "sha256": "9c7d05d1c69c2365626e41ad0a22071f7c17fd8bce2b7c05a56c8312feb7fedf"
+      },
+      {
+        "name": "gemini-agent-hold.webm",
+        "bytes": 2617336,
+        "sha256": "d0942888fd5039f96c060492fd1c1291050165379785af2341e0fe808aae95d5"
+      },
+      {
+        "name": "gemini-agent-exit.webm",
+        "bytes": 120448,
+        "sha256": "0386bcb5fea4dd2fa0e7ae5215133ebc6dc1d4e8974bf6f04274a16822b7b453"
+      },
+      {
+        "name": "gemini-transform.webm",
+        "bytes": 3354901,
+        "sha256": "e9898873c281a64205c393cdef1d5c0a36c9fc16fd437774efe3f3322fe3c67f"
+      },
+      {
+        "name": "gemini-revert.webm",
+        "bytes": 2684943,
+        "sha256": "b8b6db6a584be7098eff2b9ea78d4a4b66c69445a243f63e2894e340fa00975b"
+      }
+    ]
+  },
+  "gpt": {
+    "revision": "41918214e292",
+    "base": "https://github.com/lkq9873/Synchord/releases/download/companions-gpt-41918214e292/",
+    "files": [
+      {
+        "name": "gpt-idle-enter.webm",
+        "bytes": 1382607,
+        "sha256": "9c6a36917a5a8e2e0af2e3820f829c4ef87af7853a8d01763e0e9bdaffda2010"
+      },
+      {
+        "name": "gpt-idle-hold.webm",
+        "bytes": 1832265,
+        "sha256": "90b2d7511e27791bcde565d37c553449a32947e4e7f0606a7df9a8ce2408507f"
+      },
+      {
+        "name": "gpt-idle-exit.webm",
+        "bytes": 1537489,
+        "sha256": "28a5a29c245a9564c4100aa2f9a546cdcdf5a429a0e8923e81b9b7cf85c70c8c"
+      },
+      {
+        "name": "gpt-thinking-enter.webm",
+        "bytes": 1284865,
+        "sha256": "a6196c8adde7c61a73eac8bd4bfa626df4a6f425236b597d500628688cede328"
+      },
+      {
+        "name": "gpt-thinking-hold.webm",
+        "bytes": 1085958,
+        "sha256": "036df363a80e352ae16a9aa31b6d340926f2fc923bd4e7c06b8344d9757f86cd"
+      },
+      {
+        "name": "gpt-thinking-exit.webm",
+        "bytes": 1324069,
+        "sha256": "efa48c11dc821787a455c170c68bc4eb2681059281bbddaaaac80ed9396c43f8"
+      },
+      {
+        "name": "gpt-working-enter.webm",
+        "bytes": 803194,
+        "sha256": "73f00b1801f21a0a0fdce09c5bc898bd2d4baa22f84349178d1ffe8db4ecd4cc"
+      },
+      {
+        "name": "gpt-working-hold.webm",
+        "bytes": 1725306,
+        "sha256": "a8786a8767a5e1219bd338597f66b4c2555c0bff9d3794c9613e4ec60a5da4b1"
+      },
+      {
+        "name": "gpt-working-exit.webm",
+        "bytes": 1328663,
+        "sha256": "cf3ddc3ad8db2835de05241c57b0636802cd7637bb8699bbec3ee8788d011e50"
+      },
+      {
+        "name": "gpt-approval-enter.webm",
+        "bytes": 1233465,
+        "sha256": "ab8faeb74be237df40441cf7c13426f0ba1ec4578968ef977d4f0e57796f7cf6"
+      },
+      {
+        "name": "gpt-approval-hold.webm",
+        "bytes": 2708488,
+        "sha256": "c43a9e40e9274759b19c0c391b2170e9fbe75c4c1e513ce0f6bc2aaff9d0eb53"
+      },
+      {
+        "name": "gpt-approval-exit.webm",
+        "bytes": 1398239,
+        "sha256": "df64bb1de2c69cc9ce27f346e3cd104b8011a8ce96c7406c40c08d75d792f0dd"
+      },
+      {
+        "name": "gpt-wave.webm",
+        "bytes": 3997198,
+        "sha256": "5f11eb854d2d11bb002dc122cd24778d23837ab43744ffd2b9e64054ce225de9"
+      },
+      {
+        "name": "gpt-completed.webm",
+        "bytes": 4004842,
+        "sha256": "d9d2ab79425e69e5111e793caed4e63336ca212e102433af51282dfdf8854088"
+      },
+      {
+        "name": "gpt-error.webm",
+        "bytes": 3160408,
+        "sha256": "58518c3cb87e070ba5fd9579297a196440e0c72e11fbe2e9db7753b0a36c2ec7"
+      },
+      {
+        "name": "gpt-talk.webm",
+        "bytes": 3598569,
+        "sha256": "f74ff0d24f50bfa392f7f8ff23ce92a5bc37ec3c5df5981aa10941bda26191ab"
+      },
+      {
+        "name": "gpt-poke.webm",
+        "bytes": 4102292,
+        "sha256": "5dea829feaf24dbb71b5d67aac254c40c2eac56df7c214644babfd082bf19802"
+      },
+      {
+        "name": "gpt-catch.webm",
+        "bytes": 4053490,
+        "sha256": "af68a23c4f1ecab39e93e7ccc10304959aa49d10ae0227d9f9b8e0a8c68f012c"
+      },
+      {
+        "name": "gpt-land.webm",
+        "bytes": 4360719,
+        "sha256": "7508b9f3dc11a370fbee367df2de34b65f9319f39f1cf326ba3209e517bd0cef"
+      },
+      {
+        "name": "gpt-stretch.webm",
+        "bytes": 4375258,
+        "sha256": "395bc979992a59750b752c36f400098beb279e0461a3e467f13044414459c937"
+      },
+      {
+        "name": "gpt-wake.webm",
+        "bytes": 3812956,
+        "sha256": "0727ff6efcbf5b10e0471054595409bd245a5164d13365f77534e40bd4c88317"
+      },
+      {
+        "name": "gpt-walk-left-enter.webm",
+        "bytes": 1583839,
+        "sha256": "87f90288fb71fa04208a2f17acb8a31d9f856be2c94be4bb23c08b16ea5e1ea8"
+      },
+      {
+        "name": "gpt-walk-left-hold.webm",
+        "bytes": 1897764,
+        "sha256": "75dd55fdc50d3ae9fb21c96fb60fd6f26e201284e128eceb488da8f27a2d080e"
+      },
+      {
+        "name": "gpt-walk-left-exit.webm",
+        "bytes": 1592916,
+        "sha256": "ef4f441c509f01dcf8e2b1f4a8abc908fe810b52d1aa6919abf07a170e71e30d"
+      },
+      {
+        "name": "gpt-walk-right-enter.webm",
+        "bytes": 1685060,
+        "sha256": "8db9c976e6997b5e763b68c3f3e50b7d340081a757ad80ade30827963bb97bd8"
+      },
+      {
+        "name": "gpt-walk-right-hold.webm",
+        "bytes": 1813197,
+        "sha256": "121ab56649eede20594d483e94f3209acd44a08102cb5c497cfbf2fed7eb3270"
+      },
+      {
+        "name": "gpt-walk-right-exit.webm",
+        "bytes": 1792960,
+        "sha256": "75dabdbe7e531eabdb80b86faf110a1deaa9f09cabe259240f6ccb37d61e03ca"
+      },
+      {
+        "name": "gpt-lifted-enter.webm",
+        "bytes": 426349,
+        "sha256": "fda1c55f5cdd8ac00a956e1e7f7d9530e7e4bda836955dd76a5f7e945919dfd6"
+      },
+      {
+        "name": "gpt-lifted-hold.webm",
+        "bytes": 1784538,
+        "sha256": "bed2f3521bfce2461becaec93d75270b5383113cb58ebdf226e064321b55ad74"
+      },
+      {
+        "name": "gpt-lifted-exit.webm",
+        "bytes": 3460396,
+        "sha256": "a2af68ea3324e7caf4b612c003d7e533a54ad5792fcdc56150f811fc45a548ca"
+      },
+      {
+        "name": "gpt-doze-enter.webm",
+        "bytes": 900525,
+        "sha256": "74276ca444134ac72767127afdc972ebef567b1ad63cf9baa448d5f180651b8e"
+      },
+      {
+        "name": "gpt-doze-hold.webm",
+        "bytes": 1435085,
+        "sha256": "bbdfb234f04454cd09169e6fd044bfc644e1c7e057a182399aa37a994e3ce5af"
+      },
+      {
+        "name": "gpt-doze-exit.webm",
+        "bytes": 1446536,
+        "sha256": "62a45028841fdd840533fdf2abaffb3105b58011d37b0ffbde5e32f7a2e31ea8"
+      },
+      {
+        "name": "gpt-agent-enter.webm",
+        "bytes": 76203,
+        "sha256": "bcfb06a57e69f2789203bdd0faeddb2f3ce47eedd4b37d660da20aeef2b2de2b"
+      },
+      {
+        "name": "gpt-agent-hold.webm",
+        "bytes": 2799278,
+        "sha256": "26af6ca91d6a9285cef8df174d05de527d60845298ba933417a537c3238bf0cc"
+      },
+      {
+        "name": "gpt-agent-exit.webm",
+        "bytes": 75892,
+        "sha256": "cc193a52393595fac7bcb4dfcafeb83c61f508a48383f55fa8b835adf9f9dd3b"
+      },
+      {
+        "name": "gpt-transform.webm",
+        "bytes": 4269111,
+        "sha256": "2861dda4f008203fc766bd0d5492238dd90dd02455377409016752e20246f1a1"
+      },
+      {
+        "name": "gpt-revert.webm",
+        "bytes": 3407466,
+        "sha256": "0080d82880ad8df5c3f51eae51600d030810b09ac147cf21f869c883e4d6b5d4"
+      }
+    ]
+  },
+  "grok": {
+    "revision": "db2d930ccd01",
+    "base": "https://github.com/lkq9873/Synchord/releases/download/companions-grok-db2d930ccd01/",
+    "files": [
+      {
+        "name": "grok-idle-enter.webm",
+        "bytes": 994506,
+        "sha256": "8240b5a9473579c4026aebad268bd0ee837b38ad3f20df67c77845655f2dbc6f"
+      },
+      {
+        "name": "grok-idle-hold.webm",
+        "bytes": 1745989,
+        "sha256": "7a71d67b1c2b60083f13023dc57950374a348d5a7e0a0e8db05811eb858fb1ad"
+      },
+      {
+        "name": "grok-idle-exit.webm",
+        "bytes": 333401,
+        "sha256": "e90f043d3b0380e3ff7a07e03fb2596a1f028590717eef35ffc3f3abaf6c81d1"
+      },
+      {
+        "name": "grok-thinking-enter.webm",
+        "bytes": 867539,
+        "sha256": "9b86be82f41a7e530e8b419b06bfd72d1501726d153d8e18c9bb901abd7c76dd"
+      },
+      {
+        "name": "grok-thinking-hold.webm",
+        "bytes": 787781,
+        "sha256": "3d4d2d51e1f6b06fae6048913eddad1191fa35e29a270e022e098766bf17500a"
+      },
+      {
+        "name": "grok-thinking-exit.webm",
+        "bytes": 900693,
+        "sha256": "68d4498bd03b72305413d6da186cb52a148f4ba4dec66c14885f312950ba8255"
+      },
+      {
+        "name": "grok-working-enter.webm",
+        "bytes": 1619005,
+        "sha256": "1cf58211091e25b065e4e8239f34c8b51fd1e410569c5ce944b62f6782e2fa07"
+      },
+      {
+        "name": "grok-working-hold.webm",
+        "bytes": 965518,
+        "sha256": "0cdb510c4d97857a1908fe9f3964b861f34df0d5d19106d9325e2cdf31536fc5"
+      },
+      {
+        "name": "grok-working-exit.webm",
+        "bytes": 739638,
+        "sha256": "a5c73c080043c19be87f6bca62e054c3c4d36b7492162edeb29805087e5d4104"
+      },
+      {
+        "name": "grok-approval-enter.webm",
+        "bytes": 625633,
+        "sha256": "e4981e5b85ac2fa04b7118fb560359009c2e07ec3d2df8dc9571ccf8cc4bfe77"
+      },
+      {
+        "name": "grok-approval-hold.webm",
+        "bytes": 1861469,
+        "sha256": "17c7ef726ded98ca90fb93ff0a8d739fbac25f790fd7df2615a7ff3cd3c34937"
+      },
+      {
+        "name": "grok-approval-exit.webm",
+        "bytes": 1008945,
+        "sha256": "c333073837cbcf4b83f95adf67d230c7cc16f4890789d7de00ec6665ae965890"
+      },
+      {
+        "name": "grok-wave.webm",
+        "bytes": 2913767,
+        "sha256": "327bf30fdecbb5a796c24b84fff689735e9ecf5a94666d4e8ba4da5da3ce08cf"
+      },
+      {
+        "name": "grok-completed.webm",
+        "bytes": 3020523,
+        "sha256": "84fd347c1cf10cab995a3cffbd5d05e700a5e430fb72652c82efd5747e6696d1"
+      },
+      {
+        "name": "grok-error.webm",
+        "bytes": 2565277,
+        "sha256": "093ae9977eb9bcfb24deabe557f0df6677278520de2e705386095146d36ef700"
+      },
+      {
+        "name": "grok-talk.webm",
+        "bytes": 2586814,
+        "sha256": "0e5b39bed2f9ec7a9b6c9843067020b453057cfd80a6ef1effb38d58cb584b57"
+      },
+      {
+        "name": "grok-poke.webm",
+        "bytes": 2501337,
+        "sha256": "6b8a10455fcc14ff386c323e285a2c6042e2d51d840e0d9dcb68fdce0ce50ab3"
+      },
+      {
+        "name": "grok-catch.webm",
+        "bytes": 2712979,
+        "sha256": "fe5175467eb43a3e388b594b265554a34bf3b491ffe888dd2c07734daecfdb71"
+      },
+      {
+        "name": "grok-land.webm",
+        "bytes": 3149356,
+        "sha256": "ec34a7f58a53e9a16a026309f3e8a6403ced7d80c4db2dd89f73588a2cca328c"
+      },
+      {
+        "name": "grok-stretch.webm",
+        "bytes": 3531232,
+        "sha256": "63845ee76394f9b85a3452abf068a359f043489a8c2dd09912167eb838790ef8"
+      },
+      {
+        "name": "grok-wake.webm",
+        "bytes": 2551202,
+        "sha256": "d4f5de7ec596d920a8de4325a83de41d74b49febb7ee4bc7e93e114562f54607"
+      },
+      {
+        "name": "grok-walk-left-enter.webm",
+        "bytes": 1372776,
+        "sha256": "0f0c347ea18adb064d106e3b4d048b8ea7c898f4fd431b70933a8d27f8203057"
+      },
+      {
+        "name": "grok-walk-left-hold.webm",
+        "bytes": 1285700,
+        "sha256": "fb8128afd81be60714105c51c1f16f4c15ecf82697ea45d631e5dd0e6a810492"
+      },
+      {
+        "name": "grok-walk-left-exit.webm",
+        "bytes": 1334764,
+        "sha256": "7ce248469e545b300bc2f275fc7ccab596b9eaa48428cae6f88f5a4d3994a34d"
+      },
+      {
+        "name": "grok-walk-right-enter.webm",
+        "bytes": 1309289,
+        "sha256": "9111a4d8e1bc8eded1164434e9dde5d9d98b2a4e092f1eeedff8dccf59f94d1d"
+      },
+      {
+        "name": "grok-walk-right-hold.webm",
+        "bytes": 1313005,
+        "sha256": "1e5826dfebca8f92e84d78c3193c742ce15667a551557d86f5015e5c587fc0f2"
+      },
+      {
+        "name": "grok-walk-right-exit.webm",
+        "bytes": 1484416,
+        "sha256": "b9f65b995f86977c7ae2aecb46c56df4890c889001a5ea804e71ba08c845691d"
+      },
+      {
+        "name": "grok-lifted-enter.webm",
+        "bytes": 1346786,
+        "sha256": "959877339899395272164365fbe93d40d54dcdd1e4da9bf54ea31346a928d010"
+      },
+      {
+        "name": "grok-lifted-hold.webm",
+        "bytes": 1879303,
+        "sha256": "41227244993fc3b262d8e6d4981fb8e1b4e96abc4f3f4c47b373066522ec42a6"
+      },
+      {
+        "name": "grok-lifted-exit.webm",
+        "bytes": 916529,
+        "sha256": "81cfc7ddd821a6965cb92adc2635a9102220c84f29bfbda8abe73945e9aa9e6e"
+      },
+      {
+        "name": "grok-doze-enter.webm",
+        "bytes": 1333473,
+        "sha256": "fa687af7a051c9a4af96d00c0f01f88d7a0b61e2b7732865c4eff56615e5a746"
+      },
+      {
+        "name": "grok-doze-hold.webm",
+        "bytes": 780658,
+        "sha256": "88a7b218d95eab9f53d0981b5cc5205cb472c0fae4d9b6bca02fa36b0f545f49"
+      },
+      {
+        "name": "grok-doze-exit.webm",
+        "bytes": 1049233,
+        "sha256": "d4ab7ee0f3276d22cb0dc847248e80794602973bf4326c7783309d80825bc0ab"
+      },
+      {
+        "name": "grok-agent-enter.webm",
+        "bytes": 72841,
+        "sha256": "dc6d28bb9d10ddbf30a62cc22235f988e65f134cc2679a2b18bc512e338bfd6c"
+      },
+      {
+        "name": "grok-agent-hold.webm",
+        "bytes": 2045428,
+        "sha256": "cbf71fdacbf51e681bac9a5fe044cce365713482f7ab1803bf211322288c6c4f"
+      },
+      {
+        "name": "grok-agent-exit.webm",
+        "bytes": 187387,
+        "sha256": "01da683fdfb4d879a9f66f680ab8f529918ea0f776c83184b5fc7d61fd4bb0ea"
+      },
+      {
+        "name": "grok-transform.webm",
+        "bytes": 2915297,
+        "sha256": "f92debce5767e36d0522c808060fe158cba9aff6eea95b86e84bcbfeb92cda4a"
+      },
+      {
+        "name": "grok-revert.webm",
+        "bytes": 2536533,
+        "sha256": "acfbd291bd425df436e79769c6eb7acc23a801ba8fbc99db4be5cacd8da867be"
+      }
+    ]
+  },
+  "muse": {
+    "revision": "5ef9257ad5a4",
+    "base": "https://github.com/lkq9873/Synchord/releases/download/companions-muse-5ef9257ad5a4/",
+    "files": [
+      {
+        "name": "muse-idle-enter.webm",
+        "bytes": 1455319,
+        "sha256": "97902d421a8e6177afba3453c5b85c37d7649d70780d761b20985d459b5b0e1b"
+      },
+      {
+        "name": "muse-idle-hold.webm",
+        "bytes": 1280613,
+        "sha256": "84482d06315a50c86527bcff829061b13ceffbc4d64423c6d69b13b0629e649a"
+      },
+      {
+        "name": "muse-idle-exit.webm",
+        "bytes": 93028,
+        "sha256": "243ac17233390708a183ffb3d5dafd5cd81259d99599acd96811463a6be1fcd9"
+      },
+      {
+        "name": "muse-thinking-enter.webm",
+        "bytes": 978968,
+        "sha256": "49d37c67924505934d841f85d59c9722fc382a2e344b0c1573556a21418da64e"
+      },
+      {
+        "name": "muse-thinking-hold.webm",
+        "bytes": 740380,
+        "sha256": "0a51c51d0b9a7bb1c95425b0d5da5e75117fe4c94b6c710190701b866a0b0973"
+      },
+      {
+        "name": "muse-thinking-exit.webm",
+        "bytes": 953480,
+        "sha256": "7fea07fafe7b2ad22df6370973567c0a35f52a6fe6cf10c55a124decc01a3ee2"
+      },
+      {
+        "name": "muse-working-enter.webm",
+        "bytes": 1476729,
+        "sha256": "d3b10aff0aee945f6c2db6610bd7f25d6d56260b25dd5769e5e1140937520a68"
+      },
+      {
+        "name": "muse-working-hold.webm",
+        "bytes": 775973,
+        "sha256": "70d6e87108002605002ac139e3a24c013544bb5265250abe35d0f8a614b2d615"
+      },
+      {
+        "name": "muse-working-exit.webm",
+        "bytes": 593701,
+        "sha256": "c95b97f676f80160f0f332f988a0c4781bdff3b3da3d2750b21dee8c7f65a428"
+      },
+      {
+        "name": "muse-approval-enter.webm",
+        "bytes": 985122,
+        "sha256": "ce386eb647a4357dead2d104ce8bd3d123c191640917832dbc7883b576aaa346"
+      },
+      {
+        "name": "muse-approval-hold.webm",
+        "bytes": 1989513,
+        "sha256": "d4f4838be6c267f07437c81b261d77094ac3168caa62702a75b87f5643fdb03f"
+      },
+      {
+        "name": "muse-approval-exit.webm",
+        "bytes": 1371736,
+        "sha256": "01baef9899733230d8bc381fdce591b3f5d7c78527b505b88e15d9564113a8ad"
+      },
+      {
+        "name": "muse-wave.webm",
+        "bytes": 3023435,
+        "sha256": "2d2a00ba07aff2fb20de45d1301ed36d50858052a8d182554e1e76c6b0cc70fa"
+      },
+      {
+        "name": "muse-completed.webm",
+        "bytes": 2843917,
+        "sha256": "859044e21700fc8bdd41655b47e0a05e375fc0e9e6379f06df734018c71b97c6"
+      },
+      {
+        "name": "muse-error.webm",
+        "bytes": 1812784,
+        "sha256": "e76107a9014f1639c795b177fa57dd6a94998d58dc5aea3c191a57007a479028"
+      },
+      {
+        "name": "muse-talk.webm",
+        "bytes": 2916819,
+        "sha256": "b92e61ec523a1a7f2620846ef3864e4edfdae1f8bc740b5b3a8d5064a3d5e7ba"
+      },
+      {
+        "name": "muse-poke.webm",
+        "bytes": 2689870,
+        "sha256": "62a04232eace73adcfb09614e90721f9c70bec3b3969743d857a79de323c3cf3"
+      },
+      {
+        "name": "muse-catch.webm",
+        "bytes": 2923071,
+        "sha256": "2bd55628dcba5e7a640364072d527fb54727a1e226f3f7b96a883d3173c3eafe"
+      },
+      {
+        "name": "muse-land.webm",
+        "bytes": 3016280,
+        "sha256": "41cccfe4725ab8607bed49a558d630858475581b0a230757c7d1d850808934ca"
+      },
+      {
+        "name": "muse-stretch.webm",
+        "bytes": 3476521,
+        "sha256": "4b2b3979ca3ce63be7ceba9407cf02cfce5489a63f6d811bdf84bead8734a377"
+      },
+      {
+        "name": "muse-wake.webm",
+        "bytes": 2742303,
+        "sha256": "2e4c3a097efa3a4980ceba8408db44355febcc93d12bc9e2cc7d53f348450777"
+      },
+      {
+        "name": "muse-walk-left-enter.webm",
+        "bytes": 1428541,
+        "sha256": "daf155cd49f825db54d001ac4bf0d8923b560604c1f60adbc8e66fae6dd8ce1a"
+      },
+      {
+        "name": "muse-walk-left-hold.webm",
+        "bytes": 2034367,
+        "sha256": "a6bdc2510c478e20c3c7a3b30142f364d99cf405869ba5ef0651f19578b2ee3e"
+      },
+      {
+        "name": "muse-walk-left-exit.webm",
+        "bytes": 977828,
+        "sha256": "41de6e8783e6da78c4ca12491b52f50b8fca391751d244e38d007596751a1adf"
+      },
+      {
+        "name": "muse-walk-right-enter.webm",
+        "bytes": 1738362,
+        "sha256": "0f2d2c27317f956ec5aa7391c5ea341a2090dd142a28875f8e1795c97ab1f702"
+      },
+      {
+        "name": "muse-walk-right-hold.webm",
+        "bytes": 1611846,
+        "sha256": "6a23b3c7a3e0d15bf126319e9c52a5e7c8644212ce0618722350e95d9e6b7647"
+      },
+      {
+        "name": "muse-walk-right-exit.webm",
+        "bytes": 1299788,
+        "sha256": "41af9c15a8099e60b2c9d9bc800ba7107f15ed428026f06b47b720d54ddda20f"
+      },
+      {
+        "name": "muse-lifted-enter.webm",
+        "bytes": 1688939,
+        "sha256": "1b4cb655fb9214743b6b58e34ddbedc99da405752d043ee1bdfedcc140dfa335"
+      },
+      {
+        "name": "muse-lifted-hold.webm",
+        "bytes": 1640109,
+        "sha256": "58c4479265b479ff168c904b5d641d9a489807810be466b1968347c85d0b763f"
+      },
+      {
+        "name": "muse-lifted-exit.webm",
+        "bytes": 1594574,
+        "sha256": "886f75014efee93c7c166fc9330b422b85d6902256cdf3421b8e4cf411048f40"
+      },
+      {
+        "name": "muse-doze-enter.webm",
+        "bytes": 1100681,
+        "sha256": "3a66655f5c884098d873aa9b6e1375efddff7dc3136df4ebd767a976b4db6176"
+      },
+      {
+        "name": "muse-doze-hold.webm",
+        "bytes": 1019365,
+        "sha256": "92a065927a09cad8fe75099c071486b72cfe8809ca5e863a371c5a96daa99eed"
+      },
+      {
+        "name": "muse-doze-exit.webm",
+        "bytes": 1004152,
+        "sha256": "5c7baf9d8bac963f60d95a7afc8aaf7dc074e48be5cb57b39dcd1fd97bd30322"
+      },
+      {
+        "name": "muse-agent-enter.webm",
+        "bytes": 70780,
+        "sha256": "44e73cbcdbcb2a552100bf681fd749301ad099c06b4c75eea816d9631227b94c"
+      },
+      {
+        "name": "muse-agent-hold.webm",
+        "bytes": 2558888,
+        "sha256": "3f259f55e33a05ba8da70dddedca22d068cae7b10b195fc18978c7ec8850ab62"
+      },
+      {
+        "name": "muse-agent-exit.webm",
+        "bytes": 158050,
+        "sha256": "4aeb4c4f939ff8285c31e0688303565b068d37755bcb750aff13ce3b66d6954c"
+      },
+      {
+        "name": "muse-transform.webm",
+        "bytes": 2814713,
+        "sha256": "30c299ff72f65cbfa93c86c96001743daf4314dc3d5f5cabfc9364fa02edd681"
+      },
+      {
+        "name": "muse-revert.webm",
+        "bytes": 3625961,
+        "sha256": "b1bf5a56344dd2e59bad73f0be074560e9d84770ec12ca479c7253b102c008bd"
+      }
+    ]
+  }
+}

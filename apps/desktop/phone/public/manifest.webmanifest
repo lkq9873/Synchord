@@ -1,0 +1,17 @@
+{
+  "id": "/phone/",
+  "name": "Synchord",
+  "short_name": "Synchord",
+  "description": "Your Synchord conversations, from your phone.",
+  "start_url": "/phone/",
+  "scope": "/phone/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#091c1c",
+  "theme_color": "#091c1c",
+  "icons": [
+    { "src": "/phone/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/phone/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/phone/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

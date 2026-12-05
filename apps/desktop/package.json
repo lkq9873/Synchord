@@ -1,0 +1,46 @@
+{
+  "name": "synchord-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Windows-first multi-agent workbench for Codex, Claude Code, Antigravity, Grok Build and Muse Code.",
+  "author": "Synchord",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "build:electron": "vite build --config vite.electron.config.ts --mode main && vite build --config vite.electron.config.ts --mode preload.workbench && vite build --config vite.electron.config.ts --mode preload.companion",
+    "typecheck:electron": "tsc -p tsconfig.electron.json",
+    "electron": "npm run build && npm run build:electron && electron .",
+    "package:electron": "npm run build && npm run build:electron && electron-builder --dir",
+    "package:electron:installer": "npm run build && npm run build:electron && electron-builder",
+    "verify:package": "node scripts/package-manifest.mjs verify"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/xterm": "6.0.0",
+    "highlight.js": "11.12.0",
+    "katex": "0.16.47",
+    "mermaid": "^11.16.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.6",
+    "@types/node": "24.13.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.1.0",
+    "electron": "44.4.1",
+    "electron-builder": "26.15.3",
+    "jsdom": "^30.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.2.2",
+    "vitest": "4.1.11"
+  }
+}

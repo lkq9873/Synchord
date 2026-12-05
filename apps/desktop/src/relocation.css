@@ -1,0 +1,67 @@
+/* Moving a conversation between the main checkout and a worktree, and a
+   worktree archived and restored. */
+
+.session-move-dialog { width: min(600px, calc(100vw - 48px)); }
+.move-route { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; gap: 8px; }
+.move-end { display: grid; align-content: start; gap: 3px; min-width: 0; padding: 11px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-panel); }
+.move-end > span { color: var(--text-muted); font-size: var(--fs-caption); }
+.move-end strong { font-size: var(--fs-small); font-weight: 600; overflow-wrap: anywhere; }
+.move-end small { overflow: hidden; color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-caption); text-overflow: ellipsis; white-space: nowrap; }
+.move-end small.plain { font-family: var(--font-ui); white-space: normal; }
+.move-arrow { display: grid; place-items: center; color: var(--text-muted); }
+.move-block { display: grid; gap: 6px; margin-top: 16px; }
+.move-block > strong { font-size: var(--fs-small); font-weight: 600; }
+.move-block ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.move-block li { display: flex; justify-content: space-between; gap: 12px; min-width: 0; font-size: var(--fs-small); }
+.move-block li code { overflow: hidden; font-family: var(--font-mono); font-size: var(--code-font-size, 12px); text-overflow: ellipsis; white-space: nowrap; }
+.move-block li em { flex: none; color: var(--text-muted); font-style: normal; }
+.move-block li.is-more { justify-content: flex-start; }
+.move-block small, .move-block p { margin: 0; color: var(--text-secondary); font-size: var(--fs-small); line-height: 1.6; }
+.move-block ul.plain li { display: list-item; margin-left: 16px; color: var(--text-secondary); list-style: disc; }
+.move-blocked > strong, .move-blocked ul.plain li { color: var(--danger); }
+.move-ignored { display: grid; gap: 4px; margin: 4px 0 0; padding: 0; border: 0; }
+.move-ignored legend { margin-bottom: 4px; padding: 0; color: var(--text-secondary); font-size: var(--fs-small); }
+.move-ignored label { display: flex; align-items: center; gap: 8px; font-size: var(--fs-small); }
+.move-ignored input { accent-color: var(--accent-strong); }
+.move-ignored code { font-family: var(--font-mono); font-size: var(--code-font-size, 12px); }
+.move-warn { margin-top: 16px; padding: 10px 12px; border-radius: var(--radius-md); background: color-mix(in srgb, var(--warning) 10%, transparent); color: var(--text-primary); font-size: var(--fs-small); line-height: 1.6; }
+.move-warn strong { display: block; margin-bottom: 2px; }
+.move-failure { margin: 14px 0 0; color: var(--danger); font-size: var(--fs-small); line-height: 1.6; overflow-wrap: anywhere; }
+.move-phase { margin-right: auto; color: var(--text-secondary); font-size: var(--fs-small); }
+
+/* Where the composer was: a move not finished, or a worktree archived since. */
+.move-notice { display: grid; gap: 8px; box-sizing: border-box; width: calc(100% - 2 * var(--conversation-inset, 24px)); max-width: var(--conversation-measure, 768px); margin: var(--rs-2, 8px) auto var(--rs-3, 16px); padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); background: var(--bg-panel-raised); font-size: var(--fs-small); }
+.move-notice strong { font-size: var(--fs-ui); font-weight: 600; }
+.move-notice p { margin: 0; color: var(--text-secondary); line-height: 1.6; }
+.move-notice pre { margin: 0; padding: 8px 10px; border-radius: var(--radius-md); background: var(--bg-panel); color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--fs-caption); white-space: pre-wrap; overflow-wrap: anywhere; }
+.move-notice > div { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* The Worktrees dialog: Archive beside Merge and Remove, and what was archived. */
+.worktree-row { grid-template-columns: minmax(0, 1fr) repeat(4, auto); }
+/* Git's refusal under a worktree it would not read, across the row. */
+.worktree-row > .worktree-distrust { grid-column: 1 / -1; }
+.worktree-group-label { display: block; margin: 12px 0 4px; color: var(--text-muted); font-size: var(--fs-caption); font-weight: 600; }
+.worktree-row.is-archived > button:first-child { cursor: default; }
+.worktree-row.is-archived strong { color: var(--text-secondary); }
+.worktree-notice { color: var(--text-secondary); font-size: var(--fs-small); }
+.worktree-archive-ignored { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; }
+.worktree-archive-ignored legend { margin-bottom: 4px; padding: 0; color: var(--text-secondary); }
+.worktree-archive-ignored label { display: flex; align-items: center; gap: 8px; }
+.worktree-archive-ignored input { accent-color: var(--accent-strong); }
+.worktree-archive-discard label small { margin-left: auto; color: var(--text-muted); }
+.worktree-archive-discard > small { color: var(--text-secondary); line-height: 1.55; }
+.move-release-words { padding: 8px 10px; border-radius: var(--radius-md); background: color-mix(in srgb, var(--warning) 10%, transparent); color: var(--text-primary) !important; }
+.worktree-review ul.blocked { margin: 0; padding-left: 18px; color: var(--danger); }
+
+/* Where the conversation in view can move, in place of its row menu's items:
+   as narrow as the sidebar the menu opens from. */
+.move-choices { display: grid; align-content: start; width: 208px; }
+.session-menu-panel .move-choices > button.move-back { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-weight: 550; }
+.move-back svg { flex: none; transform: rotate(180deg); color: var(--text-muted); }
+.move-now { padding: 2px 8px 6px; color: var(--text-muted); font-size: var(--fs-caption); line-height: 1.45; overflow-wrap: anywhere; }
+.session-menu-panel .move-choices > button.place-choice { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start; }
+.move-choices > button.place-choice:disabled { cursor: default; opacity: .6; }
+.move-choices > button.place-choice:disabled:hover { background: transparent; }
+.place-choice svg { margin-top: 2px; color: var(--text-muted); }
+.place-choice strong { display: block; font-size: var(--fs-small); font-weight: 500; overflow-wrap: anywhere; }
+.place-choice small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-caption); line-height: 1.45; }

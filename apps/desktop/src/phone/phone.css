@@ -1,0 +1,261 @@
+/*
+ * The phone page. It reuses the workbench's stylesheets for
+ * the conversation itself, so these rules undo the workbench's window-sized
+ * shell and lay the page out for a phone held upright: one column, the
+ * system's safe areas, a composer at the bottom, touch-sized controls.
+ */
+html.phone-html {
+  --ui-font-size: 15px;
+  --code-font-size: 13px;
+  --phone-gutter: 16px;
+  /* Measured once the composer is there (keyboard.ts); the keyboard's height while it is up. */
+  --phone-composer-height: calc(64px + env(safe-area-inset-bottom));
+  --phone-keyboard: 0px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+html.phone-html, html.phone-html body, html.phone-html #root {
+  width: 100%; min-width: 0; height: auto; min-height: 100%;
+}
+html.phone-html body { overflow: auto; overscroll-behavior-y: contain; background: var(--bg-app); }
+
+.phone-app {
+  display: flex; flex-direction: column; min-height: 100dvh;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  color: var(--text-primary); font-family: var(--font-ui); font-size: var(--fs-ui);
+}
+.phone-splash { background: var(--bg-app); }
+/* Over the status bar, as tall as it, only where the page is drawn under it
+   (a Home Screen icon added before the page asked for an opaque one): a
+   fixed box with a colour there keeps iOS 26's edge blur off the header. */
+.phone-status-cover { position: fixed; top: 0; right: 0; left: 0; z-index: 30; height: env(safe-area-inset-top); background: var(--bg-app); }
+.phone-muted { color: var(--text-muted); font-size: var(--fs-small); line-height: 1.5; }
+.phone-centered { padding: 48px var(--phone-gutter); text-align: center; }
+.phone-wide { width: 100%; min-height: 44px; }
+.phone-notice, .phone-hint {
+  margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius-md);
+  color: var(--text-secondary); background: var(--bg-panel-raised); line-height: 1.5;
+}
+.phone-error { margin: 8px 0; color: var(--danger); line-height: 1.5; }
+.phone-error p { margin: 0 0 8px; }
+
+/* The bar at the top: the page's name and its one control. */
+.phone-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: calc(env(safe-area-inset-top) + 8px) var(--phone-gutter) 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-app) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.phone-header h1 { flex: 1; margin: 0; font-size: var(--fs-title); font-weight: 750; }
+.phone-icon-button {
+  display: grid; place-items: center; width: 40px; height: 40px; margin: -6px; padding: 0;
+  border: 0; border-radius: 50%; color: var(--text-secondary); background: transparent;
+}
+.phone-icon-button:active { background: var(--bg-hover); }
+.phone-back svg { transform: rotate(180deg); }
+.phone-connection {
+  margin: 0; padding: 8px var(--phone-gutter);
+  color: var(--text-secondary); background: var(--bg-panel); font-size: var(--fs-small);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Pairing. */
+.phone-pairing {
+  display: flex; flex-direction: column; gap: 12px;
+  width: min(100%, 440px); margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 40px) var(--phone-gutter) calc(env(safe-area-inset-bottom) + 24px);
+}
+.phone-pairing-mark { width: 64px; height: 64px; border-radius: 15px; }
+.phone-pairing h1 { margin: 4px 0 0; font-size: var(--fs-display); }
+.phone-pairing form { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.phone-field { display: flex; flex-direction: column; gap: 6px; }
+.phone-field > span { color: var(--text-secondary); font-size: var(--fs-small); font-weight: 650; }
+.phone-field input, .phone-field textarea, .phone-field select {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  color: var(--text-primary); background: var(--bg-input);
+  font: inherit; font-size: 16px; /* iOS zooms into smaller fields */
+}
+.phone-code-input { font-family: var(--font-mono) !important; letter-spacing: 0.08em; text-transform: uppercase; }
+.phone-paste { align-self: flex-start; min-height: 36px; margin-top: -6px; }
+/* Safari handing the code to the Home Screen app: the steps, and the code. */
+.phone-steps { display: grid; gap: 8px; margin: 0; padding-left: 22px; color: var(--text-primary); line-height: 1.5; }
+.phone-carried { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-panel); }
+.phone-carried code { font-family: var(--font-mono); font-size: 18px; font-weight: 650; letter-spacing: 0.06em; }
+.phone-language { margin-top: 8px; }
+
+/* The list of conversations. */
+.phone-list { flex: 1; padding: 8px 0 calc(env(safe-area-inset-bottom) + 16px); }
+.phone-waiting {
+  display: flex; align-items: center; gap: 8px; width: calc(100% - 2 * var(--phone-gutter));
+  margin: 4px var(--phone-gutter) 8px; padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--warning, #f5b84b) 45%, transparent); border-radius: var(--radius-md);
+  color: var(--text-primary); background: color-mix(in srgb, var(--warning, #f5b84b) 12%, var(--bg-panel));
+  font: inherit; font-weight: 650; text-align: left;
+}
+/* The desktop's workflows still under way, above the conversations. */
+.phone-workflows { margin: 4px var(--phone-gutter) 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-panel); }
+.phone-workflows h2 { margin: 0; padding: 12px 14px 0; font-size: var(--fs-body); font-weight: 650; }
+.phone-workflows > p { margin: 4px 14px 10px; }
+.phone-workflows ul { margin: 0; padding: 0; list-style: none; }
+.phone-workflows li { border-top: 1px solid var(--border-subtle); }
+.phone-workflows li > .phone-error { margin: 0 14px 10px; }
+.phone-workflow { display: flex; align-items: center; gap: 10px; padding: 0 14px 0 0; }
+.phone-workflow-open {
+  display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; min-height: 56px; justify-content: center;
+  padding: 8px 0 8px 14px; border: 0; color: inherit; background: transparent; font: inherit; text-align: left;
+}
+.phone-workflow-open:active:not(:disabled) { background: var(--bg-hover); }
+.phone-workflow-open strong { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.phone-workflow-open small { overflow: hidden; color: var(--text-muted); font-size: var(--fs-small); text-overflow: ellipsis; white-space: nowrap; }
+.phone-workflow .button { min-height: 36px; }
+.phone-sessions { margin: 0; padding: 0; list-style: none; }
+.phone-session {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  width: 100%; min-height: 64px; padding: 10px var(--phone-gutter);
+  border: 0; border-bottom: 1px solid var(--border-subtle);
+  color: inherit; background: transparent; font: inherit; text-align: left;
+}
+.phone-session:active { background: var(--bg-hover); }
+.phone-session-text, .phone-session-side { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.phone-session-text strong { overflow: hidden; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.phone-session-text small, .phone-session-side small { overflow: hidden; color: var(--text-muted); font-size: var(--fs-small); text-overflow: ellipsis; white-space: nowrap; }
+.phone-session-side { align-items: flex-end; }
+.phone-status { font-size: var(--fs-small); font-weight: 650; color: var(--text-muted); white-space: nowrap; }
+.phone-status.working { color: var(--rs-run, var(--accent)); }
+.phone-status.waiting { color: var(--warning, #f5b84b); }
+
+/* One conversation. */
+.phone-session-heading { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.phone-session-heading strong { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.phone-session-heading small { overflow: hidden; color: var(--text-muted); font-size: var(--fs-small); text-overflow: ellipsis; white-space: nowrap; }
+.phone-conversation {
+  flex: 1; min-width: 0;
+  padding: 16px var(--phone-gutter) calc(var(--phone-composer-height) + var(--phone-keyboard) + 16px);
+}
+/* The transcript wears the workbench's class, so the desktop's transcript
+   rules (scoped to it) apply here as they are; not the shell's own grid. */
+.phone-transcript.workbench-shell { display: block; width: auto; height: auto; background: none; }
+.phone-transcript { --conversation-measure: 100%; --conversation-inset: 0px; }
+.phone-transcript .turn-group { max-width: none; }
+.phone-transcript .message-body { overflow-wrap: anywhere; }
+.phone-transcript pre, .phone-transcript table { max-width: 100%; overflow-x: auto; }
+.phone-transcript img { max-width: 100%; height: auto; }
+/* No hover on a phone. The prompt's row (Copy) never showed and only held a
+   gap open under the bubble -- a long press selects its words instead; the
+   reply's Copy shows, since its row takes the room anyway. */
+.phone-transcript .user-message .message-actions { display: none; }
+.phone-transcript .message-actions { opacity: 1; }
+.phone-transcript .message.user-message { margin-bottom: 14px; }
+.phone-transcript .turn-group + .turn-group { margin-top: 24px; }
+
+/* Waiting approvals and questions, at the end of the conversation. */
+.phone-pending {
+  display: flex; flex-direction: column; gap: 10px;
+  margin: 16px 0 0; padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--warning, #f5b84b) 40%, var(--border-subtle)); border-radius: var(--radius-lg, 12px);
+  background: var(--bg-panel);
+}
+/* The desktop's kicker is tracked for capitals; these are a sentence. */
+.phone-pending .kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--warning, #f5b84b); font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.01em; }
+.phone-pending-title { margin: 0; font-size: var(--fs-body); line-height: 1.45; overflow-wrap: anywhere; }
+/* Choices one under another, the whole width: a thumb's targets. */
+.phone-actions { display: flex; flex-direction: column; gap: 8px; }
+.phone-actions .button { width: 100%; min-height: 44px; }
+
+/* Background work. */
+/* A conversation's subagents (the desktop's SubagentsPanel), read-only, under its tasks. */
+.phone-subagents { margin: 16px 0 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-panel); }
+.phone-subagents summary { padding: 12px 14px; font-weight: 650; }
+.phone-subagents .subagents { height: auto; padding: 0 14px 12px; overflow: visible; }
+.phone-tasks { margin: 16px 0 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-panel); }
+.phone-tasks summary { padding: 12px 14px; font-weight: 650; }
+.phone-tasks > p { margin: 0 14px 12px; }
+.phone-tasks ul { margin: 0; padding: 0 0 6px; list-style: none; }
+.phone-tasks li { padding: 8px 14px; border-top: 1px solid var(--border-subtle); }
+.phone-task-heading { display: flex; align-items: center; gap: 10px; }
+.phone-tasks li span { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.phone-tasks li strong { overflow-wrap: anywhere; font-weight: 600; }
+.phone-tasks li small { color: var(--text-muted); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.phone-tasks .task-message-row input { height: 44px; font-size: 16px; }
+.phone-tasks .task-message-row .button { min-height: 44px; }
+.phone-tasks .task-message [role="alert"] { color: var(--danger); }
+
+/* The composer, at the bottom of the screen, or on top of the keyboard. */
+.phone-composer {
+  position: fixed; right: 0; bottom: var(--phone-keyboard); left: 0; z-index: 10;
+  padding: 8px calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px);
+  border-top: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-app) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html.phone-keyboard-open .phone-composer { padding-bottom: 8px; }
+.phone-composer.read-only p { margin: 4px 4px; color: var(--text-muted); font-size: var(--fs-small); line-height: 1.5; }
+.phone-composer > p { margin: 0 4px 6px; }
+.phone-composer form { display: flex; align-items: flex-end; gap: 8px; }
+.phone-composer textarea {
+  flex: 1; min-height: 44px; max-height: 40vh; padding: 10px 14px; resize: none;
+  border: 1px solid var(--border-strong); border-radius: 22px;
+  color: var(--text-primary); background: var(--bg-input);
+  font: inherit; font-size: 16px; line-height: 1.4;
+}
+.phone-round-button {
+  display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; color: var(--accent-ink); background: var(--accent);
+}
+.phone-round-button.stop { color: var(--danger); background: var(--danger-soft); }
+.phone-round-button.attach { color: var(--text-secondary); background: var(--bg-panel-raised); }
+/* The conversation's model and effort over the box: small, and the way into its sheet. */
+.phone-settings-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; margin: 0 0 6px 4px; padding: 0 10px;
+  border: 1px solid var(--border-subtle); border-radius: 14px; color: var(--text-secondary); background: var(--bg-panel);
+  font: inherit; font-size: var(--fs-small);
+}
+.phone-settings-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Photos waiting to go with the next message. */
+.phone-photos { display: flex; gap: 10px; margin: 0 0 8px; padding: 6px 4px 0; overflow-x: auto; list-style: none; }
+.phone-photos li { position: relative; flex: none; }
+.phone-photos img { display: block; width: 64px; height: 64px; border-radius: var(--radius-md); object-fit: cover; }
+.phone-photos button {
+  position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0;
+  border: 0; border-radius: 50%; color: #fff; background: rgba(0, 0, 0, 0.65);
+}
+/* A mode without approvals, confirmed as on the desktop. */
+.phone-acknowledge { display: flex; align-items: flex-start; gap: 10px; color: var(--text-primary); line-height: 1.5; }
+.phone-acknowledge input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; }
+.phone-round-button:disabled { opacity: 0.4; }
+
+/* Settings: a sheet from the bottom. */
+.phone-sheet-backdrop { align-items: flex-end; padding: 0; }
+.phone-sheet {
+  display: flex; flex-direction: column; gap: 14px;
+  width: 100%; max-height: 92dvh; overflow: auto;
+  padding: 20px var(--phone-gutter) calc(env(safe-area-inset-bottom) + 16px);
+  border-radius: 18px 18px 0 0; background: var(--bg-panel); box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+}
+.phone-sheet h2 { margin: 0; font-size: var(--fs-title); }
+.phone-sheet h3 { margin: 0 0 8px; font-size: var(--fs-ui); color: var(--text-secondary); }
+.phone-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+.phone-facts dt { color: var(--text-muted); }
+.phone-facts dd { margin: 0; overflow-wrap: anywhere; }
+.phone-sheet-section { padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+.phone-sheet-section > .phone-muted { margin: 4px 0 10px; }
+/* A switch as the phone's own settings have it: words, then the switch. */
+.phone-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.phone-switch input {
+  position: relative; flex: none; width: 51px; height: 31px; margin: 0;
+  border-radius: 16px; background: var(--border-strong); appearance: none; -webkit-appearance: none;
+  transition: background-color 160ms ease;
+}
+.phone-switch input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px;
+  border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); transition: transform 160ms ease;
+}
+.phone-switch input:checked { background: var(--success, #34c759); }
+.phone-switch input:checked::after { transform: translateX(20px); }
+.phone-switch input:disabled { opacity: 0.5; }
+
+/* A form the Agent asks, over the whole screen on a phone. */
+html.phone-html .user-input-dialog { width: 100%; max-height: 100dvh; border-radius: 0; }

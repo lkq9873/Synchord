@@ -1,0 +1,194 @@
+{
+  "userStatus": {
+    "planStatus": {
+      "planInfo": {
+        "planName": "Pro"
+      }
+    },
+    "cascadeModelConfigData": {
+      "clientModelConfigs": [
+        {
+          "label": "Claude Sonnet 4.6 (Thinking)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M35"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "claude-sonnet-4-6"
+        },
+        {
+          "label": "Gemini 3.8 Flash (High)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M318"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.8-flash-high"
+        },
+        {
+          "label": "Gemini 3.7 Flash (Medium)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M299"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.7-flash-medium"
+        },
+        {
+          "label": "Gemini 3.6 Flash (High)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M71"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.6-flash-high"
+        },
+        {
+          "label": "Gemini 3.6 Flash (Medium)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M72"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.6-flash-medium"
+        },
+        {
+          "label": "Gemini 3.6 Flash (Low)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M73"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.6-flash-low"
+        },
+        {
+          "label": "Gemini 3.1 Pro (Low)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M36"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.1-pro-low"
+        },
+        {
+          "label": "Claude Opus 4.6 (Thinking)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M26"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "claude-opus-4-6-thinking"
+        },
+        {
+          "label": "GPT-OSS 120B (Medium)",
+          "modelOrAlias": {
+            "model": "MODEL_OPENAI_GPT_OSS_120B_MEDIUM"
+          },
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gpt-oss-120b-medium"
+        },
+        {
+          "label": "Gemini 3.8 Flash (Medium)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M319"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.8-flash-medium"
+        },
+        {
+          "label": "Gemini 3.8 Flash (Low)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M320"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.8-flash-low"
+        },
+        {
+          "label": "Gemini 3.7 Flash (High)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M298"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.7-flash-high"
+        },
+        {
+          "label": "Gemini 3.7 Flash (Low)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M300"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-3.7-flash-low"
+        },
+        {
+          "label": "Gemini 3.1 Pro (High)",
+          "modelOrAlias": {
+            "model": "MODEL_PLACEHOLDER_M16"
+          },
+          "supportsImages": true,
+          "quotaInfo": {
+            "remainingFraction": 0.5,
+            "resetTime": "2026-10-07T12:00:00Z"
+          },
+          "isRecommended": true,
+          "modelId": "gemini-pro-agent"
+        }
+      ]
+    }
+  }
+}

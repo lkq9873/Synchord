@@ -1,0 +1,85 @@
+{
+  "_note": "Schema-derived synthetic fixtures conforming to the Muse MSP schema (msp.schema.json). Not live observations.",
+  "validSession": {
+    "sessionId": "019213ab-cdef-7000-8000-000000000001",
+    "status": "idle",
+    "turnCount": 3,
+    "createdAt": "2026-09-19T10:00:00Z",
+    "updatedAt": "2026-09-19T10:05:00Z",
+    "path": "/home/person/.local/share/muse/sessions/2026/09/19/019213ab-cdef-7000-8000-000000000001.db",
+    "activeTurnId": null,
+    "forkedFrom": null,
+    "modelId": "muse-spark-1.3",
+    "providerId": "meta",
+    "workspaceRoot": "/home/person/wt/antigravity-muse-history",
+    "title": "Refactor session adapter",
+    "name": "adapter-refactor",
+    "firstUserPrompt": "Please help refactor the session adapter",
+    "lastActivityAt": "2026-09-19T10:05:00Z",
+    "branch": "main"
+  },
+  "validSessionListResult": {
+    "sessions": [
+      {
+        "sessionId": "019213ab-cdef-7000-8000-000000000001",
+        "status": "idle",
+        "turnCount": 3,
+        "createdAt": "2026-09-19T10:00:00Z",
+        "updatedAt": "2026-09-19T10:05:00Z",
+        "path": "/home/person/.local/share/muse/sessions/2026/09/19/019213ab-cdef-7000-8000-000000000001.db",
+        "activeTurnId": null,
+        "forkedFrom": null,
+        "modelId": "muse-spark-1.3",
+        "providerId": "meta",
+        "workspaceRoot": "/home/person/wt/antigravity-muse-history"
+      }
+    ],
+    "nextCursor": "list-cursor-page-2"
+  },
+  "validSessionReadResult": {
+    "session": {
+      "sessionId": "019213ab-cdef-7000-8000-000000000001",
+      "status": "idle",
+      "turnCount": 1,
+      "createdAt": "2026-09-19T10:00:00Z",
+      "updatedAt": "2026-09-19T10:05:00Z",
+      "path": "/home/person/.local/share/muse/sessions/2026/09/19/019213ab-cdef-7000-8000-000000000001.db",
+      "activeTurnId": null,
+      "forkedFrom": null,
+      "modelId": "muse-spark-1.3",
+      "providerId": "meta",
+      "workspaceRoot": "/home/person/wt/antigravity-muse-history"
+    },
+    "history": {
+      "mode": "inline",
+      "items": [
+        {
+          "id": "item-001",
+          "type": "userMessage",
+          "content": "Hello Muse"
+        }
+      ],
+      "snapshot": null
+    },
+    "pendingRequests": [],
+    "viewCursor": "v:019213ab-cdef-7000-8000-000000000001:42"
+  },
+  "validViewPageResult": {
+    "events": [
+      {
+        "method": "turn/started",
+        "params": {
+          "sessionId": "019213ab-cdef-7000-8000-000000000001",
+          "turnId": "turn-001",
+          "viewCursor": "v:019213ab-cdef-7000-8000-000000000001:1",
+          "sourceRange": {
+            "first": { "id": "rec-001", "sequence": 1 },
+            "last": { "id": "rec-001", "sequence": 1 },
+            "stream": { "id": "019213ab-cdef-7000-8000-000000000001", "kind": "session" }
+          }
+        }
+      }
+    ],
+    "nextCursor": "v:019213ab-cdef-7000-8000-000000000001:1"
+  }
+}

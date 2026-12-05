@@ -1,0 +1,345 @@
+{
+  "frames": [
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_IDLE",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {}
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING"
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              0
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_USER_INPUT",
+                "status": "CORTEX_STEP_STATUS_DONE",
+                "userInput": {
+                  "items": [
+                    {
+                      "text": "Reply with exactly SYNCHORD_OK. Do not use tools."
+                    }
+                  ],
+                  "userResponse": "Reply with exactly SYNCHORD_OK. Do not use tools."
+                }
+              }
+            ],
+            "totalLength": 1
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING"
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {}
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_",
+                  "modifiedResponse": "SYNCHORD_"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_",
+                  "modifiedResponse": "SYNCHORD_"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_",
+                  "modifiedResponse": "SYNCHORD_"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_OK",
+                  "modifiedResponse": "SYNCHORD_OK"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_OK",
+                  "modifiedResponse": "SYNCHORD_OK"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_OK",
+                  "modifiedResponse": "SYNCHORD_OK"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_OK",
+                  "modifiedResponse": "SYNCHORD_OK"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_OK",
+                  "modifiedResponse": "SYNCHORD_OK"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_GENERATING",
+                "plannerResponse": {
+                  "response": "SYNCHORD_OK",
+                  "modifiedResponse": "SYNCHORD_OK"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING",
+        "mainTrajectoryUpdate": {
+          "stepsUpdate": {
+            "indices": [
+              1
+            ],
+            "steps": [
+              {
+                "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+                "status": "CORTEX_STEP_STATUS_DONE",
+                "plannerResponse": {
+                  "response": "SYNCHORD_OK",
+                  "modifiedResponse": "SYNCHORD_OK",
+                  "stopReason": "STOP_REASON_STOP_PATTERN"
+                }
+              }
+            ],
+            "totalLength": 2
+          }
+        }
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING"
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING"
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_RUNNING"
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_IDLE"
+      }
+    },
+    {
+      "update": {
+        "conversationId": "recorded-cascade",
+        "status": "CASCADE_RUN_STATUS_IDLE"
+      }
+    }
+  ]
+}

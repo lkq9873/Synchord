@@ -1,0 +1,24 @@
+/* Find in the conversation (`ConversationFind.tsx`): its own sheet, as
+   `::highlight()` is a pseudo-element jsdom's selector engine cannot read,
+   and the guard tests resolve styles.css rule by rule against the DOM. */
+/* A quiet bar at the conversation's top right; the matches are the
+   browser's own highlights, the current one stronger. */
+.conversation-find { position: absolute; z-index: 9; top: 10px; right: clamp(16px, 4cqi, 40px); display: grid; gap: 6px; width: min(420px, calc(100% - 32px)); }
+.conversation-find-bar { display: flex; align-items: center; gap: 4px; padding: 3px 5px 3px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); color: var(--text-muted); background: var(--bg-panel-raised); box-shadow: var(--shadow-md); }
+.conversation-find-bar input { flex: 1; min-width: 0; padding: 5px 2px; border: 0; outline: none; color: var(--text-primary); background: transparent; font: inherit; font-size: var(--fs-ui); box-shadow: none; }
+.conversation-find-count { flex: none; min-width: 3.5em; color: var(--text-muted); font-size: var(--fs-small); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.conversation-find-step, .conversation-find-close { display: grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border-radius: var(--radius-sm); color: var(--text-secondary); background: transparent; }
+.conversation-find-step:hover:not(:disabled), .conversation-find-close:hover { color: var(--text-primary); background: var(--bg-hover); }
+.conversation-find-step:disabled { opacity: .4; }
+.conversation-find-step.is-previous svg { transform: rotate(-90deg); }
+.conversation-find-step.is-next svg { transform: rotate(90deg); }
+.conversation-find-note, .conversation-find-early { margin: 0; padding: 8px 11px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-secondary); background: var(--bg-panel-raised); box-shadow: var(--shadow-md); font-size: var(--fs-small); line-height: 1.5; }
+.conversation-find-early small { color: var(--text-muted); }
+.conversation-find-early p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.conversation-find-early strong { margin-right: 4px; color: var(--text-primary); font-weight: 600; }
+.conversation-find-early-prompt { color: var(--text-muted); }
+.conversation-find-early mark { padding: 0 1px; border-radius: 2px; color: inherit; background: color-mix(in srgb, #f2b632 45%, transparent); }
+::highlight(conversation-find) { background-color: color-mix(in srgb, #f2b632 30%, transparent); }
+::highlight(conversation-find-current) { color: #1b1300; background-color: #f2b632; }
+/* The find bar sits over the top of the conversation: its first words start below it. */
+.workbench-shell .conversation-panel.finding .conversation-scroll { padding-top: 68px; scroll-padding-top: 64px; }

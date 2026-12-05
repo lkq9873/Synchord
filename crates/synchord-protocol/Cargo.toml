@@ -1,0 +1,23 @@
+[package]
+name = "synchord-protocol"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+ts-rs.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+# `test-util` only, and only for tests: the inbound-queue ceiling is five
+# seconds, and its guard would otherwise spend ten of them waiting for a clock
+# rather than asserting anything.
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

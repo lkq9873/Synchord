@@ -1,0 +1,414 @@
+{
+  "fields": [
+    {
+      "label": "Field",
+      "description": "",
+      "required": true,
+      "choices": [
+        {
+          "value": "a",
+          "label": "A",
+          "description": ""
+        },
+        {
+          "value": "b",
+          "label": "B",
+          "description": ""
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "minLength": null,
+      "maxLength": null,
+      "alternativeTo": null,
+      "minItems": null,
+      "maxItems": null,
+      "id": "format",
+      "kind": "single_select"
+    },
+    {
+      "label": "Field",
+      "description": "",
+      "required": false,
+      "choices": [],
+      "minimum": null,
+      "maximum": null,
+      "minLength": null,
+      "maxLength": 4,
+      "alternativeTo": "format",
+      "minItems": null,
+      "maxItems": null,
+      "id": "custom",
+      "kind": "text"
+    },
+    {
+      "label": "Field",
+      "description": "",
+      "required": false,
+      "choices": [],
+      "minimum": 1,
+      "maximum": 3,
+      "minLength": null,
+      "maxLength": null,
+      "alternativeTo": null,
+      "minItems": null,
+      "maxItems": null,
+      "id": "count",
+      "kind": "integer"
+    },
+    {
+      "label": "Field",
+      "description": "",
+      "required": false,
+      "choices": [
+        {
+          "value": "a",
+          "label": "A",
+          "description": ""
+        },
+        {
+          "value": "b",
+          "label": "B",
+          "description": ""
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "minLength": null,
+      "maxLength": null,
+      "alternativeTo": null,
+      "minItems": 1,
+      "maxItems": 2,
+      "id": "many",
+      "kind": "multi_select"
+    },
+    {
+      "label": "Field",
+      "description": "",
+      "required": false,
+      "choices": [],
+      "minimum": null,
+      "maximum": null,
+      "minLength": null,
+      "maxLength": null,
+      "alternativeTo": null,
+      "minItems": null,
+      "maxItems": null,
+      "id": "flag",
+      "kind": "boolean"
+    },
+    {
+      "label": "Field",
+      "description": "",
+      "required": false,
+      "choices": [],
+      "minimum": null,
+      "maximum": null,
+      "minLength": 1,
+      "maxLength": 2,
+      "alternativeTo": null,
+      "minItems": null,
+      "maxItems": null,
+      "id": "text",
+      "kind": "text"
+    },
+    {
+      "label": "Field",
+      "description": "",
+      "required": false,
+      "choices": [],
+      "minimum": 0,
+      "maximum": 1,
+      "minLength": null,
+      "maxLength": null,
+      "alternativeTo": null,
+      "minItems": null,
+      "maxItems": null,
+      "id": "real",
+      "kind": "number"
+    }
+  ],
+  "cases": [
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {}
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a"
+        }
+      },
+      "valid": true
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "other"
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "custom": "own"
+        }
+      },
+      "valid": true
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "custom": "longer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "custom": "   "
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "count": 2
+        }
+      },
+      "valid": true
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "count": 2.5
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "count": 4
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "many": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "valid": true
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "many": [
+            "a",
+            "a"
+          ]
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "many": []
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "flag": false
+        }
+      },
+      "valid": true
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "flag": 1
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "text": "😀"
+        }
+      },
+      "valid": true
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "text": "😀😀😀"
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "real": 0.5
+        }
+      },
+      "valid": true
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "real": 2
+        }
+      },
+      "valid": false
+    },
+    {
+      "clarifies": false,
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a",
+          "unknown": "x"
+        }
+      },
+      "valid": false
+    },
+    {
+      "response": {
+        "action": "decline",
+        "values": {}
+      },
+      "clarifies": false,
+      "valid": true
+    },
+    {
+      "response": {
+        "action": "cancel",
+        "values": {
+          "format": "a"
+        }
+      },
+      "clarifies": false,
+      "valid": false
+    },
+    {
+      "response": {
+        "action": "accept",
+        "values": {},
+        "clarification": "Clarify"
+      },
+      "clarifies": true,
+      "valid": true
+    },
+    {
+      "response": {
+        "action": "accept",
+        "values": {},
+        "clarification": " "
+      },
+      "clarifies": true,
+      "valid": false
+    },
+    {
+      "response": {
+        "action": "accept",
+        "values": {},
+        "clarification": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "clarifies": true,
+      "valid": false
+    },
+    {
+      "response": {
+        "action": "accept",
+        "values": {},
+        "clarification": "Clarify"
+      },
+      "clarifies": false,
+      "valid": false
+    },
+    {
+      "response": {
+        "action": "decline",
+        "values": {},
+        "clarification": "Clarify"
+      },
+      "clarifies": true,
+      "valid": false
+    },
+    {
+      "response": {
+        "action": "accept",
+        "values": {
+          "format": "a"
+        },
+        "clarification": "Clarify"
+      },
+      "clarifies": true,
+      "valid": false
+    }
+  ]
+}

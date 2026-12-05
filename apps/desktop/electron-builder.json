@@ -1,0 +1,93 @@
+{
+  "appId": "dev.synchord.desktop",
+  "productName": "Synchord",
+  "copyright": "Synchord",
+  "asar": false,
+  "directories": {
+    "output": "release",
+    "buildResources": "electron/build"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*",
+    "package.json",
+    "!node_modules/**/*"
+  ],
+  "extraMetadata": {
+    "homepage": "https://github.com/lkq9873/Synchord",
+    "license": "MIT",
+    "desktopName": "synchord-desktop.desktop"
+  },
+  "win": {
+    "target": [
+      "nsis"
+    ],
+    "icon": "electron/build/icon.ico",
+    "extraResources": [
+      {
+        "from": "electron/resources",
+        "to": ".",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "electron/build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "electron/build/tray-on-dark.ico",
+        "to": "tray-on-dark.ico"
+      },
+      {
+        "from": "electron/build/tray-on-light.ico",
+        "to": "tray-on-light.ico"
+      }
+    ]
+  },
+  "linux": {
+    "target": [
+      "deb"
+    ],
+    "icon": "electron/build/icon.png",
+    "category": "Development",
+    "maintainer": "Synchord",
+    "synopsis": "Multi-agent coding workbench",
+    "executableName": "synchord-desktop",
+    "extraResources": [
+      {
+        "from": "electron/resources",
+        "to": ".",
+        "filter": [
+          "**/*",
+          "!windows-ui.ps1",
+          "!agentd.exe"
+        ]
+      }
+    ]
+  },
+  "deb": {
+    "depends": [
+      "libgtk-3-0",
+      "libnotify4",
+      "libnss3",
+      "libxss1",
+      "libxtst6",
+      "xdg-utils",
+      "libatspi2.0-0",
+      "libuuid1",
+      "libsecret-1-0",
+      "libasound2t64 | libasound2"
+    ]
+  },
+  "nsis": {
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "displayLanguageSelector": false,
+    "preCompressedFileExtensions": []
+  },
+  "afterPack": "scripts/after-pack.mjs",
+  "afterAllArtifactBuild": "scripts/after-all-artifact-build.mjs"
+}

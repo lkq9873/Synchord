@@ -1,0 +1,11 @@
+// Synchord's phone relay. Deployed to the person's own Cloudflare
+// account by `wrangler deploy`, from the owned Windows workspace.
+{
+  "name": "synchord-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  // SQLite-backed, the kind Workers' free plan has.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": false }
+}

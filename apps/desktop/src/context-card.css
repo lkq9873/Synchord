@@ -1,0 +1,40 @@
+/* The context card the ring opens (session.context; B). */
+.context-card { display: grid; gap: 8px; }
+.context-card-head { display: flex; align-items: center; gap: 8px; }
+.context-card-chip { padding: 0 6px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-muted); font-size: var(--fs-small); }
+.context-card-bar { display: flex; height: 6px; overflow: hidden; border-radius: 3px; background: var(--bg-active); }
+.context-card-segment { height: 100%; }
+/* The parts and the conversation's usage open from this row, closed each
+   time the card opens: quiet, like a menu row. */
+.context-card-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 0; padding: 3px 0; border: 0; color: var(--text-secondary); background: none; font: inherit; font-size: var(--fs-small); text-align: left; cursor: var(--cursor-control); }
+.context-card-toggle:hover { color: var(--text-primary); }
+.context-card-toggle .icon { transition: transform .12s ease; }
+.context-card-toggle[aria-expanded="true"] .icon { transform: rotate(90deg); }
+.context-card-rows { display: grid; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; font-size: var(--fs-small); }
+.context-card-rows li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 52px; align-items: center; gap: 8px; color: var(--text-secondary); }
+.context-card-rows li.is-deferred { color: var(--text-muted); }
+.context-card-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.context-card-name small { margin-left: 2px; color: var(--text-muted); font-size: inherit; }
+.context-card-tokens, .context-card-share { text-align: right; font-variant-numeric: tabular-nums; }
+.context-card-dot { width: 8px; height: 8px; border-radius: 2px; }
+.context-card-details { display: grid; gap: 2px; font-size: var(--fs-small); }
+.context-card-details summary { display: flex; justify-content: space-between; padding: 2px 0; color: var(--text-secondary); cursor: var(--cursor-control); list-style: none; }
+.context-card-details summary::before { content: "›"; margin-right: 6px; color: var(--text-muted); }
+.context-card-details details[open] summary::before { content: "⌄"; }
+.context-card-details summary span:first-child { flex: 1; }
+.context-card-details ul { display: grid; gap: 2px; max-height: 160px; margin: 2px 0 4px; padding: 0 0 0 14px; overflow: auto; list-style: none; color: var(--text-muted); }
+.context-card-details li { display: flex; justify-content: space-between; gap: 8px; }
+.context-card-details li span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.context-card-compact { padding-top: 4px; }
+.context-card-usage { display: grid; gap: 4px; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: var(--fs-small); }
+.context-card-usage small { color: var(--text-muted); }
+.tone-0 { background: #5b8def; }
+.tone-1 { background: #e0794b; }
+.tone-2 { background: #3fae8c; }
+.tone-3 { background: #d9a23a; }
+.tone-4 { background: #d4679a; }
+.tone-5 { background: #8f7ae0; }
+.tone-rest { background: #9aa0a6; }
+.tone-buffer { background: repeating-linear-gradient(135deg, var(--border-strong) 0 2px, transparent 2px 4px); }
+.tone-free, .tone-none { background: var(--bg-active); }
+.context-card-dot.deferred { border: 1px solid var(--border-strong); background: transparent; }

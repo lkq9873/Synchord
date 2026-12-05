@@ -1,0 +1,56 @@
+[package]
+name = "agentd"
+default-run = "agentd"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+# Account-free native process/RPC stand-in for integration tests; not packaged.
+[[bin]]
+name = "agentd-native-fixture"
+path = "tests/fixtures/native_process.rs"
+test = false
+bench = false
+
+[dependencies]
+synchord-protocol = { path = "../synchord-protocol" }
+synchord-platform = { path = "../synchord-platform" }
+base64.workspace = true
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+crc32fast = "1.5.0"
+flate2 = { version = "1.1.9", default-features = false, features = ["rust_backend"] }
+fs2 = "0.4.3"
+indexmap = { version = "2.14.0", features = ["serde"] }
+jiff = { version = "0.2.35", default-features = false, features = ["std", "tzdb-zoneinfo", "tzdb-bundle-platform"] }
+portable-pty = "0.9.0"
+quick-xml = "0.38.4"
+reqwest = { version = "=0.12.28", default-features = false, features = ["rustls-tls"] }
+rusqlite = { version = "0.40.2", default-features = false, features = ["bundled", "limits", "hooks", "backup"] }
+serde.workspace = true
+serde_json.workspace = true
+ring = "=0.17.14"
+# Unpacks $PLUGINSDIR\app-64.7z inside the Windows Antigravity server NSIS installer.
+sevenz-rust2 = { version = "0.20.2", default-features = false }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "net"] }
+toml = { version = "1.1.4", features = ["preserve_order"] }
+toml_parser = "1.1.3"
+toml_writer = "1.1.2"
+uuid.workspace = true
+# Reads Office Open XML packages for previews: deflate only, no writing beyond tests.
+zip = { version = "4.6.1", default-features = false, features = ["deflate-flate2"] }
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.30", features = ["signal", "process"] }
+
+[dev-dependencies]
+# The official SDK drives only the ignored real-Grok probes in
+# tests/official_acp_sdk.rs; no shipped adapter uses it.
+agent-client-protocol = { version = "2.0.0", features = ["unstable_elicitation"] }
+sevenz-rust2 = { version = "0.20.2", default-features = false, features = ["compress"] }
+tempfile = "3.21.0"
+tokio = { workspace = true, features = ["net"] }
+
+[lints]
+workspace = true

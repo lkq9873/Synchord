@@ -1,0 +1,113 @@
+{
+  "steps": [
+    {
+      "type": "CORTEX_STEP_TYPE_USER_INPUT",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "userInput": {
+        "items": [
+          {
+            "text": "Read input.txt, run printf SYNCHORD_COMMAND in the terminal, and write output.txt containing SYNCHORD_FILE. Then reply SYNCHORD_DONE. Keep it short."
+          }
+        ],
+        "userResponse": "Read input.txt, run printf SYNCHORD_COMMAND in the terminal, and write output.txt containing SYNCHORD_FILE. Then reply SYNCHORD_DONE. Keep it short."
+      }
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_ERROR_MESSAGE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "errorMessage": {}
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_ERROR_MESSAGE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "errorMessage": {}
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "plannerResponse": {
+        "stopReason": "STOP_REASON_STOP_PATTERN"
+      }
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_VIEW_FILE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "viewFile": {
+        "absolutePathUri": "file:///work/input.txt",
+        "endLine": 1,
+        "lineRangeBytes": 15,
+        "numLines": 2,
+        "numBytes": 15
+      }
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "plannerResponse": {
+        "stopReason": "STOP_REASON_STOP_PATTERN"
+      }
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_RUN_COMMAND",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "runCommand": {
+        "commandLine": "printf SYNCHORD_COMMAND",
+        "proposedCommandLine": "printf SYNCHORD_COMMAND",
+        "cwd": "/work",
+        "waitMsBeforeAsync": "2000",
+        "blocking": true,
+        "exitCode": 0,
+        "combinedOutput": {
+          "full": "SYNCHORD_COMMAND"
+        },
+        "shellName": "bash",
+        "ranInSandbox": true
+      }
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "plannerResponse": {
+        "stopReason": "STOP_REASON_STOP_PATTERN"
+      }
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_CODE_ACTION",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "codeAction": {
+        "actionSpec": {
+          "createFile": {
+            "path": {
+              "absoluteUri": "file:///work/output.txt",
+              "workspaceUrisToRelativePaths": {
+                "file:///work": "output.txt"
+              }
+            },
+            "overwrite": true
+          }
+        },
+        "actionResult": {
+          "edit": {
+            "absoluteUri": "file:///work/output.txt",
+            "createFile": true
+          }
+        },
+        "useFastApply": true,
+        "description": "Write output.txt with content SYNCHORD_FILE",
+        "diffStats": {
+          "additions": 2
+        }
+      }
+    },
+    {
+      "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "plannerResponse": {
+        "response": "SYNCHORD_DONE",
+        "modifiedResponse": "SYNCHORD_DONE",
+        "stopReason": "STOP_REASON_STOP_PATTERN"
+      }
+    }
+  ],
+  "status": "CASCADE_RUN_STATUS_IDLE"
+}

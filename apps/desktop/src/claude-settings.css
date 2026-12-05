@@ -1,0 +1,50 @@
+/* Claude Code's own settings (`/config`): a file to write to, then each key
+   with its control, what is in effect and which file says so. */
+.claude-settings-dialog { width: min(680px, calc(100vw - 48px)); max-height: min(86vh, 760px); }
+.claude-settings-head { display: grid; gap: 4px; }
+.claude-settings-head h2 { margin: 0; }
+.claude-settings-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.claude-settings-scope > span { margin-right: 6px; color: var(--text-muted); font-size: var(--fs-small); }
+.claude-settings-scope > button { padding: 4px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font-size: var(--fs-small); }
+.claude-settings-scope > button[aria-checked="true"] { border-color: var(--border-strong); background: var(--bg-active); color: var(--text-primary); }
+.claude-settings-file { margin: -4px 0 0; color: var(--text-muted); font-size: var(--fs-caption); overflow-wrap: anywhere; }
+.claude-settings-search { width: 100%; }
+.claude-settings-list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-subtle); }
+.claude-setting { display: grid; gap: 3px; padding: 10px 2px; border-bottom: 1px solid var(--border-subtle); }
+.claude-setting-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.claude-setting-top code { font-size: var(--fs-small); overflow-wrap: anywhere; }
+.claude-setting-control { flex: none; }
+.claude-setting-control input[type="text"], .claude-setting-control select { width: 220px; }
+.claude-setting-control textarea { width: 220px; resize: vertical; }
+.claude-setting-about { margin: 0; color: var(--text-secondary); font-size: var(--fs-small); line-height: 1.5; }
+.claude-setting-state { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; color: var(--text-muted); font-size: var(--fs-caption); }
+.claude-setting-state em { font-style: normal; }
+.claude-setting-state .text-button { color: var(--text-secondary); font-size: var(--fs-caption); font-weight: 450; }
+.claude-setting-state .text-button:hover { color: var(--text-primary); }
+.claude-setting-problem { margin: 0; color: var(--danger); font-size: var(--fs-small); }
+.claude-setting-outcome { margin: 0; color: var(--text-secondary); font-size: var(--fs-small); }
+.claude-setting-outcome.is-warning { color: var(--text-primary); font-weight: 550; }
+/* 2.1.329's object and map settings (attribution, skillOverrides): their rows under the key's line. */
+.claude-setting-fields { display: grid; gap: 4px; margin: 4px 0 0 12px; padding: 0; list-style: none; }
+.claude-setting-field-set { display: inline-flex; align-items: center; gap: 6px; }
+.claude-setting-map { display: grid; gap: 6px; margin: 4px 0 0 12px; }
+.claude-setting-map ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.claude-setting-map li, .claude-setting-map-add { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.claude-setting-map li code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--fs-small); }
+.claude-setting-map-add input { flex: 1; min-width: 0; }
+/* 2.1.329's Auto mode and sandbox: a group's fields and a list's entries under a quiet rule, each
+   entry with its remove button, the line adding one, and an object written whole once filled in. */
+.claude-setting-group > .claude-setting-fields { margin: 4px 0 0 2px; padding-left: 10px; border-left: 1px solid var(--border-subtle); }
+.claude-setting-entries { display: grid; gap: 8px; margin: 4px 0 0 2px; padding: 0; list-style: none; }
+.claude-setting-entry { display: flex; align-items: flex-start; gap: 6px; min-width: 0; padding-left: 10px; border-left: 1px solid var(--border-subtle); }
+.claude-setting-entry > .claude-setting-fields { flex: 1; min-width: 0; margin: 0; }
+.claude-setting-group > .claude-setting-new { margin: 6px 0 0 12px; }
+.claude-setting-new.claude-setting-map-add select { flex: none; }
+.claude-setting-new-actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+/* Grok Build's settings (`/settings`): its config.toml's keys in groups, other Agents' files first,
+   and what was measured about when they are read, folded under its summary. */
+.claude-settings-section { display: grid; gap: 6px; }
+.claude-settings-section > h3 { margin: 6px 0 0; color: var(--text-secondary); font-size: var(--fs-small); font-weight: 600; }
+.grok-settings-measured { color: var(--text-muted); font-size: var(--fs-caption); }
+.grok-settings-measured > summary { color: var(--text-secondary); cursor: var(--cursor-control); }
+.grok-settings-measured > p { margin: 4px 0 0; line-height: 1.5; overflow-wrap: anywhere; }

@@ -1,0 +1,110 @@
+//! Synchord-owned domain and wire types.
+
+mod agent_page;
+mod agent_settings;
+mod api;
+mod artifacts;
+mod claude_maintenance;
+mod desktop_tools;
+mod domain;
+mod experimental;
+mod extensions;
+mod external_import;
+mod feedback;
+mod files;
+mod followups;
+mod git_operations;
+mod grok_feedback;
+mod grok_maintenance;
+mod grok_settings;
+mod history;
+mod memories;
+mod memory_files;
+mod mentions;
+mod muse_feedback;
+mod muse_import;
+mod muse_maintenance;
+mod path_identity;
+mod permissions;
+mod plans;
+mod plugins;
+mod privacy;
+mod review;
+mod rpc;
+mod runs;
+mod schedules;
+mod service;
+mod session_catalog;
+mod session_start;
+mod session_tool_restrictions;
+mod side;
+mod sidebar;
+mod skills;
+mod subagents;
+mod team;
+mod transport;
+mod usage_stats;
+mod windows_sandbox;
+
+pub use agent_page::*;
+pub use agent_settings::*;
+pub use api::*;
+pub use artifacts::*;
+pub use claude_maintenance::*;
+pub use desktop_tools::*;
+pub use domain::*;
+pub use experimental::*;
+pub use extensions::*;
+pub use external_import::*;
+pub use feedback::*;
+pub use files::*;
+pub use followups::*;
+pub use git_operations::*;
+pub use grok_feedback::*;
+pub use grok_maintenance::*;
+pub use grok_settings::*;
+pub use history::*;
+pub use memories::*;
+pub use memory_files::*;
+pub use mentions::*;
+pub use muse_feedback::*;
+pub use muse_import::*;
+pub use muse_maintenance::*;
+pub use path_identity::native_path_identity;
+pub use permissions::*;
+pub use plans::*;
+pub use plugins::*;
+pub use privacy::*;
+pub use review::*;
+pub use rpc::*;
+pub use runs::*;
+pub use schedules::*;
+pub use service::*;
+pub use session_catalog::*;
+pub use session_start::*;
+pub use session_tool_restrictions::*;
+pub use side::*;
+pub use sidebar::*;
+pub use skills::*;
+pub use subagents::*;
+pub use team::*;
+pub use transport::*;
+pub use usage_stats::*;
+pub use windows_sandbox::*;
+
+/// Initial Synchord protocol version.
+pub const PROTOCOL_VERSION: u32 = 1;
+
+#[cfg(test)]
+mod quota_tests;
+
+mod conversation_search;
+mod pull_requests;
+pub use conversation_search::*;
+pub use pull_requests::*;
+
+mod context;
+pub use context::*;
+
+mod relocation;
+pub use relocation::*;

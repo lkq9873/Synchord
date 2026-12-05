@@ -1,0 +1,15 @@
+[package]
+name = "synchord-test-client"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+synchord-protocol = { path = "../synchord-protocol" }
+base64.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

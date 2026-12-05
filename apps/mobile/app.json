@@ -1,0 +1,79 @@
+{
+  "expo": {
+    "name": "Synchord",
+    "slug": "synchord-mobile",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "../desktop/phone/public/icons/icon-512.png",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "app.synchord.mobile",
+      "versionCode": 21,
+      "permissions": [],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "backgroundImage": "./assets/adaptive-background.png",
+        "monochromeImage": "./assets/adaptive-monochrome.png"
+      }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "synchord-events"
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Synchord to scan a desktop pairing code.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-sharing",
+        {
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "text/plain",
+              "image/*"
+            ],
+            "multipleShareMimeTypes": [
+              "image/*"
+            ]
+          }
+        }
+      ],
+      "./plugins/withPinnedNetworking.cjs",
+      "./plugins/withRecoveryStorage.cjs",
+      "./plugins/withNativeNotifications.cjs",
+      "./plugins/withShareIntake.cjs",
+      "./plugins/withAppearance.cjs",
+      "./plugins/withLaunchScreen.cjs"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+/* A PDF, Word, Excel or PowerPoint file in the Files panel, read only. */
+.document-preview { display: flex; flex-direction: column; min-height: 100%; }
+.document-preview-pdf, .document-preview-workbook { height: 100%; }
+.pdf-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: var(--bg-input); }
+
+.document-body { width: min(820px, 100%); margin: 0 auto; padding: 30px clamp(24px, 6vw, 64px) 60px; color: var(--text-primary); font-size: var(--fs-ui); line-height: 1.75; }
+.document-body p { margin: 0 0 0.75em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.document-heading { margin: 1.3em 0 0.5em; color: var(--text-primary); font-weight: 650; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; }
+.document-heading:first-child { margin-top: 0; }
+.document-heading.level-1 { font-size: var(--fs-display); }
+.document-heading.level-2 { font-size: var(--fs-title); }
+.document-heading.level-3, .document-heading.level-4, .document-heading.level-5, .document-heading.level-6 { font-size: var(--fs-body); }
+.document-list-item { position: relative; padding-left: 1.3em; }
+.document-body p.document-list-item { margin-bottom: 0.3em; }
+.document-body p.document-list-item + p:not(.document-list-item) { margin-top: 0.75em; }
+.document-list-item::before { content: "•"; position: absolute; left: 0.25em; color: var(--text-muted); }
+.document-table { margin: 0.25em 0 1.1em; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.5; }
+.document-table td { padding: 5px 10px; border: 1px solid var(--border-subtle); vertical-align: top; white-space: pre-wrap; }
+
+.workbook-preview { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.workbook-grid { flex: 1; min-height: 0; overflow: auto; }
+.sheet-table { border-collapse: separate; border-spacing: 0; color: var(--text-primary); font: var(--fs-small)/1.45 var(--font-ui); }
+.sheet-table th, .sheet-table td { max-width: 360px; padding: 4px 10px; overflow: hidden; border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); text-align: left; text-overflow: ellipsis; vertical-align: top; white-space: pre; }
+.sheet-table thead th { position: sticky; z-index: 1; top: 0; color: var(--text-muted); background: var(--bg-panel-raised); font-weight: 500; text-align: center; }
+.sheet-table tbody th { position: sticky; left: 0; min-width: 36px; color: var(--text-muted); background: var(--bg-panel-raised); font-weight: 500; text-align: right; }
+.sheet-table thead th:first-child { left: 0; z-index: 2; }
+.sheet-table td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-footer { display: flex; align-items: center; gap: 12px; min-height: 34px; padding: 4px 12px; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); background: var(--bg-panel); font-size: var(--fs-small); }
+.sheet-tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; }
+.sheet-tabs button { padding: 3px 10px; border-radius: var(--radius-sm); color: var(--text-secondary); background: transparent; white-space: nowrap; }
+.sheet-tabs button:hover { background: var(--bg-hover); }
+.sheet-tabs button.active { color: var(--text-primary); background: var(--bg-active); }
+.sheet-extent { margin-left: auto; color: var(--text-muted); white-space: nowrap; }
+
+.slides-preview { display: grid; gap: 10px; margin: 0; padding: 18px 18px 42px; list-style: none; }
+.slide-card { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-panel); }
+.slide-number { color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; line-height: 1.6; }
+.slide-text { display: grid; gap: 4px; min-width: 0; }
+.slide-text strong { color: var(--text-primary); font-size: var(--fs-body); font-weight: 650; overflow-wrap: anywhere; }
+.slide-text p { margin: 0; color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.slide-text p.slide-empty { color: var(--text-muted); }
+
+/* A PDF or Office file its Agent does not read, sent as the text Synchord read from it. */
+.attachment-as-text { flex: none; padding: 0 5px; border-radius: var(--radius-sm); color: var(--text-muted); background: var(--bg-active); font-size: var(--fs-small); white-space: nowrap; }
