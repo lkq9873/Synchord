@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchord：ローカル動作のマルチ Agent 開発ワークベンチ</title>
+<meta name="description" content="Synchord は、Codex、Claude Code、Antigravity、Grok Build、Muse Code を 1 つのウィンドウにまとめるローカルデスクトップアプリです。会話・承認・ファイル・ターミナル・Git を一元管理し、分担・レビュー・コンペ・引き継ぎまで行えます。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffcf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Synchord：ローカル動作のマルチ Agent 開発ワークベンチ">
+<meta property="og:description" content="Synchord は、Codex、Claude Code、Antigravity、Grok Build、Muse Code を 1 つのウィンドウにまとめるローカルデスクトップアプリです。会話・承認・ファイル・ターミナル・Git を一元管理し、分担・レビュー・コンペ・引き継ぎまで行えます。">
+<meta property="og:url" content="https://lkq9873.github.io/Synchord/ja/">
+<meta property="og:image" content="https://lkq9873.github.io/Synchord/assets/brand/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lkq9873.github.io/Synchord/ja/">
+<link rel="icon" href="../assets/brand/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/brand/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://lkq9873.github.io/Synchord/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lkq9873.github.io/Synchord/zh/">
+<link rel="alternate" hreflang="ja" href="https://lkq9873.github.io/Synchord/ja/">
+<link rel="alternate" hreflang="x-default" href="https://lkq9873.github.io/Synchord/">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+document.documentElement.classList.add("js");
+// The fonts are asked for early, except from a file:// page, where a preload is refused (the stylesheet still loads them).
+if (location.protocol !== "file:") for (const font of ["inter","noto-serif-jp"]) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "../assets/fonts/" + font + ".woff2" }));
+</script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><symbol id="mark-codex" viewBox="0 0 20 20"><path d="M11.248 18.25q-.825 0-1.568-.314a4.3 4.3 0 0 1-1.32-.874 4 4 0 0 1-1.304.214 4 4 0 0 1-2.046-.544 4.27 4.27 0 0 1-1.518-1.485 4 4 0 0 1-.56-2.095q0-.48.131-1.04A4.4 4.4 0 0 1 2.04 10.71a4.07 4.07 0 0 1 .017-3.4 4.2 4.2 0 0 1 1.056-1.418 3.8 3.8 0 0 1 1.6-.842 3.9 3.9 0 0 1 .76-1.683q.593-.759 1.451-1.188a4.04 4.04 0 0 1 1.832-.429q.825 0 1.567.313.742.314 1.32.875a4 4 0 0 1 1.304-.215q1.106 0 2.046.545a4.14 4.14 0 0 1 1.501 1.485q.578.941.578 2.095 0 .48-.132 1.04.66.61 1.023 1.419.363.792.363 1.666 0 .892-.38 1.717a4.3 4.3 0 0 1-1.072 1.435 3.8 3.8 0 0 1-1.584.825 3.8 3.8 0 0 1-.775 1.683 4.06 4.06 0 0 1-1.436 1.188 4.04 4.04 0 0 1-1.832.429m-4.076-2.062q.825 0 1.435-.347l3.103-1.782a.36.36 0 0 0 .164-.313v-1.42L7.881 14.62a.67.67 0 0 1-.726 0l-3.118-1.798a.5.5 0 0 1-.017.115v.198q0 .841.396 1.551.413.693 1.139 1.089a3.2 3.2 0 0 0 1.617.412m.165-2.69a.4.4 0 0 0 .181.05q.083 0 .165-.05l1.238-.71-3.977-2.31a.7.7 0 0 1-.363-.643v-3.58q-.825.362-1.32 1.122a2.9 2.9 0 0 0-.495 1.65q0 .809.413 1.55.412.743 1.072 1.123zm3.91 3.663q.875 0 1.585-.396a2.96 2.96 0 0 0 1.534-2.64v-3.564a.32.32 0 0 0-.165-.297l-1.254-.726v4.604a.7.7 0 0 1-.363.643l-3.119 1.799a3 3 0 0 0 1.783.577m.627-6.039V8.878L10.01 7.822 8.129 8.878v2.244l1.881 1.056zM7.057 5.859a.7.7 0 0 1 .363-.644l3.119-1.798a3 3 0 0 0-1.782-.578q-.874 0-1.584.396A2.96 2.96 0 0 0 6.05 4.324a3.07 3.07 0 0 0-.396 1.551v3.547q0 .199.165.314l1.237.726zm8.383 7.887q.825-.364 1.303-1.123.495-.758.495-1.65a3.15 3.15 0 0 0-.412-1.55q-.413-.743-1.073-1.123l-3.086-1.782q-.099-.065-.181-.049a.3.3 0 0 0-.165.05l-1.238.692 3.993 2.327a.6.6 0 0 1 .264.264.64.64 0 0 1 .1.363zm-3.317-8.382a.63.63 0 0 1 .726 0l3.135 1.831v-.297q0-.792-.396-1.501a2.86 2.86 0 0 0-1.105-1.155q-.71-.43-1.65-.43-.825 0-1.436.347L8.294 5.941a.36.36 0 0 0-.165.314v1.418z"/></symbol><symbol id="mark-claude" viewBox="0 0 100 100"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></symbol><symbol id="mark-antigravity" viewBox="0 0 65 65"><path d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 0 0 1.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 0 0 5.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 0 0-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 0 0-2 5.906 1.485 1.485 0 0 1-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 0 0-2-5.905c-2.151-5-5.103-9.375-8.854-13.125C16.405 40.99 12.03 38.037 7.03 35.885a38.973 38.973 0 0 0-5.905-2A1.485 1.485 0 0 1 0 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 0 0 5.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 0 0 1.999-5.905A1.485 1.485 0 0 1 32.447 0Z"/></symbol><symbol id="mark-grok" viewBox="0.36 0.5 33.33 32"><path d="M13.2371 21.0407 24.3186 12.8506c.5433-.4015 1.3198-.2449 1.5787.3788 1.3624 3.2891.7537 7.2418-1.957 9.9557-2.7106 2.7138-6.4822 3.309-9.9295 1.9535l-3.7659 1.7457c5.4014 3.6963 11.9604 2.7822 16.0591-1.3242 3.2511-3.255 4.258-7.6918 3.3165-11.6928l.0085.0085c-1.3653-5.8777.3357-8.2271 3.82-13.0312l.2474-.3446-4.5851 4.5906v-.0142L13.2343 21.0436Z"/><path d="M10.9503 23.0313c-3.8769-3.7078-3.2085-9.446.0995-12.755 2.4461-2.4491 6.4538-3.4486 9.9523-1.9792l3.7574-1.7371c-.6769-.4898-1.5445-1.0167-2.54-1.3869-4.4997-1.8539-9.8869-.9312-13.5447 2.7281-3.5185 3.5226-4.6249 8.939-2.7249 13.5609 1.4193 3.4543-.9074 5.8976-3.2511 8.3638-.8305.8743-1.6639 1.7486-2.3352 2.6741l10.5838-9.4659Z"/></symbol><symbol id="mark-muse" viewBox="0 0 800 800"><path d="M197 313C131 313 63 277 63 225c0-48 57-80 119-80 66 0 134 36 134 89 0 50-60 79-119 79Z"/><path d="M95 567c-40 0-66-27-66-68 0-70 76-150 146-150 41 0 65 27 65 67 0 72-76 151-145 151Z"/><path d="M365 660c0 52-27 109-75 109-56 0-96-78-96-143 0-53 27-108 75-108 58 0 96 81 96 142Z"/><path d="M553 742c-71 0-155-62-155-128 0-43 36-64 78-64 72 0 157 63 157 127 0 42-37 65-80 65Z"/><path d="M785 439c0 66-90 116-158 116-52 0-85-30-85-69 0-64 88-115 158-115 51 0 85 27 85 68Z"/><path d="M596 356c-46 0-71-46-71-95 0-66 45-152 107-152 46 0 70 48 70 96 0 64-43 151-106 151Z"/><path d="M502 172c0 41-22 71-63 71-69 0-136-86-136-156 0-40 22-72 64-72 69 0 135 86 135 157Z"/></symbol>
+<linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc8ff"/><stop offset=".3" stop-color="#b9a6ff"/><stop offset=".58" stop-color="#ff9ebb"/><stop offset=".8" stop-color="#ffc08d"/><stop offset="1" stop-color="#86ddc7"/></linearGradient>
+</defs></svg>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Synchord">
+    <span class="brand-tile"><img src="../assets/brand/ribbon.svg" width="34" height="34" alt=""></span>
+    <span class="wordmark">Synchord</span>
+  </a>
+  <nav class="top-nav" aria-label="セクション">
+    <a href="#tour">使い方</a>
+    <a href="#together">連携</a>
+    <a href="#yours">仕組み</a>
+    <a href="#companion">マスコット</a>
+    <a href="#get">ダウンロード</a>
+  </nav>
+  <div class="top-side">
+    <nav class="langs" aria-label="言語">
+      <a href="../index.html" lang="en" hreflang="en">English</a>
+      <a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../ja/index.html" lang="ja" aria-current="page">日本語</a>
+    </nav>
+    <a class="button small" href="https://github.com/lkq9873/Synchord">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-top">
+      <div class="hero-title">
+        <p class="kicker hero-kicker"><span>ローカル動作のマルチ Agent アプリ</span></p>
+        <h1><span class="line">複数の Agent を、</span> <span class="line is-second"><span class="swash">1 つのアプリ<svg class="swash-line" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 12C52 3 96 15 150 9s98-8 147 1" pathLength="1"/></svg></span>で使う。</span></h1>
+      </div>
+      <div class="hero-intro">
+        <p class="lede hero-lede">Codex、Claude Code、Antigravity、Grok Build（ターミナル版）、Muse Code を 1 つのウィンドウにまとめます。会話・承認・ファイル・ターミナル・Git を一か所で扱い、分担・レビュー・コンペ・引き継ぎにも対応します。</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/lkq9873/Synchord/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Windows 版をダウンロード</a>
+          <a class="button" href="https://github.com/lkq9873/Synchord">GitHub でソースを見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-figure">
+      <div class="stage hero-stage">
+        <div class="window">
+          <picture>
+            
+            <img src="../assets/shots/competition-ranked-ja.webp" srcset="../assets/shots/competition-ranked-ja.webp 1440w, ../assets/shots/competition-ranked-ja@2x.webp 2880w" sizes="(min-width: 960px) 62vw, 94vw" width="1440" height="900" alt="Synchord のウィンドウ。中央に Claude Code との会話、左にこのプロジェクトの会話一覧、右に終了したコンペがあり、Claude Code、Codex、Grok Build が 1 位から 3 位まで順位付けされています。どの版もチェックに成功し、それぞれに採用ボタンがあります。" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="chan" data-chan="hero" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">待機中</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="../assets/companion/synchord-still.webp" width="584" height="1000" alt="Synchordちゃん" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+      </div>
+      <figcaption>実際の画面スクリーンショットです。中央に Claude Code との会話、右側に Claude Code、Codex、Grok Build のコンペ結果があり、審査役の Codex が順位を付けています。横のデスクトップマスコット Synchordちゃんは、このページで配置し自身の動画を再生しています。</figcaption>
+    </figure>
+
+    <div class="staff-wrap">
+      <p class="staff-label">対応している Agent</p>
+      <svg class="staff" viewBox="0 0 1180 190" role="img" aria-label="対応している Agent: Codex, Claude Code, Antigravity, Grok Build, Muse Code. 対応リストはオープンです。同じ仕組みで今後さらに追加できます。">
+<defs><linearGradient id="staff-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".03" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="staff-mask"><rect width="1180" height="190" fill="url(#staff-fade)"/></mask></defs>
+<g class="lines" mask="url(#staff-mask)"><path d="M0 70H1180"/><path d="M0 86H1180"/><path d="M0 102H1180"/><path d="M0 118H1180"/><path d="M0 134H1180"/></g>
+<image class="clef" href="../assets/brand/ribbon.svg" x="18" y="14" width="170" height="170"/>
+<g class="note note-codex" style="--i:0">
+<path class="stem" d="M254.5 126V62"/>
+<circle class="head" cx="236" cy="126" r="19"/>
+<use href="#mark-codex" x="225" y="115" width="22" height="22"/>
+<text class="lyric" x="236" y="176">Codex</text>
+</g>
+<g class="note note-claude" style="--i:1">
+<path class="stem" d="M414.5 110V46"/>
+<circle class="head" cx="396" cy="110" r="19"/>
+<use href="#mark-claude" x="385" y="99" width="22" height="22"/>
+<text class="lyric" x="396" y="176">Claude Code</text>
+</g>
+<g class="note note-antigravity" style="--i:2">
+<path class="stem" d="M574.5 94V30"/>
+<circle class="head" cx="556" cy="94" r="19"/>
+<use href="#mark-antigravity" x="545" y="83" width="22" height="22"/>
+<text class="lyric" x="556" y="176">Antigravity</text>
+</g>
+<g class="note note-grok" style="--i:3">
+<path class="stem" d="M697.5 78V142"/>
+<circle class="head" cx="716" cy="78" r="19"/>
+<use href="#mark-grok" x="705" y="67" width="22" height="22"/>
+<text class="lyric" x="716" y="176">Grok Build</text>
+</g>
+<g class="note note-muse" style="--i:4">
+<path class="stem" d="M857.5 62V126"/>
+<circle class="head" cx="876" cy="62" r="19"/>
+<use href="#mark-muse" x="865" y="51" width="22" height="22"/>
+<text class="lyric" x="876" y="176">Muse Code</text>
+</g>
+<g class="note note-next" style="--i:5">
+<path class="ledger" d="M1004 54H1068"/>
+<circle class="head" cx="1036" cy="54" r="19"/>
+<path class="plus" d="M1029 54H1043M1036 47V61"/>
+<text class="lyric" x="1036" y="176">さらに追加</text>
+</g>
+</svg>
+      <ul class="agents">
+        <li class="agent agent-codex"><svg class="mark mark-codex" aria-hidden="true" focusable="false"><use href="#mark-codex"/></svg><span>Codex</span></li>
+        <li class="agent agent-claude"><svg class="mark mark-claude" aria-hidden="true" focusable="false"><use href="#mark-claude"/></svg><span>Claude Code</span></li>
+        <li class="agent agent-antigravity"><svg class="mark mark-antigravity" aria-hidden="true" focusable="false"><use href="#mark-antigravity"/></svg><span>Antigravity</span></li>
+        <li class="agent agent-grok"><svg class="mark mark-grok" aria-hidden="true" focusable="false"><use href="#mark-grok"/></svg><span>Grok Build</span></li>
+        <li class="agent agent-muse"><svg class="mark mark-muse" aria-hidden="true" focusable="false"><use href="#mark-muse"/></svg><span>Muse Code</span></li>
+        <li class="agent agent-next"><span aria-hidden="true">+</span><span>さらに追加</span></li>
+      </ul>
+      <div class="staff-foot">
+        <p class="staff-note">対応リストはオープンです。同じ仕組みで今後さらに追加できます。</p>
+        <p class="promise">各社自身のプログラムを、ご自身のアカウントで直接動かします。Synchord はモデルを再販せず、中継も行いません。</p>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li>主に Windows 11 向け</li>
+      <li>Agent は Windows または WSL 2 で動作</li>
+      <li>UI は英語・簡体字中国語・日本語</li>
+      <li>コードは MIT ライセンス</li>
+      <li>個人開発・現状のまま公開</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="wrap wide">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">A</span><span>操作の流れ</span></p>
+  <h2>1 つのタスクを、依頼から変更の採用まで。</h2>
+  <p class="lede">小さな Python 製メモツールを題材にした、実際の操作スクリーンショット 8 ステップです。</p>
+</header>
+    <div class="tour-grid">
+      <ol class="tour-steps">
+        <li class="tour-step" data-step="0" data-chan="idle">
+          <p class="step-label"><span class="step-count">01</span>開始</p>
+          <h3>インストール済みの Agent とフォルダーを選ぶ</h3>
+          <p>使いたい Agent をインストールしてご自身のアカウントでサインインしておけば、Synchord が自動で検出します。スタート画面の 1 つのピッカーから Agent を選び、プロジェクト・ブランチ・モデル・推論の強さもその場で指定できます。</p>
+          <p class="visually-hidden">スタートページ。あいさつの下で Agent のピッカーが開き、Codex、Claude Code、Antigravity、Grok Build、Muse Code が並んでいます。横にはプロジェクト pocket-notes とブランチ main があります。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:360;--cy:285;--cw:800"><div class="cam-world"><picture><img src="../assets/shots/agents-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/agents-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: インストール済みの Agent とフォルダーを選ぶ">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="1" data-chan="idle">
+          <p class="step-label"><span class="step-count">02</span>オプション</p>
+          <h3>各 Agent 固有のモデルと権限モードを調整</h3>
+          <p>モデル・推論の強さ・権限モードは各 Agent 自身の設定で、入力欄の横から変更できます。新しい会話は既定で各 Agent 自身のフルアクセスモード（承認確認なし・サンドボックスなし）で始まりますが、入力欄の下で別の権限モードに切り替えられます。ある Agent を初めてこのモードで始める際は、Synchord が事前に確認を求めます。</p>
+          <p class="visually-hidden">スタートページで Claude Code のモデルメニューが開いています。既定のモデル、Opus 5.5、Fable 5.2 などのモデルと、推論の強度、高速モード、出力スタイルが並びます。入力欄の下の権限モードは「権限チェックを省略」と表示されています。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:440;--cy:80;--cw:960"><div class="cam-world"><picture><img src="../assets/shots/model-menu-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/model-menu-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: 各 Agent 固有のモデルと権限モードを調整">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="2" data-chan="approval">
+          <p class="step-label"><span class="step-count">03</span>承認</p>
+          <h3>確認を求めるモードなら、変更前に編集対象をチェック</h3>
+          <p>この会話では確認を求める「既定」モードを使っています。ファイル変更の承認ダイアログには対象ファイルが一覧で表示され、Agent が差分を返した場合は差分もあわせて確認できます。</p>
+          <p class="visually-hidden">「Edit notes.py」という承認ダイアログ。Claude Code、プロジェクトのフォルダー、「変更」と表示された notes.py、そして「今回だけ許可」「このセッションでは許可」「拒否」「キャンセル」の選択肢があります。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:330;--cy:210;--cw:780"><div class="cam-world"><picture><img src="../assets/shots/approval-edit-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/approval-edit-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: 確認を求めるモードなら、変更前に編集対象をチェック">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="3" data-chan="approval">
+          <p class="step-label"><span class="step-count">04</span>承認</p>
+          <h3>コマンドと追加権限を確認してから許可</h3>
+          <p>コマンド実行の承認では、実行コマンドと作業フォルダーに加え、この呼び出しを超えて付与される権限も明示されます。「今回だけ許可」「このセッションでは許可」「拒否」から選べます。</p>
+          <p class="visually-hidden">「Run the unit test suite」という承認ダイアログ。Claude Code、プロジェクトのフォルダー、実行する python3 -m unittest コマンド、そして「今回だけ許可」「このセッションでは許可」「拒否」「キャンセル」の選択肢があります。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:330;--cy:210;--cw:780"><div class="cam-world"><picture><img src="../assets/shots/approval-command-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/approval-command-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: コマンドと追加権限を確認してから許可">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="4" data-chan="completed">
+          <p class="step-label"><span class="step-count">05</span>ターン</p>
+          <h3>コマンド出力・差分・ツール記録を会話に保存</h3>
+          <p>Agent の応答は作業に合わせてストリーミング表示されます。ターン完了後も、実行コマンドと出力、ファイル変更と差分、MCP 呼び出し、計画、サブエージェント、ツールの画像が、Agent の報告範囲に応じて会話に残ります。このターンでは 2 個のファイル、+24 −0 が変更されました。</p>
+          <p class="visually-hidden">終了したターン。上に依頼、その下に Claude Code の回答があり、「完了」、所要時間 1分 5秒と表示されています。「このターンの変更」の行には 2 個のファイル、+24 −0 とあります。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:445;--cy:95;--cw:800"><div class="cam-world"><picture><img src="../assets/shots/conversation-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/conversation-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: コマンド出力・差分・ツール記録を会話に保存">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="5" data-chan="rest">
+          <p class="step-label"><span class="step-count">06</span>変更</p>
+          <h3>会話の横でそのまま Git レビューとコミット</h3>
+          <p>「変更」パネルを会話の横に開き、このターンで観測された変更ファイルの確認、ステージ、コミットメッセージ入力まで完結できます。ファイル一覧・ターミナル・管理されたワークツリーも同じウィンドウに収まっています。</p>
+          <p class="visually-hidden">会話の横の「変更」パネル。ブランチ main、直近のターン中に観測されたファイル（notes.py と test_notes.py）、ステージ用のチェックボックス、コミットメッセージの入力欄があります。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:500;--cy:30;--cw:940"><div class="cam-world"><picture><img src="../assets/shots/changes-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/changes-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: 会話の横でそのまま Git レビューとコミット">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="6" data-chan="competing">
+          <p class="step-label"><span class="step-count">07</span>コンペ</p>
+          <h3>同じタスクを複数 Agent に並列で実装させる</h3>
+          <p>進行中の会話からそのままコンペを開始できます。Codex、Claude Code、Grok Build がそれぞれのワークツリーで独立して実装し、完了後にチェックコマンドを実行します。読み取り専用の審査役は全員の終了後に評価を始めます。</p>
+          <p class="visually-hidden">進行中の「連携」パネル。コンペは 0 / 3 完了で、Codex、Claude Code、Grok Build がいずれも「作業中」と表示され、チェックは python3 -m unittest -q、全員の完了後の審査役は Codex です。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:650;--cy:22;--cw:790"><div class="cam-world"><picture><img src="../assets/shots/competition-working-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/competition-working-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: 同じタスクを複数 Agent に並列で実装させる">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="7" data-chan="completed-run">
+          <p class="step-label"><span class="step-count">08</span>採用</p>
+          <h3>チェック結果と審査役の順位を見て 1 つを採用</h3>
+          <p>各案にチェック結果、審査役のコメント、変更内容が並びます。1 つを採用すると変更がフォルダーへ取り込まれますが、自動コミットはされないため、自分で確認してからコミットできます。</p>
+          <p class="visually-hidden">審査役が順位を付け終えたコンペ。1 位が Claude Code、2 位が Codex、3 位が Grok Build で、どの版にも「チェック成功」の表示、審査役のコメント、変更の規模、採用ボタンがあります。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:540;--cy:78;--cw:900"><div class="cam-world"><picture><img src="../assets/shots/competition-ranked-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/competition-ranked-ja@2x.webp" target="_blank" rel="noopener" aria-label="フルサイズの画像を見る: チェック結果と審査役の順位を見て 1 つを採用">フルサイズの画像を見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+      </ol>
+      <div class="tour-side" aria-hidden="true">
+        <div class="stage tour-stage">
+          <div class="window">
+            <div class="cam" style="--cx:360;--cy:285;--cw:800"><div class="cam-world">
+              <picture><img src="../assets/shots/agents-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="0" class="is-on" data-view="360,285,800"></picture>
+              <picture><img src="../assets/shots/model-menu-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="1" data-view="440,80,960"></picture>
+              <picture><img src="../assets/shots/approval-edit-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="2" data-view="330,210,780"></picture>
+              <picture><img src="../assets/shots/approval-command-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="3" data-view="330,210,780"></picture>
+              <picture><img src="../assets/shots/conversation-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="4" data-view="445,95,800"></picture>
+              <picture><img src="../assets/shots/changes-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="5" data-view="500,30,940"></picture>
+              <picture><img src="../assets/shots/competition-working-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="6" data-view="650,22,790"></picture>
+              <picture><img src="../assets/shots/competition-ranked-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="7" data-view="540,78,900"></picture>
+            </div></div>
+          </div>
+          <div class="chan" data-chan="tour" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">待機中</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="../assets/companion/synchord-still.webp" width="584" height="1000" alt="" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+          <ol class="tour-dots"><li data-dot="0" class="is-on"></li><li data-dot="1"></li><li data-dot="2"></li><li data-dot="3"></li><li data-dot="4"></li><li data-dot="5"></li><li data-dot="6"></li><li data-dot="7"></li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">B</span><span>複数 Agent の連携</span></p>
+  <h2>用途に合わせた複数 Agent 連携。</h2>
+  <p class="lede">複数の Agent は並列で動かすほか、用途に応じて以下の連携方法を使えます。名前はアプリ画面の表記どおりです。図はこのページで作成したもので、1 本の線が 1 つの会話を表し、左から右へ進みます。</p>
+</header>
+    <ol class="ways">
+      <li class="way" id="way-team">
+        <h3>チーム</h3>
+        <div class="way-score"><svg class="score score-team" viewBox="0 0 500 132" role="img" aria-label="チーム: リーダー役の会話がタスクを分割してメンバーに割り振り、結果を集約します。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">リーダー</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">メンバー</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">メンバー</text>
+<rect class="bar tone-sky" x="126.0" y="27" width="50.7" height="14" rx="7" style="--from:0;--len:14"/>
+<g class="link" style="--from:18"><path d="M191.16 43V102"/><path d="M191.16 68H205.26"/><path d="M200.76 64.5L205.26 68L200.76 71.5"/><path d="M191.16 102H205.26"/><path d="M200.76 98.5L205.26 102L200.76 105.5"/></g>
+<text class="pop note-text" x="205.64" y="22" style="--from:22">割り振り</text>
+<rect class="bar tone-lilac" x="209.3" y="61" width="126.7" height="14" rx="7" style="--from:23;--len:35"/>
+<rect class="bar tone-pink" x="209.3" y="95" width="79.6" height="14" rx="7" style="--from:23;--len:22"/>
+<g class="link" style="--from:64"><path d="M340.96 68H357.68"/><path d="M293.9 102H357.68"/><path d="M357.68 102V44"/><path d="M354.18 49L357.68 44L361.18 49"/></g>
+<rect class="bar tone-sky" x="372.2" y="27" width="115.8" height="14" rx="7" style="--from:68;--len:32"/>
+<text class="pop note-text" x="372.16" y="22" style="--from:68">集約</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">リーダー役の会話がタスクを分割してメンバーに割り振り、結果を集約します。</p>
+          <p>分割できる作業を、リーダーがあなたの選んだメンバーへ並列に割り当てます。各メンバーは独立した会話（必要なら個別のワークツリー）で進め、報告をリーダーの最終回答にまとめます。</p>
+          <p class="way-fit"><span>向く用途</span> 複数パートに分けて同時並行で進められる作業。</p>
+        </div>
+      </li>
+      <li class="way" id="way-review">
+        <h3>レビュー</h3>
+        <div class="way-score"><svg class="score score-review" viewBox="0 0 500 98" role="img" aria-label="レビュー: 実装役と読み取り専用のレビュー役が、複数ラウンドで品質を詰めます。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">実装</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">レビュー</text>
+<rect class="bar tone-sky" x="126.0" y="27" width="94.1" height="14" rx="7" style="--from:0;--len:26"/>
+<g class="pop repeat" style="--from:29">
+<path class="thick" d="M230.98 21V81"/><path d="M234.98 21V81"/><circle cx="239.98" cy="46" r="1.7"/><circle cx="239.98" cy="56" r="1.7"/>
+<path d="M393.5 21V81"/><path class="thick" d="M397.5 21V81"/><circle cx="388.5" cy="46" r="1.7"/><circle cx="388.5" cy="56" r="1.7"/>
+<text class="note-text is-mid" x="314.24" y="16">数ラウンド</text></g>
+<g class="link" style="--from:36"><path d="M256.32 43V58"/><path d="M252.82 53L256.32 58L259.82 53"/></g>
+<rect class="bar is-hollow" x="267.2" y="61" width="39.8" height="14" rx="7" style="--from:39;--len:11"/>
+<g class="link" style="--from:53"><path d="M317.86 59V44"/><path d="M314.36 49L317.86 44L321.36 49"/></g>
+<rect class="bar tone-sky" x="328.7" y="27" width="47.1" height="14" rx="7" style="--from:56;--len:13"/>
+<g class="link" style="--from:79"><path d="M411.98 43V58"/><path d="M408.48 53L411.98 58L415.48 53"/></g>
+<rect class="bar is-hollow" x="422.8" y="61" width="39.8" height="14" rx="7" style="--from:82;--len:11"/>
+<g class="pop check" style="--from:98"><circle cx="480.76" cy="68" r="8"/><path d="M477.15999999999997 68.2l2.6 2.7 4.8-5.4"/></g>
+<text class="pop note-text is-end" x="488" y="90" style="--from:100">ブロックなし</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">実装役と読み取り専用のレビュー役が、複数ラウンドで品質を詰めます。</p>
+          <p>1 つの Agent が自分のワークツリーで実装し、別の読み取り専用 Agent が毎ラウンド確認します。指摘があれば修正を繰り返し、ブロック要因がなくなるか上限ラウンドに達するまで続けます。</p>
+          <p class="way-fit"><span>向く用途</span> 取り込む前に別 Agent の目で確認したい変更。</p>
+        </div>
+      </li>
+      <li class="way" id="way-competition">
+        <h3>コンペ</h3>
+        <div class="way-score"><svg class="score score-competition" viewBox="0 0 500 166" role="img" aria-label="コンペ: 複数の Agent が個別に実装し、チェックと審査役の順位付けをもとに 1 つを採用します。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Agent</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Agent</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Agent</text>
+<path class="rule" d="M122 136H492"/><text class="lane" x="108" y="140">審査役</text>
+<g class="pop chord" style="--from:2"><path d="M133.24 34V102"/><circle cx="133.24" cy="34" r="4"/><circle cx="133.24" cy="68" r="4"/><circle cx="133.24" cy="102" r="4"/></g>
+<rect class="bar tone-sky" x="144.1" y="27" width="141.2" height="14" rx="7" style="--from:5;--len:39"/>
+<rect class="bar tone-lilac" x="144.1" y="61" width="184.6" height="14" rx="7" style="--from:5;--len:51"/>
+<rect class="bar tone-pink" x="144.1" y="95" width="112.2" height="14" rx="7" style="--from:5;--len:31"/>
+<g class="pop check" style="--from:48"><circle cx="299.76" cy="34" r="8"/><path d="M296.15999999999997 34.2l2.6 2.7 4.8-5.4"/></g>
+<g class="pop check" style="--from:60"><circle cx="343.2" cy="68" r="8"/><path d="M339.59999999999997 68.2l2.6 2.7 4.8-5.4"/></g>
+<g class="pop check" style="--from:40"><circle cx="270.8" cy="102" r="8"/><path d="M267.2 102.2l2.6 2.7 4.8-5.4"/></g>
+<text class="pop note-text" x="270.8" y="124" style="--from:40">チェック</text>
+<rect class="bar is-hollow" x="357.7" y="129" width="57.9" height="14" rx="7" style="--from:64;--len:16"/>
+<g class="pop rank is-first" style="--from:86"><circle cx="437.32" cy="34" r="9"/><text x="437.32" y="37.8">1</text></g>
+<g class="pop rank" style="--from:86"><circle cx="437.32" cy="102" r="9"/><text x="437.32" y="105.8">2</text></g>
+<g class="pop rank" style="--from:86"><circle cx="437.32" cy="68" r="9"/><text x="437.32" y="71.8">3</text></g>
+<g class="pop you is-left" style="--from:97"><path class="drop" d="M477.14 18V23"/><path class="gem" d="M477.14 6l6 6-6 6-6-6z"/><text class="note-text" x="467.14" y="16">あなたが採用</text></g>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">複数の Agent が個別に実装し、チェックと審査役の順位付けをもとに 1 つを採用します。</p>
+          <p>各 Agent は自分のワークツリーで互いに干渉せず実装します。全員が終わると指定のチェックコマンドを実行し、読み取り専用の審査役が理由付きで順位を付けます。採用した 1 案は未コミットの状態でフォルダーに取り込まれます。</p>
+          <p class="way-fit"><span>向く用途</span> 方針が決まっていないとき、または各 Agent の実装を比べたいとき。</p>
+        </div>
+      </li>
+      <li class="way" id="way-discussion">
+        <h3>ディスカッション</h3>
+        <div class="way-score"><svg class="score score-discussion" viewBox="0 0 500 132" role="img" aria-label="ディスカッション: あなたの指名に合わせて、複数 Agent が順番に意見を出します。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Agent</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Agent</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Agent</text>
+<g class="pop you" style="--from:4"><path class="drop" d="M140.48 18V23"/><path class="gem" d="M140.48 6l6 6-6 6-6-6z"/><text class="note-text" x="150.48" y="16">あなたが指名</text></g>
+<rect class="bar tone-sky" x="147.7" y="27" width="57.9" height="14" rx="7" style="--from:6;--len:16"/>
+<g class="pop you" style="--from:28"><path class="drop" d="M227.36 18V91"/><path class="gem" d="M227.36 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-pink" x="234.6" y="95" width="57.9" height="14" rx="7" style="--from:30;--len:16"/>
+<g class="pop you" style="--from:52"><path class="drop" d="M314.24 18V57"/><path class="gem" d="M314.24 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-lilac" x="321.5" y="61" width="57.9" height="14" rx="7" style="--from:54;--len:16"/>
+<g class="pop you" style="--from:76"><path class="drop" d="M401.12 18V23"/><path class="gem" d="M401.12 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-sky" x="408.4" y="27" width="65.2" height="14" rx="7" style="--from:78;--len:18"/>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">あなたの指名に合わせて、複数 Agent が順番に意見を出します。</p>
+          <p>ターンごとに次に話す Agent をあなたが選び、必要なら補足も添えられます。各 Agent には、前回の発言以降に他の Agent が述べた内容が共有されます。</p>
+          <p class="way-fit"><span>向く用途</span> 実装前に複数の視点でアプローチを議論したいとき。</p>
+        </div>
+      </li>
+      <li class="way" id="way-turns">
+        <h3>バトン</h3>
+        <div class="way-score"><svg class="score score-turns" viewBox="0 0 500 98" role="img" aria-label="バトン: 既存の会話同士で順番に作業を引き継ぎます。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">会話 A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">会話 B</text>
+<rect class="bar tone-sky" x="133.2" y="27" width="94.1" height="14" rx="7" style="--from:2;--len:26"/>
+<text class="pop note-text" x="133.24" y="22" style="--from:2">実装</text>
+<g class="pop you" style="--from:32"><path class="gem" d="M241.84 6l6 6-6 6-6-6z"/></g>
+<g class="link" style="--from:32"><path d="M241.84 43V58"/><path d="M238.34 53L241.84 58L245.34 53"/></g>
+<rect class="bar tone-lilac" x="256.3" y="61" width="86.9" height="14" rx="7" style="--from:36;--len:24"/>
+<text class="pop note-text" x="256.32" y="56" style="--from:36">レビュー</text>
+<g class="pop you" style="--from:64"><path class="gem" d="M357.68 6l6 6-6 6-6-6z"/></g>
+<g class="link" style="--from:64"><path d="M357.68 59V44"/><path d="M354.18 49L357.68 44L361.18 49"/></g>
+<rect class="bar tone-sky" x="372.2" y="27" width="108.6" height="14" rx="7" style="--from:68;--len:30"/>
+<text class="pop note-text" x="372.16" y="22" style="--from:68">修正</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">既存の会話同士で順番に作業を引き継ぎます。</p>
+          <p>ある会話が実装し、別の会話がレビューし、最初の会話が修正するという流れを、各自の文脈を保ったまま進められます。各ステップの送信前に、送る内容を確認・編集できます。</p>
+          <p class="way-fit"><span>向く用途</span> 文脈を持つ既存会話を活かし、1 ステップずつ確認したいとき。</p>
+        </div>
+      </li>
+      <li class="way" id="way-several">
+        <h3>一斉送信</h3>
+        <div class="way-score"><svg class="score score-several" viewBox="0 0 500 132" role="img" aria-label="一斉送信: 同じメッセージを複数の会話へ同時に送信します。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">会話 A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">会話 B</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">会話 C</text>
+<g class="pop you" style="--from:4"><path class="gem" d="M140.48 6l6 6-6 6-6-6z"/><text class="note-text" x="150.48" y="16">同一メッセージ</text></g>
+<g class="pop chord" style="--from:4"><path d="M140.48 34V102"/><circle cx="140.48" cy="34" r="4"/><circle cx="140.48" cy="68" r="4"/><circle cx="140.48" cy="102" r="4"/></g>
+<rect class="bar tone-sky" x="155.0" y="27" width="115.8" height="14" rx="7" style="--from:8;--len:32"/>
+<rect class="bar tone-lilac" x="155.0" y="61" width="181.0" height="14" rx="7" style="--from:8;--len:50"/>
+<rect class="bar tone-pink" x="155.0" y="95" width="79.6" height="14" rx="7" style="--from:8;--len:22"/>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">同じメッセージを複数の会話へ同時に送信します。</p>
+          <p>選んだ複数の会話へ同じ文章を一括送信し、それぞれのフォルダーと文脈で応答を得られます。回答は元の会話に残るため並べて比較でき、Git もコード作業も必須ではありません。</p>
+          <p class="way-fit"><span>向く用途</span> 同じ質問に対する複数 Agent の回答を一度に集めたいとき。</p>
+        </div>
+      </li>
+      <li class="way" id="way-comparison">
+        <h3>比較</h3>
+        <div class="way-score"><svg class="score score-comparison" viewBox="0 0 500 98" role="img" aria-label="比較: 複数の会話を列に並べて横並びで比較します。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">会話 A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">会話 B</text>
+<path class="pop guide" d="M140.48 22V80" style="--from:4"/>
+<rect class="bar tone-sky" x="151.3" y="27" width="97.7" height="14" rx="7" style="--from:7;--len:27"/>
+<rect class="bar tone-lilac" x="151.3" y="61" width="133.9" height="14" rx="7" style="--from:7;--len:37"/>
+<path class="pop guide" d="M314.24 22V80" style="--from:52"/>
+<rect class="bar tone-sky" x="325.1" y="27" width="112.2" height="14" rx="7" style="--from:55;--len:31"/>
+<rect class="bar tone-lilac" x="325.1" y="61" width="68.8" height="14" rx="7" style="--from:55;--len:19"/>
+<text class="pop note-text" x="140.48" y="16" style="--from:4">横並び比較</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">複数の会話を列に並べて横並びで比較します。</p>
+          <p>会話ごとに 1 列を割り当て、依頼内容と回答を横並びで見比べられます。</p>
+          
+        </div>
+      </li>
+    </ol>
+    <ul class="legend" aria-hidden="true">
+      <li><svg viewBox="0 0 34 14"><rect class="bar tone-sky" x="1" y="0" width="32" height="14" rx="7"/></svg>作業する Agent</li>
+      <li><svg viewBox="0 0 34 14"><rect class="bar is-hollow" x="1" y="0.75" width="32" height="12.5" rx="6.25"/></svg>読み取り専用 Agent</li>
+      <li><svg viewBox="0 0 14 14"><path class="gem" d="M7 1l6 6-6 6-6-6z"/></svg>あなた</li>
+    </ul>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">C</span><span>仕組み</span></p>
+  <h2>ローカル動作で、責任の境界が明確。</h2>
+  <p class="lede">Synchord が接続するのは、あなたのマシンに導入済みの Agent です。ご自身のアカウントで各社プログラムを使い、実行環境も判断も手元に保てます。</p>
+</header>
+    <div class="yours-grid">
+      <ul class="points">
+        <li><h3>各社のプログラムを直接起動</h3><p>各 Agent は各社自身のプログラム（CLI、または Antigravity の言語サーバー）をご自身のアカウントで動かします。サインイン状態は各社のホームディレクトリ側でそのまま管理され、Synchord がモデルを再販したり中継したりすることはありません。</p></li>
+        <li><h3>agentd が承認を一元管理</h3><p>Rust 製サービス agentd が Agent プロセスの実行、会話記録の保存、すべての承認を管理します。あなたの応答は、確認を求めたサービスと Agent にだけ返されます。</p></li>
+        <li><h3>Windows・WSL 2 を選択、または併用</h3><p>初回起動時に、Agent を Windows 上で動かすか WSL 2 内で動かすかを選べます。プロジェクトと会話はそれぞれ別々に保存され、両方を同時に動かすことも可能です。</p></li>
+        <li><h3>再開できない会話は明示し、黙って置き換えない</h3><p>複数ターン、中断、承認、復元を経ても、会話は元のワークスペース・Agent・接続方式を維持します。Agent が会話を再開できない場合はその旨をはっきり伝え、黙って新しい会話にすり替えることはありません。</p></li>
+      </ul>
+      <figure class="stack">
+        <figcaption>実行時のレイヤー構成</figcaption>
+        <ol>
+          <li class="stack-layer"><strong>ワークベンチ</strong><span>React と TypeScript：画面の表示と操作を担当</span></li>
+          <li class="stack-link"><span>単一の型付きホストインターフェース</span></li>
+          <li class="stack-layer"><strong>デスクトップホスト</strong><span>Electron：ネイティブウィンドウ、サービス起動、Windows・WSL 間のパス変換</span></li>
+          <li class="stack-link"><span>stdio 上の JSON-RPC（サービスごとに 1 接続）</span></li>
+          <li class="stack-layer is-core"><strong>agentd</strong><span>Rust：Agent プロセス、会話記録、承認、Git、ワークツリー、ターミナルを管理。Windows・WSL・両方で動作</span></li>
+          <li class="stack-link"><span>Agent・接続方式ごとに 1 つのアダプター</span></li>
+          <li class="stack-layer"><strong>各社の Agent 本体</strong><span>CLI・app-server・言語サーバーと、それぞれのワークスペース</span></li>
+        </ol>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">D</span><span>その他の機能</span></p>
+  <h2>履歴、利用量、スマートフォン連携、3 言語対応。</h2>
+  
+</header>
+    <div class="more-grid">
+      <ul class="more-list">
+        <li><h3>Agent 自身の履歴を読み込み</h3><p>Synchord の外で始めた過去の会話も読み込み、そのまま続きを進められます。</p></li>
+        <li><h3>状態と利用量</h3><p>各 Agent のバージョン、サインイン状態、プランの利用枠（各社が提供する場合）、トークン消費量をまとめて確認できます。</p></li>
+        <li><h3>スマートフォン連携</h3><p>Android アプリのビルド済みファイルは配布しておらず、ソースからビルドして使います。ご自身の Cloudflare アカウントにデプロイした中継サービス経由でデスクトップとつながり、スマートフォンから会話の確認や承認・質問への応答が行えます。スマートフォンとデスクトップ間のメッセージは、中継サービスが持たない鍵で暗号化されます。</p></li>
+        <li><h3>3 つの言語とライト・ダーク</h3><p>画面表示は英語・簡体字中国語・日本語に対応し、ライトモードとダークモードを切り替えられます。</p></li>
+      </ul>
+      <figure class="relay" data-relay data-step="2">
+        <div class="stage relay-stage" role="img" aria-label="スマートフォンの接続を示す図。デスクトップとスマートフォンがそれぞれ自分の中継サービスへ外向きに接続し、中継サービスは両者の間で暗号化されたメッセージを受け渡します。図では、デスクトップで Claude Code がユニットテストの実行を求め、スマートフォンには同じ依頼が「拒否」「今回だけ許可」「このセッションでは許可」の選択肢とともに表示されています。">
+          <div class="relay-node"><span class="relay-cloud"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.25 18.5z"/></svg></span><p><strong>あなたの中継サービス</strong><small>ご自身の Cloudflare アカウント上</small></p></div>
+          <span class="wire wire-phone"><i class="packet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg></i></span>
+          <span class="wire wire-desk"><i class="packet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg></i></span>
+          <ul class="relay-notes">
+            <li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M5.5 5 2.5 8l3 3M10.5 5l3 3-3 3"/></svg><span>双方が外向きに接続するため、VPN もポート開放も不要です。</span></li>
+            <li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg><span>中継サービスが持たない鍵で暗号化され、中継サービスは転送のみで保存しません。</span></li>
+          </ul>
+          <div class="relay-desk">
+            <div class="window"><div class="cam" style="--cx:360;--cy:233;--cw:720"><div class="cam-world">
+              <picture><img src="../assets/shots/phone-settings-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="0" data-view="400,225,640"></picture>
+              <picture><img src="../assets/shots/approval-command-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="1" data-view="360,233,720"></picture>
+              <picture><img src="../assets/shots/conversation-ja@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="2" data-view="450,215,800"></picture>
+              <span class="relay-scan" style="left:29.44%;top:36.56%;width:12.29%;height:19.67%"><i></i></span>
+            </div></div></div>
+            <p class="relay-label">あなたのデスクトップ</p>
+          </div>
+          <div class="relay-phone">
+            <div class="phone"><div class="phone-screen">
+              <picture><img src="../assets/phone/pair-ja.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="0"></picture>
+              <picture><img src="../assets/phone/list-ja.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="1"></picture>
+              <picture><img src="../assets/phone/approval-ja.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="2"></picture>
+              <picture><img src="../assets/phone/done-ja.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="3"></picture>
+              <i class="relay-tap tap-scan" style="left:50%;top:37.68%"></i><i class="relay-tap tap-open" style="left:50%;top:20.53%"></i><i class="relay-tap tap-allow" style="left:72%;top:32.13%"></i>
+            </div></div>
+            <p class="relay-label">あなたのスマートフォン</p>
+          </div>
+        </div>
+        <div class="relay-under">
+          <ol class="relay-steps" data-views="400,225,640;360,233,720;360,233,720;450,215,800">
+            <li class="relay-step" data-relay-step="0"><span class="relay-count" aria-hidden="true">1</span><span class="relay-text"><strong>ペアリング</strong><span>「設定 → スマートフォン」の QR コードを読み取るか、ペアリングコードを手入力します。コードは 1 回限り、5 分間有効です。</span></span></li>
+            <li class="relay-step" data-relay-step="1"><span class="relay-count" aria-hidden="true">2</span><span class="relay-text"><strong>承認を転送</strong><span>デスクトップの Claude Code がテスト実行を求めると、同じ承認依頼がスマートフォンに届きます。</span></span></li>
+            <li class="relay-step" data-relay-step="2"><span class="relay-count" aria-hidden="true">3</span><span class="relay-text"><strong>承認を返す</strong><span>スマートフォン側で「今回だけ許可」をタップします。</span></span></li>
+            <li class="relay-step" data-relay-step="3"><span class="relay-count" aria-hidden="true">4</span><span class="relay-text"><strong>処理を再開</strong><span>デスクトップ側が応答を受け取り、ターンを最後まで完了させます。</span></span></li>
+          </ol>
+          <button type="button" class="relay-toggle" data-play="再生" data-pause="一時停止" hidden>一時停止</button>
+        </div>
+        <figcaption>左右の画面はいずれも実アプリのスクリーンショットで、同じデモ会話のものです。スマートフォンの枠・中継サービス・移動するメッセージはこのページで描画しています。表示中のペアリングコードは例です。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="companion" id="companion">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">E</span><span>デスクトップマスコット</span></p>
+  <h2>Agent の状態を一目で把握。</h2>
+  <p class="lede">デスクトップ上の小さなキャラクターが、Agent が考え中・作業中・承認待ち・完了のどの状態にあるかを分かりやすく表示します。簡単な承認や短い返信も、マスコットからそのまま行えます。</p>
+</header>
+    <div class="companion-grid">
+      <div class="stage companion-stage">
+        <div class="chan" data-chan="play" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">待機中</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="../assets/companion/synchord-still.webp" width="584" height="1000" alt="Synchordちゃん" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+      </div>
+      <div class="companion-play">
+        <p class="try-label" id="try-label">状態を切り替えて動きを確認</p>
+        <ul class="moves" aria-labelledby="try-label">
+          <li><button type="button" data-try="idle" aria-pressed="true"><span class="move-name">待機</span><span class="move-when">何もしていないとき</span></button></li>
+          <li><button type="button" data-try="thinking" aria-pressed="false"><span class="move-name">考え中</span><span class="move-when">Agent が考えているとき</span></button></li>
+          <li><button type="button" data-try="working" aria-pressed="false"><span class="move-name">作業中</span><span class="move-when">コマンド実行やファイル編集をしているとき</span></button></li>
+          <li><button type="button" data-try="approval" aria-pressed="false"><span class="move-name">承認待ち</span><span class="move-when">承認を待っているとき</span></button></li>
+          <li><button type="button" data-try="completed" aria-pressed="false"><span class="move-name">完了</span><span class="move-when">ターンが終わったとき</span></button></li>
+          <li><button type="button" data-try="error" aria-pressed="false"><span class="move-name">エラー</span><span class="move-when">ターンがエラーで止まったとき</span></button></li>
+          <li class="is-wide"><button type="button" data-try="agent" aria-pressed="false"><span class="move-name">長いタスク</span><span class="move-when">約 2 分で集中し、終わるとひと息つきます</span></button></li>
+          <li class="is-wide"><button type="button" data-try="doze" aria-pressed="false"><span class="move-name">うたた寝</span><span class="move-when">10 分間操作がないとき（0〜6 時は 2 分）</span></button></li>
+        </ul>
+        <ul class="companion-notes">
+          <li>ポインターを重ねると手を振り、ダブルクリックでつつくと反応します。デスクトップ上でも同じ挙動です。</li>
+          <li class="is-quiet">ブラウザーが動画再生に対応していれば動き、未対応の場合はアプリと同じく静止画で表示されます。</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="cast-title">選べるキャラクター</h3>
+    <div class="cast" data-cast>
+      <ul class="cast-thumbs" aria-label="キャラクターを切り替え">
+        <li><button type="button" class="cast-thumb is-own" data-who="synchord" aria-pressed="true" aria-controls="who-synchord">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/synchord.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Synchordちゃん</span>
+          <span class="cast-thumb-tag">Synchord オリジナル</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="claude" aria-pressed="false" aria-controls="who-claude">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/claude.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Claudeちゃん</span>
+          <span class="cast-thumb-tag">非公式ファンキャラクター</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="gpt" aria-pressed="false" aria-controls="who-gpt">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/gpt.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">GPTちゃん</span>
+          <span class="cast-thumb-tag">非公式ファンキャラクター</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="gemini" aria-pressed="false" aria-controls="who-gemini">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/gemini.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Geminiちゃん</span>
+          <span class="cast-thumb-tag">非公式ファンキャラクター</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="grok" aria-pressed="false" aria-controls="who-grok">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/grok.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Grokちゃん</span>
+          <span class="cast-thumb-tag">非公式ファンキャラクター</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="muse" aria-pressed="false" aria-controls="who-muse">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/muse.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Museちゃん</span>
+          <span class="cast-thumb-tag">非公式ファンキャラクター</span>
+        </button></li>
+      </ul>
+      <article class="who is-own is-on" id="who-synchord">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/synchord.webp" alt="Synchordちゃん · ふだん" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>ふだん</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/synchord-agent.webp" alt="Synchordちゃん · 集中" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>集中</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Synchordちゃん</h4>
+          <p class="who-line">Synchord オリジナルのキャラクター。アプリに同梱。</p>
+          <p class="who-long"><strong>長いタスク</strong><span>約 2 分で集中し、終わるとひと息つきます</span></p>
+          <p class="who-note">動画ファイルはアプリに同梱されています。上で再生しているのがその動画です。</p>
+        </div>
+      </article>
+      <article class="who" id="who-claude">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/claude.webp" alt="Claudeちゃん · ふだん" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>ふだん</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/claude-agent.webp" alt="Claudeちゃん · 集中" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>集中</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Claudeちゃん</h4>
+          <p class="who-line">Claude から着想を得た非公式のファンキャラクター。</p>
+          <p class="who-long"><strong>長いタスク</strong><span>約 2 分で集中し、終わるとひと息つきます</span></p>
+          <p class="who-note">動画ファイルは選択時にダウンロードされます。このページでは静止画を掲載しています。</p>
+        </div>
+      </article>
+      <article class="who" id="who-gpt">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gpt.webp" alt="GPTちゃん · ふだん" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>ふだん</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gpt-agent.webp" alt="GPTちゃん · 集中" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>集中</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">GPTちゃん</h4>
+          <p class="who-line">GPT から着想を得た非公式のファンキャラクター。</p>
+          <p class="who-long"><strong>長いタスク</strong><span>約 2 分で集中し、終わるとひと息つきます</span></p>
+          <p class="who-note">動画ファイルは選択時にダウンロードされます。このページでは静止画を掲載しています。</p>
+        </div>
+      </article>
+      <article class="who" id="who-gemini">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gemini.webp" alt="Geminiちゃん · ふだん" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>ふだん</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gemini-agent.webp" alt="Geminiちゃん · 集中" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>集中</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Geminiちゃん</h4>
+          <p class="who-line">Gemini から着想を得た非公式のファンキャラクター。</p>
+          <p class="who-long"><strong>長いタスク</strong><span>約 2 分で集中し、終わるとひと息つきます</span></p>
+          <p class="who-note">動画ファイルは選択時にダウンロードされます。このページでは静止画を掲載しています。</p>
+        </div>
+      </article>
+      <article class="who" id="who-grok">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/grok.webp" alt="Grokちゃん · ふだん" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>ふだん</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/grok-agent.webp" alt="Grokちゃん · 集中" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>集中</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Grokちゃん</h4>
+          <p class="who-line">Grok から着想を得た非公式のファンキャラクター。</p>
+          <p class="who-long"><strong>長いタスク</strong><span>約 2 分で集中し、終わるとひと息つきます</span></p>
+          <p class="who-note">動画ファイルは選択時にダウンロードされます。このページでは静止画を掲載しています。</p>
+        </div>
+      </article>
+      <article class="who" id="who-muse">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/muse.webp" alt="Museちゃん · ふだん" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>ふだん</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/muse-agent.webp" alt="Museちゃん · 集中" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>集中</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Museちゃん</h4>
+          <p class="who-line">Muse から着想を得た非公式のファンキャラクター。</p>
+          <p class="who-long"><strong>長いタスク</strong><span>約 2 分で集中し、終わるとひと息つきます</span></p>
+          <p class="who-note">動画ファイルは選択時にダウンロードされます。このページでは静止画を掲載しています。</p>
+        </div>
+      </article>
+    </div>
+    <p class="notice">Synchordちゃんは Synchord オリジナルのキャラクターで、アプリに同梱されています。Claudeちゃん、GPTちゃん、Geminiちゃん、Grokちゃん、Museちゃんは、同名の AI 製品から着想を得た非公式のファンキャラクターであり、Anthropic、OpenAI、Google、SpaceXSI、Meta が制作・承認・推奨したものではありません。これらは選んだときにダウンロードされます。6 人はいずれも AI の画像・動画生成ツールで作りました。画像と動画は MIT ライセンスの対象外であり、Synchord の一部としてのみ、非商用で利用できます。</p>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">F</span><span>ダウンロードと導入</span></p>
+  <h2>Synchord をインストールして始める。</h2>
+  
+</header>
+    <div class="get-grid">
+      <ol class="get-steps">
+        <li><span class="get-count" aria-hidden="true">1</span><h3>Windows 版インストーラーを取得</h3><p>リポジトリの Releases ページからインストーラーをダウンロードします。</p></li>
+        <li><span class="get-count" aria-hidden="true">2</span><h3>SmartScreen の警告を通過</h3><p>コード署名をしていないため、初回起動時に Windows SmartScreen の警告が出ます。<strong>詳細情報</strong>をクリックし、続けて<strong>実行</strong>を選んでください。</p></li>
+        <li><span class="get-count" aria-hidden="true">3</span><h3>Agent を導入してサインイン</h3><p>使いたい Agent をインストールし、ご自身のアカウントでサインインしておけば、Synchord が自動で検出します。</p></li>
+        <li><span class="get-count" aria-hidden="true">4</span><h3>実行環境を選択</h3><p>初回起動時に、Agent を Windows 上で動かすか、WSL 2 内で動かすかを選びます。</p></li>
+      </ol>
+      <div class="get-side">
+        <div class="actions">
+          <a class="button primary" href="https://github.com/lkq9873/Synchord/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Releases からダウンロード</a>
+          <a class="button" href="https://github.com/lkq9873/Synchord">ソースを見る<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </div>
+        <dl class="get-notes">
+          <div><dt>権限モード</dt><dd>新しい会話は既定で各 Agent 自身のフルアクセスモード（承認確認なし・サンドボックスなし）で始まりますが、入力欄の下で別の権限モードに切り替えられます。ある Agent を初めてこのモードで始める際は、Synchord が事前に確認を求めます。</dd></div>
+          <div><dt>Linux</dt><dd>Linux 版デスクトップアプリも同じソースからビルドできますが、ほとんどテストしていません。</dd></div>
+          <div><dt>Android</dt><dd>Android アプリのビルド済みファイルは配布していません。apps/mobile をご自身の署名鍵でソースからビルドしてください。</dd></div>
+          <div><dt>個人プロジェクト</dt><dd>個人プロジェクトとして現状のまま公開しており、サポートは保証しません。Issue は歓迎します。Pull Request は目を通すことがあっても、マージしない場合があります。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="built">
+      <div class="built-text"><h3>技術構成とテスト</h3><p>Electron 製デスクトップアプリ（React・TypeScript）が Rust 製サービス agentd と通信します。ビルドにもテスト実行にも Agent 本体は不要で、テストはフィクスチャを使いモデル呼び出しを行いません。</p></div>
+      <blockquote><p>このコードベースの大半は、Synchord が動かしているコーディング Agent 自身によって書かれました。</p></blockquote>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top" aria-label="先頭へ戻る">
+        <span class="brand-tile"><img src="../assets/brand/ribbon.svg" width="34" height="34" alt=""></span>
+        <span class="wordmark">Synchord</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="https://github.com/lkq9873/Synchord">リポジトリ</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/releases">Releases</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/README.ja.md">README</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/docs/ARCHITECTURE.md">アーキテクチャ</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/docs/DEVELOPMENT.md">開発ドキュメント</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/issues">Issue</a></li>
+      </ul>
+    </div>
+    <div class="foot-notes">
+      <section><h2>商標</h2><p>Codex と OpenAI は OpenAI の商標です。Claude と Claude Code は Anthropic の商標です。Antigravity、Gemini、Google は Google LLC の商標です。Grok は SpaceX Super Intelligence LLC の商標です。Muse と Meta は Meta Platforms, Inc. の商標です。Synchord は独立したプロジェクトであり、これらの企業との提携や推奨はありません。これらの名称とマークは、会話がどの Agent を使っているかを示すためだけに使用しています。商標権者の方がマークの削除を希望される場合は、Issue でお知らせください。削除します。</p></section>
+      <section><h2>ライセンス</h2><p>コードとドキュメントは MIT ライセンスのもとで公開しています。マスコットキャラクターの画像と動画、各 Agent の名称とマークは対象外です。何に使えるかは ASSETS.md に記載しています。 <a href="https://github.com/lkq9873/Synchord/blob/HEAD/LICENSE">MIT ライセンス</a> · <a href="https://github.com/lkq9873/Synchord/blob/HEAD/ASSETS.md">ASSETS.md</a></p>
+      <h2>このページについて</h2><p>このページは、ほかのサイトから何も読み込まず、アクセス解析も行いません。スクリーンショットはアプリの実際の画面です。</p></section>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="page-data">{"base":"../","clips":"../assets/companion/clips/","ui":{"agent":"Claude Code","session":"Notes.py search function","idle":"待機中","thinking":"思考中","tool":"ツール","approval":"承認が必要","completed":"完了","error":"エラー","saysApproval":"Claude Code が承認を待っています","saysCompleted":"Claude Code が終わりました","saysError":"Claude Code でエラーが起きました","companionTitle":"Synchord マスコット"},"agents":[{"id":"codex","name":"Codex"},{"id":"claude","name":"Claude Code"},{"id":"antigravity","name":"Antigravity"},{"id":"grok","name":"Grok Build"},{"id":"muse","name":"Muse Code"}]}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

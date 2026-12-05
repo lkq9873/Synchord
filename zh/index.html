@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchord：本地多 Agent 编程工作台</title>
+<meta name="description" content="Synchord 是一款本地桌面应用，将 Codex、Claude Code、Antigravity、Grok Build 和 Muse Code 接入同一个窗口，统一管理对话、审批、文件、终端与 Git，并支持多 Agent 分工、互审、竞争和交接。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffcf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Synchord：本地多 Agent 编程工作台">
+<meta property="og:description" content="Synchord 是一款本地桌面应用，将 Codex、Claude Code、Antigravity、Grok Build 和 Muse Code 接入同一个窗口，统一管理对话、审批、文件、终端与 Git，并支持多 Agent 分工、互审、竞争和交接。">
+<meta property="og:url" content="https://lkq9873.github.io/Synchord/zh/">
+<meta property="og:image" content="https://lkq9873.github.io/Synchord/assets/brand/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lkq9873.github.io/Synchord/zh/">
+<link rel="icon" href="../assets/brand/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/brand/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://lkq9873.github.io/Synchord/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lkq9873.github.io/Synchord/zh/">
+<link rel="alternate" hreflang="ja" href="https://lkq9873.github.io/Synchord/ja/">
+<link rel="alternate" hreflang="x-default" href="https://lkq9873.github.io/Synchord/">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+document.documentElement.classList.add("js");
+// The fonts are asked for early, except from a file:// page, where a preload is refused (the stylesheet still loads them).
+if (location.protocol !== "file:") for (const font of ["inter","noto-serif-sc"]) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "../assets/fonts/" + font + ".woff2" }));
+</script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><symbol id="mark-codex" viewBox="0 0 20 20"><path d="M11.248 18.25q-.825 0-1.568-.314a4.3 4.3 0 0 1-1.32-.874 4 4 0 0 1-1.304.214 4 4 0 0 1-2.046-.544 4.27 4.27 0 0 1-1.518-1.485 4 4 0 0 1-.56-2.095q0-.48.131-1.04A4.4 4.4 0 0 1 2.04 10.71a4.07 4.07 0 0 1 .017-3.4 4.2 4.2 0 0 1 1.056-1.418 3.8 3.8 0 0 1 1.6-.842 3.9 3.9 0 0 1 .76-1.683q.593-.759 1.451-1.188a4.04 4.04 0 0 1 1.832-.429q.825 0 1.567.313.742.314 1.32.875a4 4 0 0 1 1.304-.215q1.106 0 2.046.545a4.14 4.14 0 0 1 1.501 1.485q.578.941.578 2.095 0 .48-.132 1.04.66.61 1.023 1.419.363.792.363 1.666 0 .892-.38 1.717a4.3 4.3 0 0 1-1.072 1.435 3.8 3.8 0 0 1-1.584.825 3.8 3.8 0 0 1-.775 1.683 4.06 4.06 0 0 1-1.436 1.188 4.04 4.04 0 0 1-1.832.429m-4.076-2.062q.825 0 1.435-.347l3.103-1.782a.36.36 0 0 0 .164-.313v-1.42L7.881 14.62a.67.67 0 0 1-.726 0l-3.118-1.798a.5.5 0 0 1-.017.115v.198q0 .841.396 1.551.413.693 1.139 1.089a3.2 3.2 0 0 0 1.617.412m.165-2.69a.4.4 0 0 0 .181.05q.083 0 .165-.05l1.238-.71-3.977-2.31a.7.7 0 0 1-.363-.643v-3.58q-.825.362-1.32 1.122a2.9 2.9 0 0 0-.495 1.65q0 .809.413 1.55.412.743 1.072 1.123zm3.91 3.663q.875 0 1.585-.396a2.96 2.96 0 0 0 1.534-2.64v-3.564a.32.32 0 0 0-.165-.297l-1.254-.726v4.604a.7.7 0 0 1-.363.643l-3.119 1.799a3 3 0 0 0 1.783.577m.627-6.039V8.878L10.01 7.822 8.129 8.878v2.244l1.881 1.056zM7.057 5.859a.7.7 0 0 1 .363-.644l3.119-1.798a3 3 0 0 0-1.782-.578q-.874 0-1.584.396A2.96 2.96 0 0 0 6.05 4.324a3.07 3.07 0 0 0-.396 1.551v3.547q0 .199.165.314l1.237.726zm8.383 7.887q.825-.364 1.303-1.123.495-.758.495-1.65a3.15 3.15 0 0 0-.412-1.55q-.413-.743-1.073-1.123l-3.086-1.782q-.099-.065-.181-.049a.3.3 0 0 0-.165.05l-1.238.692 3.993 2.327a.6.6 0 0 1 .264.264.64.64 0 0 1 .1.363zm-3.317-8.382a.63.63 0 0 1 .726 0l3.135 1.831v-.297q0-.792-.396-1.501a2.86 2.86 0 0 0-1.105-1.155q-.71-.43-1.65-.43-.825 0-1.436.347L8.294 5.941a.36.36 0 0 0-.165.314v1.418z"/></symbol><symbol id="mark-claude" viewBox="0 0 100 100"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></symbol><symbol id="mark-antigravity" viewBox="0 0 65 65"><path d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 0 0 1.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 0 0 5.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 0 0-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 0 0-2 5.906 1.485 1.485 0 0 1-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 0 0-2-5.905c-2.151-5-5.103-9.375-8.854-13.125C16.405 40.99 12.03 38.037 7.03 35.885a38.973 38.973 0 0 0-5.905-2A1.485 1.485 0 0 1 0 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 0 0 5.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 0 0 1.999-5.905A1.485 1.485 0 0 1 32.447 0Z"/></symbol><symbol id="mark-grok" viewBox="0.36 0.5 33.33 32"><path d="M13.2371 21.0407 24.3186 12.8506c.5433-.4015 1.3198-.2449 1.5787.3788 1.3624 3.2891.7537 7.2418-1.957 9.9557-2.7106 2.7138-6.4822 3.309-9.9295 1.9535l-3.7659 1.7457c5.4014 3.6963 11.9604 2.7822 16.0591-1.3242 3.2511-3.255 4.258-7.6918 3.3165-11.6928l.0085.0085c-1.3653-5.8777.3357-8.2271 3.82-13.0312l.2474-.3446-4.5851 4.5906v-.0142L13.2343 21.0436Z"/><path d="M10.9503 23.0313c-3.8769-3.7078-3.2085-9.446.0995-12.755 2.4461-2.4491 6.4538-3.4486 9.9523-1.9792l3.7574-1.7371c-.6769-.4898-1.5445-1.0167-2.54-1.3869-4.4997-1.8539-9.8869-.9312-13.5447 2.7281-3.5185 3.5226-4.6249 8.939-2.7249 13.5609 1.4193 3.4543-.9074 5.8976-3.2511 8.3638-.8305.8743-1.6639 1.7486-2.3352 2.6741l10.5838-9.4659Z"/></symbol><symbol id="mark-muse" viewBox="0 0 800 800"><path d="M197 313C131 313 63 277 63 225c0-48 57-80 119-80 66 0 134 36 134 89 0 50-60 79-119 79Z"/><path d="M95 567c-40 0-66-27-66-68 0-70 76-150 146-150 41 0 65 27 65 67 0 72-76 151-145 151Z"/><path d="M365 660c0 52-27 109-75 109-56 0-96-78-96-143 0-53 27-108 75-108 58 0 96 81 96 142Z"/><path d="M553 742c-71 0-155-62-155-128 0-43 36-64 78-64 72 0 157 63 157 127 0 42-37 65-80 65Z"/><path d="M785 439c0 66-90 116-158 116-52 0-85-30-85-69 0-64 88-115 158-115 51 0 85 27 85 68Z"/><path d="M596 356c-46 0-71-46-71-95 0-66 45-152 107-152 46 0 70 48 70 96 0 64-43 151-106 151Z"/><path d="M502 172c0 41-22 71-63 71-69 0-136-86-136-156 0-40 22-72 64-72 69 0 135 86 135 157Z"/></symbol>
+<linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc8ff"/><stop offset=".3" stop-color="#b9a6ff"/><stop offset=".58" stop-color="#ff9ebb"/><stop offset=".8" stop-color="#ffc08d"/><stop offset="1" stop-color="#86ddc7"/></linearGradient>
+</defs></svg>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Synchord">
+    <span class="brand-tile"><img src="../assets/brand/ribbon.svg" width="34" height="34" alt=""></span>
+    <span class="wordmark">Synchord</span>
+  </a>
+  <nav class="top-nav" aria-label="目录">
+    <a href="#tour">使用流程</a>
+    <a href="#together">协作</a>
+    <a href="#yours">运行机制</a>
+    <a href="#companion">桌宠</a>
+    <a href="#get">下载</a>
+  </nav>
+  <div class="top-side">
+    <nav class="langs" aria-label="语言">
+      <a href="../index.html" lang="en" hreflang="en">English</a>
+      <a href="../zh/index.html" lang="zh-Hans" aria-current="page">简体中文</a>
+      <a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+    <a class="button small" href="https://github.com/lkq9873/Synchord">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-top">
+      <div class="hero-title">
+        <p class="kicker hero-kicker"><span>本地多 Agent 桌面应用</span></p>
+        <h1><span class="line">多 Agent 编程，</span> <span class="line is-second">一套<span class="swash">本地工作台<svg class="swash-line" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 12C52 3 96 15 150 9s98-8 147 1" pathLength="1"/></svg></span>。</span></h1>
+      </div>
+      <div class="hero-intro">
+        <p class="lede hero-lede">将 Codex、Claude Code、Antigravity、Grok Build（终端版）、Muse Code 放入同一个窗口：对话、审批、文件、终端、Git 在一处，支持分工、互审、同题竞争与交接。</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/lkq9873/Synchord/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>下载 Windows 版</a>
+          <a class="button" href="https://github.com/lkq9873/Synchord">查看 GitHub 源码<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-figure">
+      <div class="stage hero-stage">
+        <div class="window">
+          <picture>
+            
+            <img src="../assets/shots/competition-ranked-zh.webp" srcset="../assets/shots/competition-ranked-zh.webp 1440w, ../assets/shots/competition-ranked-zh@2x.webp 2880w" sizes="(min-width: 960px) 62vw, 94vw" width="1440" height="900" alt="Synchord 的窗口：中间是一段 Claude Code 对话，左边是这个项目里的几段对话，右边是一场已经结束的竞争，Claude Code、Codex 和 Grok Build 依次排在第一、第二、第三，每一版都检查通过，并各有一个采纳按钮。" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="chan" data-chan="hero" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">空闲</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="../assets/companion/synchord-still.webp" width="584" height="1000" alt="Synchord 娘" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+      </div>
+      <figcaption>真实软件截图：中间是一段 Claude Code 对话，右侧是 Claude Code、Codex 和 Grok Build 刚完成的竞争结果，由 Codex 担任裁判排名。旁边的桌宠 Synchord 娘是本页放上去的，播放她自带的片段。</figcaption>
+    </figure>
+
+    <div class="staff-wrap">
+      <p class="staff-label">已接入的 Agent</p>
+      <svg class="staff" viewBox="0 0 1180 190" role="img" aria-label="已接入的 Agent: Codex, Claude Code, Antigravity, Grok Build, Muse Code. 支持列表保持开放，后续可按同样方式接入更多 Agent。">
+<defs><linearGradient id="staff-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".03" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="staff-mask"><rect width="1180" height="190" fill="url(#staff-fade)"/></mask></defs>
+<g class="lines" mask="url(#staff-mask)"><path d="M0 70H1180"/><path d="M0 86H1180"/><path d="M0 102H1180"/><path d="M0 118H1180"/><path d="M0 134H1180"/></g>
+<image class="clef" href="../assets/brand/ribbon.svg" x="18" y="14" width="170" height="170"/>
+<g class="note note-codex" style="--i:0">
+<path class="stem" d="M254.5 126V62"/>
+<circle class="head" cx="236" cy="126" r="19"/>
+<use href="#mark-codex" x="225" y="115" width="22" height="22"/>
+<text class="lyric" x="236" y="176">Codex</text>
+</g>
+<g class="note note-claude" style="--i:1">
+<path class="stem" d="M414.5 110V46"/>
+<circle class="head" cx="396" cy="110" r="19"/>
+<use href="#mark-claude" x="385" y="99" width="22" height="22"/>
+<text class="lyric" x="396" y="176">Claude Code</text>
+</g>
+<g class="note note-antigravity" style="--i:2">
+<path class="stem" d="M574.5 94V30"/>
+<circle class="head" cx="556" cy="94" r="19"/>
+<use href="#mark-antigravity" x="545" y="83" width="22" height="22"/>
+<text class="lyric" x="556" y="176">Antigravity</text>
+</g>
+<g class="note note-grok" style="--i:3">
+<path class="stem" d="M697.5 78V142"/>
+<circle class="head" cx="716" cy="78" r="19"/>
+<use href="#mark-grok" x="705" y="67" width="22" height="22"/>
+<text class="lyric" x="716" y="176">Grok Build</text>
+</g>
+<g class="note note-muse" style="--i:4">
+<path class="stem" d="M857.5 62V126"/>
+<circle class="head" cx="876" cy="62" r="19"/>
+<use href="#mark-muse" x="865" y="51" width="22" height="22"/>
+<text class="lyric" x="876" y="176">Muse Code</text>
+</g>
+<g class="note note-next" style="--i:5">
+<path class="ledger" d="M1004 54H1068"/>
+<circle class="head" cx="1036" cy="54" r="19"/>
+<path class="plus" d="M1029 54H1043M1036 47V61"/>
+<text class="lyric" x="1036" y="176">更多</text>
+</g>
+</svg>
+      <ul class="agents">
+        <li class="agent agent-codex"><svg class="mark mark-codex" aria-hidden="true" focusable="false"><use href="#mark-codex"/></svg><span>Codex</span></li>
+        <li class="agent agent-claude"><svg class="mark mark-claude" aria-hidden="true" focusable="false"><use href="#mark-claude"/></svg><span>Claude Code</span></li>
+        <li class="agent agent-antigravity"><svg class="mark mark-antigravity" aria-hidden="true" focusable="false"><use href="#mark-antigravity"/></svg><span>Antigravity</span></li>
+        <li class="agent agent-grok"><svg class="mark mark-grok" aria-hidden="true" focusable="false"><use href="#mark-grok"/></svg><span>Grok Build</span></li>
+        <li class="agent agent-muse"><svg class="mark mark-muse" aria-hidden="true" focusable="false"><use href="#mark-muse"/></svg><span>Muse Code</span></li>
+        <li class="agent agent-next"><span aria-hidden="true">+</span><span>更多</span></li>
+      </ul>
+      <div class="staff-foot">
+        <p class="staff-note">支持列表保持开放，后续可按同样方式接入更多 Agent。</p>
+        <p class="promise">直接调用各厂商自己的程序，使用你自己的账号登录；Synchord 不转售、也不代理任何模型。</p>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li>主要为 Windows 11 开发</li>
+      <li>Agent 可跑在 Windows 或 WSL 2</li>
+      <li>支持英文、简体中文、日文界面</li>
+      <li>代码采用 MIT 许可证</li>
+      <li>个人项目，不承诺支持</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="wrap wide">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">A</span><span>使用流程</span></p>
+  <h2>一个完整任务：从输入需求到采纳改动。</h2>
+  <p class="lede">以下 8 步均截取自真实对话，演示项目是一个小型 Python 记事工具。</p>
+</header>
+    <div class="tour-grid">
+      <ol class="tour-steps">
+        <li class="tour-step" data-step="0" data-chan="idle">
+          <p class="step-label"><span class="step-count">01</span>启动</p>
+          <h3>在一个界面里选用本机已装的 Agent。</h3>
+          <p>安装好你要用的 Agent 并用自己的账号登录后，Synchord 会自动识别。起始页在同一个选择器里列出所有可用 Agent，项目目录、分支、模型和推理强度也在一旁直接切换。</p>
+          <p class="visually-hidden">起始页。问候语下面，Agent 选择器已经展开，列出 Codex、Claude Code、Antigravity、Grok Build 和 Muse Code，旁边是项目 pocket-notes 和分支 main。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:360;--cy:285;--cw:800"><div class="cam-world"><picture><img src="../assets/shots/agents-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/agents-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 在一个界面里选用本机已装的 Agent。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="1" data-chan="idle">
+          <p class="step-label"><span class="step-count">02</span>选项</p>
+          <h3>直接调整各家 Agent 自带的模型与权限。</h3>
+          <p>模型、推理强度和权限模式均来自各家 Agent 本身，在输入框旁即可设置。新对话默认以各家 Agent 自己的完全访问模式启动，不弹审批，也不用沙箱；如需更改，可在输入框下方切换其他权限模式。某个 Agent 首次以该模式启动前，Synchord 会先请你确认。</p>
+          <p class="visually-hidden">起始页，Claude Code 的模型菜单已经展开：默认模型、Opus 5.5、Fable 5.2 等模型，以及推理强度、快速模式和输出风格。输入框下面的权限模式显示为“跳过权限检查”。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:440;--cy:80;--cw:960"><div class="cam-world"><picture><img src="../assets/shots/model-menu-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/model-menu-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 直接调整各家 Agent 自带的模型与权限。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="2" data-chan="approval">
+          <p class="step-label"><span class="step-count">03</span>审批</p>
+          <h3>在询问模式下，改文件前先看清影响范围。</h3>
+          <p>这段对话使用的是会主动询问的“默认”模式。Agent 申请修改文件时，审批弹窗会列出目标文件；若 Agent 提供了差异，也会一并显示。</p>
+          <p class="visually-hidden">一个审批对话框，标题是 Edit notes.py：Claude Code、项目所在的文件夹、标着“修改”的 notes.py，以及“允许一次”“本会话内允许”“拒绝”“取消”几个选项。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:330;--cy:210;--cw:780"><div class="cam-world"><picture><img src="../assets/shots/approval-edit-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/approval-edit-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 在询问模式下，改文件前先看清影响范围。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="3" data-chan="approval">
+          <p class="step-label"><span class="step-count">04</span>审批</p>
+          <h3>运行命令前，逐项核对命令和附加权限。</h3>
+          <p>命令审批会列出要执行的命令、工作目录，以及这次批准会额外授予的权限。你可以选择“允许一次”“本会话内允许”，或直接“拒绝”。</p>
+          <p class="visually-hidden">一个审批对话框，标题是 Run the unit test suite：Claude Code、项目所在的文件夹、要执行的 python3 -m unittest 命令，以及“允许一次”“本会话内允许”“拒绝”“取消”几个选项。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:330;--cy:210;--cw:780"><div class="cam-world"><picture><img src="../assets/shots/approval-command-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/approval-command-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 运行命令前，逐项核对命令和附加权限。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="4" data-chan="completed">
+          <p class="step-label"><span class="step-count">05</span>本轮</p>
+          <h3>命令输出、改动差异与工具记录都留在对话里。</h3>
+          <p>Agent 工作时，回复会实时流式输出。一轮完成后，对话记录会保留它执行过的命令与输出、文件改动和差异、MCP 调用、计划、子代理以及工具图片，具体范围取决于该 Agent 实际报告的内容。图示这一轮改动了 2 个文件，+24 −0。</p>
+          <p class="visually-hidden">已经完成的一轮：最上面是提出的要求，下面是 Claude Code 的回答，标着“已完成”，用时 1分钟 5秒，还有一行写着“本轮改动”，2 个文件，+24 −0。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:445;--cy:95;--cw:800"><div class="cam-world"><picture><img src="../assets/shots/conversation-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/conversation-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 命令输出、改动差异与工具记录都留在对话里。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="5" data-chan="rest">
+          <p class="step-label"><span class="step-count">06</span>变更</p>
+          <h3>对话旁直接审查<wbr>并提交 Git 改动。</h3>
+          <p>“变更”面板紧邻对话打开，集中处理 Git 审查：查看本轮观察到的改动文件、勾选暂存并填写提交说明。文件浏览器、终端和托管工作树也在同一个窗口内。</p>
+          <p class="visually-hidden">对话旁边的“变更”面板：分支 main、最近一轮中观察到的文件（notes.py 和 test_notes.py）、用来暂存的复选框，以及填写提交说明的输入框。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:500;--cy:30;--cw:940"><div class="cam-world"><picture><img src="../assets/shots/changes-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/changes-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 对话旁直接审查并提交 Git 改动。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="6" data-chan="competing">
+          <p class="step-label"><span class="step-count">07</span>竞争</p>
+          <h3>同一需求交给多个 Agent 并行实现。</h3>
+          <p>可以直接在当前对话中发起竞争：Codex、Claude Code 和 Grok Build 会在各自独立的工作树里分别写出一版。每版完成后自动运行你指定的检查命令，只读裁判待全部完成后开始评审。</p>
+          <p class="visually-hidden">进行中的“协作”面板：一场竞争，0 / 3 完成，Codex、Claude Code 和 Grok Build 都标着“还在做”，检查命令是 python3 -m unittest -q，全部做完后由 Codex 当裁判。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:650;--cy:22;--cw:790"><div class="cam-world"><picture><img src="../assets/shots/competition-working-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/competition-working-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 同一需求交给多个 Agent 并行实现。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="7" data-chan="completed-run">
+          <p class="step-label"><span class="step-count">08</span>采纳</p>
+          <h3>对照检查结果与裁判排名，挑一版合并。</h3>
+          <p>每个版本都会附带检查结果、裁判评语和具体改动。点击采纳后，该版本的改动会合并进你的工作目录，但不会自动提交，方便你自行复查。</p>
+          <p class="visually-hidden">已经结束、由裁判排名的竞争：Claude Code 第一，Codex 第二，Grok Build 第三，每一版都写着“检查通过”，带着裁判的评语、改动的大小和采纳按钮。</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:540;--cy:78;--cw:900"><div class="cam-world"><picture><img src="../assets/shots/competition-ranked-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="../assets/shots/competition-ranked-zh@2x.webp" target="_blank" rel="noopener" aria-label="查看完整截图: 对照检查结果与裁判排名，挑一版合并。">查看完整截图<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+      </ol>
+      <div class="tour-side" aria-hidden="true">
+        <div class="stage tour-stage">
+          <div class="window">
+            <div class="cam" style="--cx:360;--cy:285;--cw:800"><div class="cam-world">
+              <picture><img src="../assets/shots/agents-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="0" class="is-on" data-view="360,285,800"></picture>
+              <picture><img src="../assets/shots/model-menu-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="1" data-view="440,80,960"></picture>
+              <picture><img src="../assets/shots/approval-edit-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="2" data-view="330,210,780"></picture>
+              <picture><img src="../assets/shots/approval-command-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="3" data-view="330,210,780"></picture>
+              <picture><img src="../assets/shots/conversation-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="4" data-view="445,95,800"></picture>
+              <picture><img src="../assets/shots/changes-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="5" data-view="500,30,940"></picture>
+              <picture><img src="../assets/shots/competition-working-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="6" data-view="650,22,790"></picture>
+              <picture><img src="../assets/shots/competition-ranked-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="7" data-view="540,78,900"></picture>
+            </div></div>
+          </div>
+          <div class="chan" data-chan="tour" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">空闲</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="../assets/companion/synchord-still.webp" width="584" height="1000" alt="" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+          <ol class="tour-dots"><li data-dot="0" class="is-on"></li><li data-dot="1"></li><li data-dot="2"></li><li data-dot="3"></li><li data-dot="4"></li><li data-dot="5"></li><li data-dot="6"></li><li data-dot="7"></li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">B</span><span>多 Agent 协作</span></p>
+  <h2>并排运行，也支持协同。</h2>
+  <p class="lede">多个 Agent 除了并排使用，还能按下面几种方式协同，名称与软件内一致。示意图由本页绘制：一条线对应一段对话，从左向右读。</p>
+</header>
+    <ol class="ways">
+      <li class="way" id="way-team">
+        <h3>团队</h3>
+        <div class="way-score"><svg class="score score-team" viewBox="0 0 500 132" role="img" aria-label="团队: 一段对话担任队长，把拆好的子任务派给成员，最后汇总结果。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">队长</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">成员</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">成员</text>
+<rect class="bar tone-sky" x="126.0" y="27" width="50.7" height="14" rx="7" style="--from:0;--len:14"/>
+<g class="link" style="--from:18"><path d="M191.16 43V102"/><path d="M191.16 68H205.26"/><path d="M200.76 64.5L205.26 68L200.76 71.5"/><path d="M191.16 102H205.26"/><path d="M200.76 98.5L205.26 102L200.76 105.5"/></g>
+<text class="pop note-text" x="205.64" y="22" style="--from:22">分派</text>
+<rect class="bar tone-lilac" x="209.3" y="61" width="126.7" height="14" rx="7" style="--from:23;--len:35"/>
+<rect class="bar tone-pink" x="209.3" y="95" width="79.6" height="14" rx="7" style="--from:23;--len:22"/>
+<g class="link" style="--from:64"><path d="M340.96 68H357.68"/><path d="M293.9 102H357.68"/><path d="M357.68 102V44"/><path d="M354.18 49L357.68 44L361.18 49"/></g>
+<rect class="bar tone-sky" x="372.2" y="27" width="115.8" height="14" rx="7" style="--from:68;--len:32"/>
+<text class="pop note-text" x="372.16" y="22" style="--from:68">汇总</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">一段对话担任队长，把拆好的子任务派给成员，最后汇总结果。</p>
+          <p>面对可拆分的任务，队长将各部分交给你选的成员并行处理。每个成员运行在独立对话中，可选用各自的工作树，完成后由队长把各份报告汇总进最终答复。</p>
+          <p class="way-fit"><span>适用场景</span> 可拆成多个部分并行推进的任务。</p>
+        </div>
+      </li>
+      <li class="way" id="way-review">
+        <h3>审查</h3>
+        <div class="way-score"><svg class="score score-review" viewBox="0 0 500 98" role="img" aria-label="审查: 一个 Agent 负责实现，另一个只读 Agent 逐轮把关。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">实现</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">审查</text>
+<rect class="bar tone-sky" x="126.0" y="27" width="94.1" height="14" rx="7" style="--from:0;--len:26"/>
+<g class="pop repeat" style="--from:29">
+<path class="thick" d="M230.98 21V81"/><path d="M234.98 21V81"/><circle cx="239.98" cy="46" r="1.7"/><circle cx="239.98" cy="56" r="1.7"/>
+<path d="M393.5 21V81"/><path class="thick" d="M397.5 21V81"/><circle cx="388.5" cy="46" r="1.7"/><circle cx="388.5" cy="56" r="1.7"/>
+<text class="note-text is-mid" x="314.24" y="16">多轮修订</text></g>
+<g class="link" style="--from:36"><path d="M256.32 43V58"/><path d="M252.82 53L256.32 58L259.82 53"/></g>
+<rect class="bar is-hollow" x="267.2" y="61" width="39.8" height="14" rx="7" style="--from:39;--len:11"/>
+<g class="link" style="--from:53"><path d="M317.86 59V44"/><path d="M314.36 49L317.86 44L321.36 49"/></g>
+<rect class="bar tone-sky" x="328.7" y="27" width="47.1" height="14" rx="7" style="--from:56;--len:13"/>
+<g class="link" style="--from:79"><path d="M411.98 43V58"/><path d="M408.48 53L411.98 58L415.48 53"/></g>
+<rect class="bar is-hollow" x="422.8" y="61" width="39.8" height="14" rx="7" style="--from:82;--len:11"/>
+<g class="pop check" style="--from:98"><circle cx="480.76" cy="68" r="8"/><path d="M477.15999999999997 68.2l2.6 2.7 4.8-5.4"/></g>
+<text class="pop note-text is-end" x="488" y="90" style="--from:100">无阻塞问题</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">一个 Agent 负责实现，另一个只读 Agent 逐轮把关。</p>
+          <p>实现方在独立工作树中编写代码，只读审查方每轮检查改动。发现问题就打回修改，直到不再有阻塞问题，或达到设定的轮数上限。</p>
+          <p class="way-fit"><span>适用场景</span> 希望合入前经过交叉检查的改动。</p>
+        </div>
+      </li>
+      <li class="way" id="way-competition">
+        <h3>竞争</h3>
+        <div class="way-score"><svg class="score score-competition" viewBox="0 0 500 166" role="img" aria-label="竞争: 多个 Agent 独立完成一版，经命令检查和裁判排名后，由你选择采纳。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Agent</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Agent</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Agent</text>
+<path class="rule" d="M122 136H492"/><text class="lane" x="108" y="140">裁判</text>
+<g class="pop chord" style="--from:2"><path d="M133.24 34V102"/><circle cx="133.24" cy="34" r="4"/><circle cx="133.24" cy="68" r="4"/><circle cx="133.24" cy="102" r="4"/></g>
+<rect class="bar tone-sky" x="144.1" y="27" width="141.2" height="14" rx="7" style="--from:5;--len:39"/>
+<rect class="bar tone-lilac" x="144.1" y="61" width="184.6" height="14" rx="7" style="--from:5;--len:51"/>
+<rect class="bar tone-pink" x="144.1" y="95" width="112.2" height="14" rx="7" style="--from:5;--len:31"/>
+<g class="pop check" style="--from:48"><circle cx="299.76" cy="34" r="8"/><path d="M296.15999999999997 34.2l2.6 2.7 4.8-5.4"/></g>
+<g class="pop check" style="--from:60"><circle cx="343.2" cy="68" r="8"/><path d="M339.59999999999997 68.2l2.6 2.7 4.8-5.4"/></g>
+<g class="pop check" style="--from:40"><circle cx="270.8" cy="102" r="8"/><path d="M267.2 102.2l2.6 2.7 4.8-5.4"/></g>
+<text class="pop note-text" x="270.8" y="124" style="--from:40">检查</text>
+<rect class="bar is-hollow" x="357.7" y="129" width="57.9" height="14" rx="7" style="--from:64;--len:16"/>
+<g class="pop rank is-first" style="--from:86"><circle cx="437.32" cy="34" r="9"/><text x="437.32" y="37.8">1</text></g>
+<g class="pop rank" style="--from:86"><circle cx="437.32" cy="102" r="9"/><text x="437.32" y="105.8">2</text></g>
+<g class="pop rank" style="--from:86"><circle cx="437.32" cy="68" r="9"/><text x="437.32" y="71.8">3</text></g>
+<g class="pop you is-left" style="--from:97"><path class="drop" d="M477.14 18V23"/><path class="gem" d="M477.14 6l6 6-6 6-6-6z"/><text class="note-text" x="467.14" y="16">你来采纳</text></g>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">多个 Agent 独立完成一版，经命令检查和裁判排名后，由你选择采纳。</p>
+          <p>各 Agent 在独立工作树里各自实现，互不干扰。完成后统一执行你指定的检查命令，由只读裁判排序并给出理由。你采纳其中一版后，改动会合并进你的目录，不会自动提交。</p>
+          <p class="way-fit"><span>适用场景</span> 实现方案尚未确定，或想直接对比不同 Agent 的写法。</p>
+        </div>
+      </li>
+      <li class="way" id="way-discussion">
+        <h3>讨论</h3>
+        <div class="way-score"><svg class="score score-discussion" viewBox="0 0 500 132" role="img" aria-label="讨论: 多个 Agent 轮流发表意见，下一位由你指定。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Agent</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Agent</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Agent</text>
+<g class="pop you" style="--from:4"><path class="drop" d="M140.48 18V23"/><path class="gem" d="M140.48 6l6 6-6 6-6-6z"/><text class="note-text" x="150.48" y="16">你指定</text></g>
+<rect class="bar tone-sky" x="147.7" y="27" width="57.9" height="14" rx="7" style="--from:6;--len:16"/>
+<g class="pop you" style="--from:28"><path class="drop" d="M227.36 18V91"/><path class="gem" d="M227.36 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-pink" x="234.6" y="95" width="57.9" height="14" rx="7" style="--from:30;--len:16"/>
+<g class="pop you" style="--from:52"><path class="drop" d="M314.24 18V57"/><path class="gem" d="M314.24 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-lilac" x="321.5" y="61" width="57.9" height="14" rx="7" style="--from:54;--len:16"/>
+<g class="pop you" style="--from:76"><path class="drop" d="M401.12 18V23"/><path class="gem" d="M401.12 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-sky" x="408.4" y="27" width="65.2" height="14" rx="7" style="--from:78;--len:18"/>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">多个 Agent 轮流发表意见，下一位由你指定。</p>
+          <p>每轮由你决定哪位 Agent 发言，也可以顺便补充说明。每个 Agent 都会看到它上次发言之后其他成员说的内容。</p>
+          <p class="way-fit"><span>适用场景</span> 写代码前，先让多个 Agent 讨论和对比方案。</p>
+        </div>
+      </li>
+      <li class="way" id="way-turns">
+        <h3>接力</h3>
+        <div class="way-score"><svg class="score score-turns" viewBox="0 0 500 98" role="img" aria-label="接力: 让已有的几段对话按顺序接手同一项工作。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">对话 A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">对话 B</text>
+<rect class="bar tone-sky" x="133.2" y="27" width="94.1" height="14" rx="7" style="--from:2;--len:26"/>
+<text class="pop note-text" x="133.24" y="22" style="--from:2">实现</text>
+<g class="pop you" style="--from:32"><path class="gem" d="M241.84 6l6 6-6 6-6-6z"/></g>
+<g class="link" style="--from:32"><path d="M241.84 43V58"/><path d="M238.34 53L241.84 58L245.34 53"/></g>
+<rect class="bar tone-lilac" x="256.3" y="61" width="86.9" height="14" rx="7" style="--from:36;--len:24"/>
+<text class="pop note-text" x="256.32" y="56" style="--from:36">审查</text>
+<g class="pop you" style="--from:64"><path class="gem" d="M357.68 6l6 6-6 6-6-6z"/></g>
+<g class="link" style="--from:64"><path d="M357.68 59V44"/><path d="M354.18 49L357.68 44L361.18 49"/></g>
+<rect class="bar tone-sky" x="372.2" y="27" width="108.6" height="14" rx="7" style="--from:68;--len:30"/>
+<text class="pop note-text" x="372.16" y="22" style="--from:68">修改</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">让已有的几段对话按顺序接手同一项工作。</p>
+          <p>一段对话负责实现，另一段负责审查，再交回第一段修改，各自保留原有上下文。每一步消息发出前，你都可以先查看并编辑内容。</p>
+          <p class="way-fit"><span>适用场景</span> 已有对话积累了上下文，希望逐步推进并人工把关。</p>
+        </div>
+      </li>
+      <li class="way" id="way-several">
+        <h3>群发</h3>
+        <div class="way-score"><svg class="score score-several" viewBox="0 0 500 132" role="img" aria-label="群发: 把同一条消息同时发给多段对话。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">对话 A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">对话 B</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">对话 C</text>
+<g class="pop you" style="--from:4"><path class="gem" d="M140.48 6l6 6-6 6-6-6z"/><text class="note-text" x="150.48" y="16">同一消息</text></g>
+<g class="pop chord" style="--from:4"><path d="M140.48 34V102"/><circle cx="140.48" cy="34" r="4"/><circle cx="140.48" cy="68" r="4"/><circle cx="140.48" cy="102" r="4"/></g>
+<rect class="bar tone-sky" x="155.0" y="27" width="115.8" height="14" rx="7" style="--from:8;--len:32"/>
+<rect class="bar tone-lilac" x="155.0" y="61" width="181.0" height="14" rx="7" style="--from:8;--len:50"/>
+<rect class="bar tone-pink" x="155.0" y="95" width="79.6" height="14" rx="7" style="--from:8;--len:22"/>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">把同一条消息同时发给多段对话。</p>
+          <p>消息会同时送达你选中的多段对话，各自在自己的目录和上下文中作答。回复保留在原对话里，便于并排查看。不依赖 Git，也不限于编程任务。</p>
+          <p class="way-fit"><span>适用场景</span> 想就同一个问题同时收集多个 Agent 的回复。</p>
+        </div>
+      </li>
+      <li class="way" id="way-comparison">
+        <h3>比较</h3>
+        <div class="way-score"><svg class="score score-comparison" viewBox="0 0 500 98" role="img" aria-label="比较: 把多段对话分栏并排查看。">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">对话 A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">对话 B</text>
+<path class="pop guide" d="M140.48 22V80" style="--from:4"/>
+<rect class="bar tone-sky" x="151.3" y="27" width="97.7" height="14" rx="7" style="--from:7;--len:27"/>
+<rect class="bar tone-lilac" x="151.3" y="61" width="133.9" height="14" rx="7" style="--from:7;--len:37"/>
+<path class="pop guide" d="M314.24 22V80" style="--from:52"/>
+<rect class="bar tone-sky" x="325.1" y="27" width="112.2" height="14" rx="7" style="--from:55;--len:31"/>
+<rect class="bar tone-lilac" x="325.1" y="61" width="68.8" height="14" rx="7" style="--from:55;--len:19"/>
+<text class="pop note-text" x="140.48" y="16" style="--from:4">并排对照</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">把多段对话分栏并排查看。</p>
+          <p>每段对话独立占一栏，列出你的提问和它的回答，方便并排对比。</p>
+          
+        </div>
+      </li>
+    </ol>
+    <ul class="legend" aria-hidden="true">
+      <li><svg viewBox="0 0 34 14"><rect class="bar tone-sky" x="1" y="0" width="32" height="14" rx="7"/></svg>执行任务的 Agent</li>
+      <li><svg viewBox="0 0 34 14"><rect class="bar is-hollow" x="1" y="0.75" width="32" height="12.5" rx="6.25"/></svg>只读 Agent</li>
+      <li><svg viewBox="0 0 14 14"><path class="gem" d="M7 1l6 6-6 6-6-6z"/></svg>你</li>
+    </ul>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">C</span><span>运行机制</span></p>
+  <h2>本地运行，边界清楚。</h2>
+  <p class="lede">Synchord 只连接你电脑上已装好的 Agent。账号是你自己的，登录留在各家程序里，程序跑在你的机器上，权限和取舍都由你决定。</p>
+</header>
+    <div class="yours-grid">
+      <ul class="points">
+        <li><h3>调用各家自有程序</h3><p>每个 Agent 跑的都是厂商自己的程序（命令行工具，或 Antigravity 的语言服务器），使用你自己的账号登录。登录状态仍由各家各自管理，保存在各自的主目录中；Synchord 不转售，也不代理任何模型。</p></li>
+        <li><h3>由 agentd 统一管理审批</h3><p>Rust 服务 agentd 负责运行 Agent 进程、保存对话记录并管理每一次审批。你给出的答复只会发回提出请求的那个服务和那个 Agent。</p></li>
+        <li><h3>Windows、WSL 2 任选或并行</h3><p>首次启动时可以选择让 Agent 直接运行在 Windows 上，或运行在 WSL 2 中。两边各自保存自己的项目和对话，也可以同时运行。</p></li>
+        <li><h3>无法恢复时直接说明，不悄悄顶替</h3><p>无论经历多轮对话、中断、审批还是恢复，一段对话始终保持原有的工作区、Agent 和连接方式。如果 Agent 无法恢复这段对话，Synchord 会直接告知，不会悄悄开启新对话顶替。</p></li>
+      </ul>
+      <figure class="stack">
+        <figcaption>运行时分层</figcaption>
+        <ol>
+          <li class="stack-layer"><strong>工作台界面</strong><span>React 与 TypeScript：负责界面展示与交互</span></li>
+          <li class="stack-link"><span>单一带类型的宿主接口</span></li>
+          <li class="stack-layer"><strong>桌面宿主</strong><span>Electron：管理原生窗口、拉起后台服务、转换 Windows 与 WSL 路径</span></li>
+          <li class="stack-link"><span>基于 stdio 的 JSON-RPC，每个服务一条连接</span></li>
+          <li class="stack-layer is-core"><strong>agentd</strong><span>Rust 服务：管理 Agent 进程、对话记录、审批、Git、工作树与终端，可运行在 Windows、WSL 或两边同时运行</span></li>
+          <li class="stack-link"><span>每个 Agent、每种连接方式对应一个适配器</span></li>
+          <li class="stack-layer"><strong>Agent 自己的程序</strong><span>各家命令行工具、app-server 或语言服务器及其工作区</span></li>
+        </ol>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">D</span><span>其他功能</span></p>
+  <h2>历史记录、用量统计、手机端与三种界面语言。</h2>
+  
+</header>
+    <div class="more-grid">
+      <ul class="more-list">
+        <li><h3>读取 Agent 自己的历史</h3><p>在 Synchord 之外发起过的历史对话，也能直接读取并继续。</p></li>
+        <li><h3>状态与用量</h3><p>集中查看每个 Agent 的版本号、登录状态、套餐额度（厂商提供时）以及 Token 消耗。</p></li>
+        <li><h3>手机端</h3><p>Android 应用不提供预编译安装包，需自行从源码构建。它通过部署在你自己 Cloudflare 账号上的中转服务连回电脑，方便在手机上跟进对话、处理审批和回答问题。手机与电脑之间传输的内容都经过加密，密钥从不经过中转服务。</p></li>
+        <li><h3>三种语言，浅色与深色</h3><p>界面支持英文、简体中文和日文，颜色可选浅色或深色。</p></li>
+      </ul>
+      <figure class="relay" data-relay data-step="2">
+        <div class="stage relay-stage" role="img" aria-label="手机连接方式的示意图：你的电脑和你的手机各自向外连到你自己的中转服务，中转服务在两者之间转交加密的消息。图中，电脑上的 Claude Code 请求运行单元测试；手机上显示同一个请求，可以选“拒绝”“允许一次”或“本会话内允许”。">
+          <div class="relay-node"><span class="relay-cloud"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.25 18.5z"/></svg></span><p><strong>你的中转服务</strong><small>部署在你自己的 Cloudflare 账号上</small></p></div>
+          <span class="wire wire-phone"><i class="packet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg></i></span>
+          <span class="wire wire-desk"><i class="packet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg></i></span>
+          <ul class="relay-notes">
+            <li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M5.5 5 2.5 8l3 3M10.5 5l3 3-3 3"/></svg><span>电脑和手机都主动向外连接，无需 VPN，也不用开放端口。</span></li>
+            <li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg><span>内容使用中转服务拿不到的密钥加密，中转服务只转发、不保存。</span></li>
+          </ul>
+          <div class="relay-desk">
+            <div class="window"><div class="cam" style="--cx:360;--cy:233;--cw:720"><div class="cam-world">
+              <picture><img src="../assets/shots/phone-settings-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="0" data-view="400,225,640"></picture>
+              <picture><img src="../assets/shots/approval-command-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="1" data-view="360,233,720"></picture>
+              <picture><img src="../assets/shots/conversation-zh@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="2" data-view="450,215,800"></picture>
+              <span class="relay-scan" style="left:29.44%;top:36.56%;width:12.29%;height:19.67%"><i></i></span>
+            </div></div></div>
+            <p class="relay-label">你的电脑</p>
+          </div>
+          <div class="relay-phone">
+            <div class="phone"><div class="phone-screen">
+              <picture><img src="../assets/phone/pair-zh.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="0"></picture>
+              <picture><img src="../assets/phone/list-zh.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="1"></picture>
+              <picture><img src="../assets/phone/approval-zh.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="2"></picture>
+              <picture><img src="../assets/phone/done-zh.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="3"></picture>
+              <i class="relay-tap tap-scan" style="left:50%;top:32.37%"></i><i class="relay-tap tap-open" style="left:50%;top:20.53%"></i><i class="relay-tap tap-allow" style="left:72%;top:32.13%"></i>
+            </div></div>
+            <p class="relay-label">你的手机</p>
+          </div>
+        </div>
+        <div class="relay-under">
+          <ol class="relay-steps" data-views="400,225,640;360,233,720;360,233,720;450,215,800">
+            <li class="relay-step" data-relay-step="0"><span class="relay-count" aria-hidden="true">1</span><span class="relay-text"><strong>配对</strong><span>用手机扫描“设置 → 手机”里的二维码，或手动输入配对码。配对码仅限使用一次，5 分钟内有效。</span></span></li>
+            <li class="relay-step" data-relay-step="1"><span class="relay-count" aria-hidden="true">2</span><span class="relay-text"><strong>转发审批</strong><span>电脑上的 Claude Code 请求运行测试，审批请求随即同步到手机。</span></span></li>
+            <li class="relay-step" data-relay-step="2"><span class="relay-count" aria-hidden="true">3</span><span class="relay-text"><strong>手机确认</strong><span>在手机上点击“允许一次”。</span></span></li>
+            <li class="relay-step" data-relay-step="3"><span class="relay-count" aria-hidden="true">4</span><span class="relay-text"><strong>继续执行</strong><span>电脑端收到答复后继续运行，直到本轮结束。</span></span></li>
+          </ol>
+          <button type="button" class="relay-toggle" data-play="播放" data-pause="暂停" hidden>暂停</button>
+        </div>
+        <figcaption>两侧画面均为软件实际界面，截取自同一段演示对话；手机外框、中转服务和移动的消息由本页绘制，图中配对码仅为示例。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="companion" id="companion">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">E</span><span>桌宠</span></p>
+  <h2>一眼看清 Agent 当前状态。</h2>
+  <p class="lede">桌面上的小角色会直观反映 Agent 是在思考、干活、等你批准，还是已经完成。简单的审批和简短回复也可以直接通过她处理。</p>
+</header>
+    <div class="companion-grid">
+      <div class="stage companion-stage">
+        <div class="chan" data-chan="play" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">空闲</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="../assets/companion/synchord-still.webp" width="584" height="1000" alt="Synchord 娘" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+      </div>
+      <div class="companion-play">
+        <p class="try-label" id="try-label">切换状态，看她怎么反馈</p>
+        <ul class="moves" aria-labelledby="try-label">
+          <li><button type="button" data-try="idle" aria-pressed="true"><span class="move-name">待机</span><span class="move-when">没事的时候</span></button></li>
+          <li><button type="button" data-try="thinking" aria-pressed="false"><span class="move-name">思考</span><span class="move-when">Agent 正在思考</span></button></li>
+          <li><button type="button" data-try="working" aria-pressed="false"><span class="move-name">干活</span><span class="move-when">正在运行命令、修改文件</span></button></li>
+          <li><button type="button" data-try="approval" aria-pressed="false"><span class="move-name">等你批准</span><span class="move-when">有一项在等你批准</span></button></li>
+          <li><button type="button" data-try="completed" aria-pressed="false"><span class="move-name">做完</span><span class="move-when">一轮做完</span></button></li>
+          <li><button type="button" data-try="error" aria-pressed="false"><span class="move-name">出错</span><span class="move-when">一轮出错</span></button></li>
+          <li class="is-wide"><button type="button" data-try="agent" aria-pressed="false"><span class="move-name">长任务</span><span class="move-when">运行约两分钟进入专注，完成后放松下来</span></button></li>
+          <li class="is-wide"><button type="button" data-try="doze" aria-pressed="false"><span class="move-name">打盹</span><span class="move-when">10 分钟无操作（凌晨 0–6 点为 2 分钟）</span></button></li>
+        </ul>
+        <ul class="companion-notes">
+          <li>鼠标移到她身上会挥手，双击可以戳她一下。桌面端里的交互方式相同。</li>
+          <li class="is-quiet">浏览器支持播放时显示动画；不支持时以静态图片展示，与软件内一致。</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="cast-title">可选角色</h3>
+    <div class="cast" data-cast>
+      <ul class="cast-thumbs" aria-label="切换角色">
+        <li><button type="button" class="cast-thumb is-own" data-who="synchord" aria-pressed="true" aria-controls="who-synchord">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/synchord.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Synchord 娘</span>
+          <span class="cast-thumb-tag">Synchord 自己的角色</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="claude" aria-pressed="false" aria-controls="who-claude">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/claude.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Claude 娘</span>
+          <span class="cast-thumb-tag">非官方同人角色</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="gpt" aria-pressed="false" aria-controls="who-gpt">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/gpt.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">GPT 娘</span>
+          <span class="cast-thumb-tag">非官方同人角色</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="gemini" aria-pressed="false" aria-controls="who-gemini">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/gemini.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Gemini 娘</span>
+          <span class="cast-thumb-tag">非官方同人角色</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="grok" aria-pressed="false" aria-controls="who-grok">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/grok.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Grok 娘</span>
+          <span class="cast-thumb-tag">非官方同人角色</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="muse" aria-pressed="false" aria-controls="who-muse">
+          <span class="cast-avatar"><img src="../assets/companion/avatars/muse.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Muse 娘</span>
+          <span class="cast-thumb-tag">非官方同人角色</span>
+        </button></li>
+      </ul>
+      <article class="who is-own is-on" id="who-synchord">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/synchord.webp" alt="Synchord 娘 · 平时" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>平时</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/synchord-agent.webp" alt="Synchord 娘 · 专注" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>专注</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Synchord 娘</h4>
+          <p class="who-line">Synchord 自己的角色，随软件自带。</p>
+          <p class="who-long"><strong>长任务</strong><span>运行约两分钟进入专注，完成后放松下来</span></p>
+          <p class="who-note">她的动画片段随软件自带，上方正在播放的就是。</p>
+        </div>
+      </article>
+      <article class="who" id="who-claude">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/claude.webp" alt="Claude 娘 · 平时" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>平时</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/claude-agent.webp" alt="Claude 娘 · 专注" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>专注</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Claude 娘</h4>
+          <p class="who-line">非官方同人角色，灵感来自 Claude。</p>
+          <p class="who-long"><strong>长任务</strong><span>运行约两分钟进入专注，完成后放松下来</span></p>
+          <p class="who-note">她的动画片段在你选用时才会下载，本页仅展示静态图片。</p>
+        </div>
+      </article>
+      <article class="who" id="who-gpt">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gpt.webp" alt="GPT 娘 · 平时" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>平时</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gpt-agent.webp" alt="GPT 娘 · 专注" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>专注</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">GPT 娘</h4>
+          <p class="who-line">非官方同人角色，灵感来自 GPT。</p>
+          <p class="who-long"><strong>长任务</strong><span>运行约两分钟进入专注，完成后放松下来</span></p>
+          <p class="who-note">她的动画片段在你选用时才会下载，本页仅展示静态图片。</p>
+        </div>
+      </article>
+      <article class="who" id="who-gemini">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gemini.webp" alt="Gemini 娘 · 平时" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>平时</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/gemini-agent.webp" alt="Gemini 娘 · 专注" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>专注</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Gemini 娘</h4>
+          <p class="who-line">非官方同人角色，灵感来自 Gemini。</p>
+          <p class="who-long"><strong>长任务</strong><span>运行约两分钟进入专注，完成后放松下来</span></p>
+          <p class="who-note">她的动画片段在你选用时才会下载，本页仅展示静态图片。</p>
+        </div>
+      </article>
+      <article class="who" id="who-grok">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/grok.webp" alt="Grok 娘 · 平时" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>平时</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/grok-agent.webp" alt="Grok 娘 · 专注" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>专注</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Grok 娘</h4>
+          <p class="who-line">非官方同人角色，灵感来自 Grok。</p>
+          <p class="who-long"><strong>长任务</strong><span>运行约两分钟进入专注，完成后放松下来</span></p>
+          <p class="who-note">她的动画片段在你选用时才会下载，本页仅展示静态图片。</p>
+        </div>
+      </article>
+      <article class="who" id="who-muse">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/muse.webp" alt="Muse 娘 · 平时" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>平时</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="../assets/companion/art/muse-agent.webp" alt="Muse 娘 · 专注" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>专注</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Muse 娘</h4>
+          <p class="who-line">非官方同人角色，灵感来自 Muse。</p>
+          <p class="who-long"><strong>长任务</strong><span>运行约两分钟进入专注，完成后放松下来</span></p>
+          <p class="who-note">她的动画片段在你选用时才会下载，本页仅展示静态图片。</p>
+        </div>
+      </article>
+    </div>
+    <p class="notice">Synchord 娘是 Synchord 自己的角色，随软件自带。Claude 娘、GPT 娘、Gemini 娘、Grok 娘和 Muse 娘是非官方的同人角色，灵感来自同名的 AI 产品，并非由 Anthropic、OpenAI、Google、SpaceXSI 或 Meta 制作、批准或背书；她们会在你选用时下载。这六个角色均由 AI 图像和视频工具制作。她们的图片和片段不在 MIT 许可证范围内：只能作为 Synchord 的一部分使用，不得用于商业用途。</p>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">F</span><span>下载与安装</span></p>
+  <h2>安装并运行 Synchord。</h2>
+  
+</header>
+    <div class="get-grid">
+      <ol class="get-steps">
+        <li><span class="get-count" aria-hidden="true">1</span><h3>下载 Windows 安装包</h3><p>前往代码仓库的 Releases 页面下载安装包。</p></li>
+        <li><span class="get-count" aria-hidden="true">2</span><h3>允许通过 SmartScreen</h3><p>安装包未做代码签名，首次运行时 Windows SmartScreen 会弹出提示：先点<strong>更多信息</strong>，再点<strong>仍要运行</strong>。</p></li>
+        <li><span class="get-count" aria-hidden="true">3</span><h3>安装并登录要用的 Agent</h3><p>安装好你想用的 Agent 并用自己的账号登录，Synchord 启动后会自动识别。</p></li>
+        <li><span class="get-count" aria-hidden="true">4</span><h3>选择 Agent 运行环境</h3><p>首次启动时，选择让 Agent 直接运行在 Windows 上，还是运行在 WSL 2 里。</p></li>
+      </ol>
+      <div class="get-side">
+        <div class="actions">
+          <a class="button primary" href="https://github.com/lkq9873/Synchord/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>前往 Releases 下载</a>
+          <a class="button" href="https://github.com/lkq9873/Synchord">查看源码<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </div>
+        <dl class="get-notes">
+          <div><dt>权限模式</dt><dd>新对话默认以各家 Agent 自己的完全访问模式启动，不弹审批，也不用沙箱；如需更改，可在输入框下方切换其他权限模式。某个 Agent 首次以该模式启动前，Synchord 会先请你确认。</dd></div>
+          <div><dt>Linux</dt><dd>Linux 桌面端可由同一份源码构建，但很少测试。</dd></div>
+          <div><dt>Android</dt><dd>Android 端不提供预编译安装包，需使用你自己的签名密钥从源码构建 apps/mobile。</dd></div>
+          <div><dt>个人项目</dt><dd>这是按现状提供的个人项目，不承诺支持。欢迎提交 Issue；Pull Request 可能会看，但不一定会合并。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="built">
+      <div class="built-text"><h3>技术栈与测试</h3><p>桌面端基于 Electron（React 与 TypeScript），与 Rust 服务 agentd 通信。构建和运行测试都不需要安装任何 Agent，测试仅使用夹具，不调用任何模型。</p></div>
+      <blockquote><p>本项目大部分代码，由 Synchord 运行的<wbr>这些编程 Agent 编写。</p></blockquote>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-tile"><img src="../assets/brand/ribbon.svg" width="34" height="34" alt=""></span>
+        <span class="wordmark">Synchord</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="https://github.com/lkq9873/Synchord">代码仓库</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/releases">Releases</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/README.zh-CN.md">README</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/docs/ARCHITECTURE.md">架构文档</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/docs/DEVELOPMENT.md">开发文档</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/issues">Issue</a></li>
+      </ul>
+    </div>
+    <div class="foot-notes">
+      <section><h2>商标</h2><p>Codex 和 OpenAI 是 OpenAI 的商标。Claude 和 Claude Code 是 Anthropic 的商标。Antigravity、Gemini 和 Google 是 Google LLC 的商标。Grok 是 SpaceX Super Intelligence LLC 的商标。Muse 和 Meta 是 Meta Platforms, Inc. 的商标。Synchord 是独立项目，与上述任何公司均无关联，也未获得它们的背书。这些名称和标志仅用于说明对话使用的是哪个 Agent；如果商标权利人希望移除标志，可以提交 Issue，我们会将其移除。</p></section>
+      <section><h2>许可证</h2><p>代码和文档采用 MIT 许可证。桌宠角色的图片和片段、各 Agent 的名称和标志不在其内，具体使用方式见 ASSETS.md。 <a href="https://github.com/lkq9873/Synchord/blob/HEAD/LICENSE">MIT 许可证</a> · <a href="https://github.com/lkq9873/Synchord/blob/HEAD/ASSETS.md">ASSETS.md</a></p>
+      <h2>关于本页</h2><p>本页不加载任何其他网站的内容，也不做统计和跟踪。页面上的截图都是软件的实际界面。</p></section>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="page-data">{"base":"../","clips":"../assets/companion/clips/","ui":{"agent":"Claude Code","session":"Notes.py search function","idle":"空闲","thinking":"思考中","tool":"工具","approval":"需要审批","completed":"已完成","error":"错误","saysApproval":"Claude Code 在等你批准","saysCompleted":"Claude Code 做完了","saysError":"Claude Code 出错了","companionTitle":"Synchord 桌宠"},"agents":[{"id":"codex","name":"Codex"},{"id":"claude","name":"Claude Code"},{"id":"antigravity","name":"Antigravity"},{"id":"grok","name":"Grok Build"},{"id":"muse","name":"Muse Code"}]}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchord: local desktop app for coding Agents</title>
+<meta name="description" content="Synchord is a local desktop app that puts Codex, Claude Code, Antigravity, Grok Build, and Muse Code in one window, with conversations, approvals, files, terminals, and Git in one place, and ways for the Agents to work together.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffcf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Synchord: local desktop app for coding Agents">
+<meta property="og:description" content="Synchord is a local desktop app that puts Codex, Claude Code, Antigravity, Grok Build, and Muse Code in one window, with conversations, approvals, files, terminals, and Git in one place, and ways for the Agents to work together.">
+<meta property="og:url" content="https://lkq9873.github.io/Synchord/">
+<meta property="og:image" content="https://lkq9873.github.io/Synchord/assets/brand/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lkq9873.github.io/Synchord/">
+<link rel="icon" href="assets/brand/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://lkq9873.github.io/Synchord/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lkq9873.github.io/Synchord/zh/">
+<link rel="alternate" hreflang="ja" href="https://lkq9873.github.io/Synchord/ja/">
+<link rel="alternate" hreflang="x-default" href="https://lkq9873.github.io/Synchord/">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+document.documentElement.classList.add("js");
+// The fonts are asked for early, except from a file:// page, where a preload is refused (the stylesheet still loads them).
+if (location.protocol !== "file:") for (const font of ["inter","fraunces","fraunces-italic"]) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "assets/fonts/" + font + ".woff2" }));
+</script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><symbol id="mark-codex" viewBox="0 0 20 20"><path d="M11.248 18.25q-.825 0-1.568-.314a4.3 4.3 0 0 1-1.32-.874 4 4 0 0 1-1.304.214 4 4 0 0 1-2.046-.544 4.27 4.27 0 0 1-1.518-1.485 4 4 0 0 1-.56-2.095q0-.48.131-1.04A4.4 4.4 0 0 1 2.04 10.71a4.07 4.07 0 0 1 .017-3.4 4.2 4.2 0 0 1 1.056-1.418 3.8 3.8 0 0 1 1.6-.842 3.9 3.9 0 0 1 .76-1.683q.593-.759 1.451-1.188a4.04 4.04 0 0 1 1.832-.429q.825 0 1.567.313.742.314 1.32.875a4 4 0 0 1 1.304-.215q1.106 0 2.046.545a4.14 4.14 0 0 1 1.501 1.485q.578.941.578 2.095 0 .48-.132 1.04.66.61 1.023 1.419.363.792.363 1.666 0 .892-.38 1.717a4.3 4.3 0 0 1-1.072 1.435 3.8 3.8 0 0 1-1.584.825 3.8 3.8 0 0 1-.775 1.683 4.06 4.06 0 0 1-1.436 1.188 4.04 4.04 0 0 1-1.832.429m-4.076-2.062q.825 0 1.435-.347l3.103-1.782a.36.36 0 0 0 .164-.313v-1.42L7.881 14.62a.67.67 0 0 1-.726 0l-3.118-1.798a.5.5 0 0 1-.017.115v.198q0 .841.396 1.551.413.693 1.139 1.089a3.2 3.2 0 0 0 1.617.412m.165-2.69a.4.4 0 0 0 .181.05q.083 0 .165-.05l1.238-.71-3.977-2.31a.7.7 0 0 1-.363-.643v-3.58q-.825.362-1.32 1.122a2.9 2.9 0 0 0-.495 1.65q0 .809.413 1.55.412.743 1.072 1.123zm3.91 3.663q.875 0 1.585-.396a2.96 2.96 0 0 0 1.534-2.64v-3.564a.32.32 0 0 0-.165-.297l-1.254-.726v4.604a.7.7 0 0 1-.363.643l-3.119 1.799a3 3 0 0 0 1.783.577m.627-6.039V8.878L10.01 7.822 8.129 8.878v2.244l1.881 1.056zM7.057 5.859a.7.7 0 0 1 .363-.644l3.119-1.798a3 3 0 0 0-1.782-.578q-.874 0-1.584.396A2.96 2.96 0 0 0 6.05 4.324a3.07 3.07 0 0 0-.396 1.551v3.547q0 .199.165.314l1.237.726zm8.383 7.887q.825-.364 1.303-1.123.495-.758.495-1.65a3.15 3.15 0 0 0-.412-1.55q-.413-.743-1.073-1.123l-3.086-1.782q-.099-.065-.181-.049a.3.3 0 0 0-.165.05l-1.238.692 3.993 2.327a.6.6 0 0 1 .264.264.64.64 0 0 1 .1.363zm-3.317-8.382a.63.63 0 0 1 .726 0l3.135 1.831v-.297q0-.792-.396-1.501a2.86 2.86 0 0 0-1.105-1.155q-.71-.43-1.65-.43-.825 0-1.436.347L8.294 5.941a.36.36 0 0 0-.165.314v1.418z"/></symbol><symbol id="mark-claude" viewBox="0 0 100 100"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></symbol><symbol id="mark-antigravity" viewBox="0 0 65 65"><path d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 0 0 1.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 0 0 5.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 0 0-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 0 0-2 5.906 1.485 1.485 0 0 1-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 0 0-2-5.905c-2.151-5-5.103-9.375-8.854-13.125C16.405 40.99 12.03 38.037 7.03 35.885a38.973 38.973 0 0 0-5.905-2A1.485 1.485 0 0 1 0 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 0 0 5.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 0 0 1.999-5.905A1.485 1.485 0 0 1 32.447 0Z"/></symbol><symbol id="mark-grok" viewBox="0.36 0.5 33.33 32"><path d="M13.2371 21.0407 24.3186 12.8506c.5433-.4015 1.3198-.2449 1.5787.3788 1.3624 3.2891.7537 7.2418-1.957 9.9557-2.7106 2.7138-6.4822 3.309-9.9295 1.9535l-3.7659 1.7457c5.4014 3.6963 11.9604 2.7822 16.0591-1.3242 3.2511-3.255 4.258-7.6918 3.3165-11.6928l.0085.0085c-1.3653-5.8777.3357-8.2271 3.82-13.0312l.2474-.3446-4.5851 4.5906v-.0142L13.2343 21.0436Z"/><path d="M10.9503 23.0313c-3.8769-3.7078-3.2085-9.446.0995-12.755 2.4461-2.4491 6.4538-3.4486 9.9523-1.9792l3.7574-1.7371c-.6769-.4898-1.5445-1.0167-2.54-1.3869-4.4997-1.8539-9.8869-.9312-13.5447 2.7281-3.5185 3.5226-4.6249 8.939-2.7249 13.5609 1.4193 3.4543-.9074 5.8976-3.2511 8.3638-.8305.8743-1.6639 1.7486-2.3352 2.6741l10.5838-9.4659Z"/></symbol><symbol id="mark-muse" viewBox="0 0 800 800"><path d="M197 313C131 313 63 277 63 225c0-48 57-80 119-80 66 0 134 36 134 89 0 50-60 79-119 79Z"/><path d="M95 567c-40 0-66-27-66-68 0-70 76-150 146-150 41 0 65 27 65 67 0 72-76 151-145 151Z"/><path d="M365 660c0 52-27 109-75 109-56 0-96-78-96-143 0-53 27-108 75-108 58 0 96 81 96 142Z"/><path d="M553 742c-71 0-155-62-155-128 0-43 36-64 78-64 72 0 157 63 157 127 0 42-37 65-80 65Z"/><path d="M785 439c0 66-90 116-158 116-52 0-85-30-85-69 0-64 88-115 158-115 51 0 85 27 85 68Z"/><path d="M596 356c-46 0-71-46-71-95 0-66 45-152 107-152 46 0 70 48 70 96 0 64-43 151-106 151Z"/><path d="M502 172c0 41-22 71-63 71-69 0-136-86-136-156 0-40 22-72 64-72 69 0 135 86 135 157Z"/></symbol>
+<linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc8ff"/><stop offset=".3" stop-color="#b9a6ff"/><stop offset=".58" stop-color="#ff9ebb"/><stop offset=".8" stop-color="#ffc08d"/><stop offset="1" stop-color="#86ddc7"/></linearGradient>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Synchord">
+    <span class="brand-tile"><img src="assets/brand/ribbon.svg" width="34" height="34" alt=""></span>
+    <span class="wordmark">Synchord</span>
+  </a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#tour">Workflow</a>
+    <a href="#together">Multi-Agent</a>
+    <a href="#yours">How it runs</a>
+    <a href="#companion">Companion</a>
+    <a href="#get">Download</a>
+  </nav>
+  <div class="top-side">
+    <nav class="langs" aria-label="Language">
+      <a href="index.html" lang="en" aria-current="page">English</a>
+      <a href="zh/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="ja/index.html" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+    <a class="button small" href="https://github.com/lkq9873/Synchord">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-top">
+      <div class="hero-title">
+        <p class="kicker hero-kicker"><span>Local desktop app for coding Agents</span></p>
+        <h1><span class="line">Coding Agents,</span> <span class="line is-second">in <span class="swash">one desktop app<svg class="swash-line" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 12C52 3 96 15 150 9s98-8 147 1" pathLength="1"/></svg></span>.</span></h1>
+      </div>
+      <div class="hero-intro">
+        <p class="lede hero-lede">Use Codex, Claude Code, Antigravity, Grok Build (the terminal version), and Muse Code in one window. Conversations, approvals, files, terminals, and Git stay together, and Agents can split tasks, review each other, compete, or hand work off.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/lkq9873/Synchord/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Download for Windows</a>
+          <a class="button" href="https://github.com/lkq9873/Synchord">Source on GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-figure">
+      <div class="stage hero-stage">
+        <div class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/shots/competition-ranked-dark.webp 1440w, assets/shots/competition-ranked-dark@2x.webp 2880w" sizes="(min-width: 960px) 62vw, 94vw">
+            <img src="assets/shots/competition-ranked.webp" srcset="assets/shots/competition-ranked.webp 1440w, assets/shots/competition-ranked@2x.webp 2880w" sizes="(min-width: 960px) 62vw, 94vw" width="1440" height="900" alt="The Synchord window: a Claude Code conversation in the middle, the project's conversations on the left, and on the right a finished competition in which Claude Code, Codex and Grok Build are ranked first, second and third, each with a passed check and a button to adopt it." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="chan" data-chan="hero" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">Idle</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="assets/companion/synchord-still.webp" width="584" height="1000" alt="Synchord-chan" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+      </div>
+      <figcaption>Real screenshot: a Claude Code conversation beside a finished competition between Claude Code, Codex, and Grok Build, ranked by Codex as the judge. The desktop companion Synchord-chan is added by this page and plays her own clips.</figcaption>
+    </figure>
+
+    <div class="staff-wrap">
+      <p class="staff-label">Supported Agents</p>
+      <svg class="staff" viewBox="0 0 1180 190" role="img" aria-label="Supported Agents: Codex, Claude Code, Antigravity, Grok Build, Muse Code. The list is open: more Agents can be added the same way.">
+<defs><linearGradient id="staff-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".03" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="staff-mask"><rect width="1180" height="190" fill="url(#staff-fade)"/></mask></defs>
+<g class="lines" mask="url(#staff-mask)"><path d="M0 70H1180"/><path d="M0 86H1180"/><path d="M0 102H1180"/><path d="M0 118H1180"/><path d="M0 134H1180"/></g>
+<image class="clef" href="assets/brand/ribbon.svg" x="18" y="14" width="170" height="170"/>
+<g class="note note-codex" style="--i:0">
+<path class="stem" d="M254.5 126V62"/>
+<circle class="head" cx="236" cy="126" r="19"/>
+<use href="#mark-codex" x="225" y="115" width="22" height="22"/>
+<text class="lyric" x="236" y="176">Codex</text>
+</g>
+<g class="note note-claude" style="--i:1">
+<path class="stem" d="M414.5 110V46"/>
+<circle class="head" cx="396" cy="110" r="19"/>
+<use href="#mark-claude" x="385" y="99" width="22" height="22"/>
+<text class="lyric" x="396" y="176">Claude Code</text>
+</g>
+<g class="note note-antigravity" style="--i:2">
+<path class="stem" d="M574.5 94V30"/>
+<circle class="head" cx="556" cy="94" r="19"/>
+<use href="#mark-antigravity" x="545" y="83" width="22" height="22"/>
+<text class="lyric" x="556" y="176">Antigravity</text>
+</g>
+<g class="note note-grok" style="--i:3">
+<path class="stem" d="M697.5 78V142"/>
+<circle class="head" cx="716" cy="78" r="19"/>
+<use href="#mark-grok" x="705" y="67" width="22" height="22"/>
+<text class="lyric" x="716" y="176">Grok Build</text>
+</g>
+<g class="note note-muse" style="--i:4">
+<path class="stem" d="M857.5 62V126"/>
+<circle class="head" cx="876" cy="62" r="19"/>
+<use href="#mark-muse" x="865" y="51" width="22" height="22"/>
+<text class="lyric" x="876" y="176">Muse Code</text>
+</g>
+<g class="note note-next" style="--i:5">
+<path class="ledger" d="M1004 54H1068"/>
+<circle class="head" cx="1036" cy="54" r="19"/>
+<path class="plus" d="M1029 54H1043M1036 47V61"/>
+<text class="lyric" x="1036" y="176">more</text>
+</g>
+</svg>
+      <ul class="agents">
+        <li class="agent agent-codex"><svg class="mark mark-codex" aria-hidden="true" focusable="false"><use href="#mark-codex"/></svg><span>Codex</span></li>
+        <li class="agent agent-claude"><svg class="mark mark-claude" aria-hidden="true" focusable="false"><use href="#mark-claude"/></svg><span>Claude Code</span></li>
+        <li class="agent agent-antigravity"><svg class="mark mark-antigravity" aria-hidden="true" focusable="false"><use href="#mark-antigravity"/></svg><span>Antigravity</span></li>
+        <li class="agent agent-grok"><svg class="mark mark-grok" aria-hidden="true" focusable="false"><use href="#mark-grok"/></svg><span>Grok Build</span></li>
+        <li class="agent agent-muse"><svg class="mark mark-muse" aria-hidden="true" focusable="false"><use href="#mark-muse"/></svg><span>Muse Code</span></li>
+        <li class="agent agent-next"><span aria-hidden="true">+</span><span>more</span></li>
+      </ul>
+      <div class="staff-foot">
+        <p class="staff-note">The list is open: more Agents can be added the same way.</p>
+        <p class="promise">Runs each vendor's own program with your own account. Synchord does not resell or proxy any models.</p>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li>Built on and for Windows 11</li>
+      <li>Agents run on Windows or in WSL 2</li>
+      <li>UI in English, Simplified Chinese, and Japanese</li>
+      <li>Code is MIT-licensed</li>
+      <li>Personal project, shared as-is</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="wrap wide">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">A</span><span>Workflow</span></p>
+  <h2>One task, from prompt to adopted change.</h2>
+  <p class="lede">Real screenshots from a small Python note-keeping demo project, showing one task across real turns.</p>
+</header>
+    <div class="tour-grid">
+      <ol class="tour-steps">
+        <li class="tour-step" data-step="0" data-chan="idle">
+          <p class="step-label"><span class="step-count">01</span>Start</p>
+          <h3>Pick an installed Agent and a folder.</h3>
+          <p>Install the Agents you use and sign in with your own accounts; Synchord detects them automatically. The start page puts all available Agents in one picker, next to your project, branch, model, and reasoning effort.</p>
+          <p class="visually-hidden">The start page. Under a greeting, the Agent picker is open and lists Codex, Claude Code, Antigravity, Grok Build and Muse Code, with the project pocket-notes and the branch main beside it.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:360;--cy:285;--cw:800"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/agents-dark@2x.webp"><img src="assets/shots/agents@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/agents@2x.webp" data-dark="assets/shots/agents-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Pick an installed Agent and a folder.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="1" data-chan="idle">
+          <p class="step-label"><span class="step-count">02</span>Controls</p>
+          <h3>Adjust each Agent's own model and permissions.</h3>
+          <p>Model, reasoning effort, and permission mode come directly from each Agent and sit beside the message box. New conversations default to each Agent's own full-access mode, with no approval prompts and no sandbox; you can switch to another permission mode under the message box. The first time an Agent is about to start that way, Synchord asks you to confirm.</p>
+          <p class="visually-hidden">The start page with Claude Code's model menu open: Default model, Opus 5.5, Fable 5.2 and other models, then Reasoning effort, Fast mode and Output style. Under the message box, the permission mode reads Bypass permissions.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:440;--cy:80;--cw:960"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/model-menu-dark@2x.webp"><img src="assets/shots/model-menu@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/model-menu@2x.webp" data-dark="assets/shots/model-menu-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Adjust each Agent's own model and permissions.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="2" data-chan="approval">
+          <p class="step-label"><span class="step-count">03</span>Approval</p>
+          <h3>Review target files before an edit runs.</h3>
+          <p>This conversation uses Default, a permission mode that asks first. File-edit approvals list every file to be changed, along with the diff when the Agent provides one.</p>
+          <p class="visually-hidden">An approval dialog titled Edit notes.py: Claude Code, the project's folder, the file notes.py marked Modified, and the choices Allow once, Allow for session, Deny and Cancel.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:330;--cy:210;--cw:780"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/approval-edit-dark@2x.webp"><img src="assets/shots/approval-edit@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/approval-edit@2x.webp" data-dark="assets/shots/approval-edit-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Review target files before an edit runs.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="3" data-chan="approval">
+          <p class="step-label"><span class="step-count">04</span>Approval</p>
+          <h3>Inspect the command and extra access before approving.</h3>
+          <p>Command approvals show the exact command, its working folder, and any extra permissions granted beyond that single call. Choose Allow once, Allow for session, or Deny.</p>
+          <p class="visually-hidden">An approval dialog titled Run the unit test suite: Claude Code, the project's folder, the command python3 -m unittest, and the choices Allow once, Allow for session, Deny and Cancel.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:330;--cy:210;--cw:780"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/approval-command-dark@2x.webp"><img src="assets/shots/approval-command@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/approval-command@2x.webp" data-dark="assets/shots/approval-command-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Inspect the command and extra access before approving.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="4" data-chan="completed">
+          <p class="step-label"><span class="step-count">05</span>Turn</p>
+          <h3>Keep commands, diffs, and tool output in the thread.</h3>
+          <p>Responses stream live as the Agent works. When a turn finishes, the conversation keeps commands and output, file changes and diffs, MCP calls, plans, subagents, and tool images, depending on what the Agent reports. This turn changed 2 files, +24 −0.</p>
+          <p class="visually-hidden">The finished turn: the request at the top, Claude Code's answer marked Completed, Worked for 1m 5s, and a row saying Changes this turn, 2 files, plus 24 minus 0.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:445;--cy:95;--cw:800"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/conversation-dark@2x.webp"><img src="assets/shots/conversation@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/conversation@2x.webp" data-dark="assets/shots/conversation-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Keep commands, diffs, and tool output in the thread.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="5" data-chan="rest">
+          <p class="step-label"><span class="step-count">06</span>Changes</p>
+          <h3>Review and commit Git changes beside the chat.</h3>
+          <p>The Changes panel opens next to the conversation for Git review: inspect files observed during the turn, stage them, and write a commit message. File browsing, terminals, and managed worktrees live in the same window.</p>
+          <p class="visually-hidden">The Changes panel beside the conversation: the branch main, the files observed during the latest turn (notes.py and test_notes.py), checkboxes to stage them and a commit message field.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:500;--cy:30;--cw:940"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/changes-dark@2x.webp"><img src="assets/shots/changes@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/changes@2x.webp" data-dark="assets/shots/changes-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Review and commit Git changes beside the chat.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="6" data-chan="competing">
+          <p class="step-label"><span class="step-count">07</span>Competition</p>
+          <h3>Run several Agents in parallel on the next task.</h3>
+          <p>Start a competition directly from the current conversation: Codex, Claude Code, and Grok Build each implement a version in their own worktree. Your check command runs on every version, and a read-only judge waits until all finish.</p>
+          <p class="visually-hidden">The Collaboration panel, in progress: a competition, 0 of 3 done, with Codex, Claude Code and Grok Build each marked working, the check python3 -m unittest -q, and Codex as the judge once all finish.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:650;--cy:22;--cw:790"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/competition-working-dark@2x.webp"><img src="assets/shots/competition-working@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/competition-working@2x.webp" data-dark="assets/shots/competition-working-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Run several Agents in parallel on the next task.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+        <li class="tour-step" data-step="7" data-chan="completed-run">
+          <p class="step-label"><span class="step-count">08</span>Adopt</p>
+          <h3>Compare ranked versions and adopt one.</h3>
+          <p>Every version returns with its check result, the judge's notes, and its diff. Adopting a version merges its changes into your folder uncommitted, so you can inspect them first.</p>
+          <p class="visually-hidden">The finished competition, ranked by the judge: Claude Code first, Codex second, Grok Build third, each with check passed, the judge's notes, the size of its changes and a button to adopt it.</p>
+          <figure class="step-shot" aria-hidden="true">
+            <div class="window"><div class="cam" style="--cx:540;--cy:78;--cw:900"><div class="cam-world"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/competition-ranked-dark@2x.webp"><img src="assets/shots/competition-ranked@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt=""></picture></div></div></div>
+          </figure>
+          <a class="step-full" href="assets/shots/competition-ranked@2x.webp" data-dark="assets/shots/competition-ranked-dark@2x.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Compare ranked versions and adopt one.">Open full screenshot<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </li>
+      </ol>
+      <div class="tour-side" aria-hidden="true">
+        <div class="stage tour-stage">
+          <div class="window">
+            <div class="cam" style="--cx:360;--cy:285;--cw:800"><div class="cam-world">
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/agents-dark@2x.webp"><img src="assets/shots/agents@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="0" class="is-on" data-view="360,285,800"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/model-menu-dark@2x.webp"><img src="assets/shots/model-menu@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="1" data-view="440,80,960"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/approval-edit-dark@2x.webp"><img src="assets/shots/approval-edit@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="2" data-view="330,210,780"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/approval-command-dark@2x.webp"><img src="assets/shots/approval-command@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="3" data-view="330,210,780"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/conversation-dark@2x.webp"><img src="assets/shots/conversation@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="4" data-view="445,95,800"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/changes-dark@2x.webp"><img src="assets/shots/changes@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="5" data-view="500,30,940"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/competition-working-dark@2x.webp"><img src="assets/shots/competition-working@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="6" data-view="650,22,790"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/competition-ranked-dark@2x.webp"><img src="assets/shots/competition-ranked@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-layer="7" data-view="540,78,900"></picture>
+            </div></div>
+          </div>
+          <div class="chan" data-chan="tour" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">Idle</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="assets/companion/synchord-still.webp" width="584" height="1000" alt="" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+          <ol class="tour-dots"><li data-dot="0" class="is-on"></li><li data-dot="1"></li><li data-dot="2"></li><li data-dot="3"></li><li data-dot="4"></li><li data-dot="5"></li><li data-dot="6"></li><li data-dot="7"></li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">B</span><span>Multi-Agent workflows</span></p>
+  <h2>Built for multi-Agent work.</h2>
+  <p class="lede">Agents can work together in several ways, listed here under the exact names used in the app. Each diagram below is drawn for this page: one line is one conversation, read from left to right.</p>
+</header>
+    <ol class="ways">
+      <li class="way" id="way-team">
+        <h3>Team</h3>
+        <div class="way-score"><svg class="score score-team" viewBox="0 0 500 132" role="img" aria-label="Team: One conversation acts as lead, splits work across members, and combines their reports.">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Lead</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Member</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Member</text>
+<rect class="bar tone-sky" x="126.0" y="27" width="50.7" height="14" rx="7" style="--from:0;--len:14"/>
+<g class="link" style="--from:18"><path d="M191.16 43V102"/><path d="M191.16 68H205.26"/><path d="M200.76 64.5L205.26 68L200.76 71.5"/><path d="M191.16 102H205.26"/><path d="M200.76 98.5L205.26 102L200.76 105.5"/></g>
+<text class="pop note-text" x="205.64" y="22" style="--from:22">assigns</text>
+<rect class="bar tone-lilac" x="209.3" y="61" width="126.7" height="14" rx="7" style="--from:23;--len:35"/>
+<rect class="bar tone-pink" x="209.3" y="95" width="79.6" height="14" rx="7" style="--from:23;--len:22"/>
+<g class="link" style="--from:64"><path d="M340.96 68H357.68"/><path d="M293.9 102H357.68"/><path d="M357.68 102V44"/><path d="M354.18 49L357.68 44L361.18 49"/></g>
+<rect class="bar tone-sky" x="372.2" y="27" width="115.8" height="14" rx="7" style="--from:68;--len:32"/>
+<text class="pop note-text" x="372.16" y="22" style="--from:68">gathers</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">One conversation acts as lead, splits work across members, and combines their reports.</p>
+          <p>When a task can be divided, the lead assigns parts to the members you select. Each member runs in its own conversation, optionally in its own worktree, and reports back into the lead's final response.</p>
+          <p class="way-fit"><span>Use when</span> a task splits cleanly into parallel parts.</p>
+        </div>
+      </li>
+      <li class="way" id="way-review">
+        <h3>Review</h3>
+        <div class="way-score"><svg class="score score-review" viewBox="0 0 500 98" role="img" aria-label="Review: One Agent implements while a second read-only Agent reviews across rounds.">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Implements</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Reviews</text>
+<rect class="bar tone-sky" x="126.0" y="27" width="94.1" height="14" rx="7" style="--from:0;--len:26"/>
+<g class="pop repeat" style="--from:29">
+<path class="thick" d="M230.98 21V81"/><path d="M234.98 21V81"/><circle cx="239.98" cy="46" r="1.7"/><circle cx="239.98" cy="56" r="1.7"/>
+<path d="M393.5 21V81"/><path class="thick" d="M397.5 21V81"/><circle cx="388.5" cy="46" r="1.7"/><circle cx="388.5" cy="56" r="1.7"/>
+<text class="note-text is-mid" x="314.24" y="16">a few rounds</text></g>
+<g class="link" style="--from:36"><path d="M256.32 43V58"/><path d="M252.82 53L256.32 58L259.82 53"/></g>
+<rect class="bar is-hollow" x="267.2" y="61" width="39.8" height="14" rx="7" style="--from:39;--len:11"/>
+<g class="link" style="--from:53"><path d="M317.86 59V44"/><path d="M314.36 49L317.86 44L321.36 49"/></g>
+<rect class="bar tone-sky" x="328.7" y="27" width="47.1" height="14" rx="7" style="--from:56;--len:13"/>
+<g class="link" style="--from:79"><path d="M411.98 43V58"/><path d="M408.48 53L411.98 58L415.48 53"/></g>
+<rect class="bar is-hollow" x="422.8" y="61" width="39.8" height="14" rx="7" style="--from:82;--len:11"/>
+<g class="pop check" style="--from:98"><circle cx="480.76" cy="68" r="8"/><path d="M477.15999999999997 68.2l2.6 2.7 4.8-5.4"/></g>
+<text class="pop note-text is-end" x="488" y="90" style="--from:100">all clear</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">One Agent implements while a second read-only Agent reviews across rounds.</p>
+          <p>The implementer edits in its own worktree, and a read-only reviewer checks each round. Issues go back for fixes until no blockers remain or the round limit is reached.</p>
+          <p class="way-fit"><span>Use when</span> you want another Agent to check changes before accepting them.</p>
+        </div>
+      </li>
+      <li class="way" id="way-competition">
+        <h3>Competition</h3>
+        <div class="way-score"><svg class="score score-competition" viewBox="0 0 500 166" role="img" aria-label="Competition: Several Agents write independent versions; checks and a judge rank them so you can adopt one.">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Agent</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Agent</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Agent</text>
+<path class="rule" d="M122 136H492"/><text class="lane" x="108" y="140">Judge</text>
+<g class="pop chord" style="--from:2"><path d="M133.24 34V102"/><circle cx="133.24" cy="34" r="4"/><circle cx="133.24" cy="68" r="4"/><circle cx="133.24" cy="102" r="4"/></g>
+<rect class="bar tone-sky" x="144.1" y="27" width="141.2" height="14" rx="7" style="--from:5;--len:39"/>
+<rect class="bar tone-lilac" x="144.1" y="61" width="184.6" height="14" rx="7" style="--from:5;--len:51"/>
+<rect class="bar tone-pink" x="144.1" y="95" width="112.2" height="14" rx="7" style="--from:5;--len:31"/>
+<g class="pop check" style="--from:48"><circle cx="299.76" cy="34" r="8"/><path d="M296.15999999999997 34.2l2.6 2.7 4.8-5.4"/></g>
+<g class="pop check" style="--from:60"><circle cx="343.2" cy="68" r="8"/><path d="M339.59999999999997 68.2l2.6 2.7 4.8-5.4"/></g>
+<g class="pop check" style="--from:40"><circle cx="270.8" cy="102" r="8"/><path d="M267.2 102.2l2.6 2.7 4.8-5.4"/></g>
+<text class="pop note-text" x="270.8" y="124" style="--from:40">check</text>
+<rect class="bar is-hollow" x="357.7" y="129" width="57.9" height="14" rx="7" style="--from:64;--len:16"/>
+<g class="pop rank is-first" style="--from:86"><circle cx="437.32" cy="34" r="9"/><text x="437.32" y="37.8">1</text></g>
+<g class="pop rank" style="--from:86"><circle cx="437.32" cy="102" r="9"/><text x="437.32" y="105.8">2</text></g>
+<g class="pop rank" style="--from:86"><circle cx="437.32" cy="68" r="9"/><text x="437.32" y="71.8">3</text></g>
+<g class="pop you is-left" style="--from:97"><path class="drop" d="M477.14 18V23"/><path class="gem" d="M477.14 6l6 6-6 6-6-6z"/><text class="note-text" x="467.14" y="16">you adopt</text></g>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">Several Agents write independent versions; checks and a judge rank them so you can adopt one.</p>
+          <p>Each Agent works in its own worktree without touching the others. When all finish, your check command runs on every version and a read-only judge ranks them with reasons. Adopting one merges its changes into your folder uncommitted.</p>
+          <p class="way-fit"><span>Use when</span> the right approach is unclear, or you want to compare implementations.</p>
+        </div>
+      </li>
+      <li class="way" id="way-discussion">
+        <h3>Discussion</h3>
+        <div class="way-score"><svg class="score score-discussion" viewBox="0 0 500 132" role="img" aria-label="Discussion: Agents take turns responding while you pick who speaks next.">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Agent</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Agent</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Agent</text>
+<g class="pop you" style="--from:4"><path class="drop" d="M140.48 18V23"/><path class="gem" d="M140.48 6l6 6-6 6-6-6z"/><text class="note-text" x="150.48" y="16">you pick</text></g>
+<rect class="bar tone-sky" x="147.7" y="27" width="57.9" height="14" rx="7" style="--from:6;--len:16"/>
+<g class="pop you" style="--from:28"><path class="drop" d="M227.36 18V91"/><path class="gem" d="M227.36 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-pink" x="234.6" y="95" width="57.9" height="14" rx="7" style="--from:30;--len:16"/>
+<g class="pop you" style="--from:52"><path class="drop" d="M314.24 18V57"/><path class="gem" d="M314.24 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-lilac" x="321.5" y="61" width="57.9" height="14" rx="7" style="--from:54;--len:16"/>
+<g class="pop you" style="--from:76"><path class="drop" d="M401.12 18V23"/><path class="gem" d="M401.12 6l6 6-6 6-6-6z"/></g>
+<rect class="bar tone-sky" x="408.4" y="27" width="65.2" height="14" rx="7" style="--from:78;--len:18"/>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">Agents take turns responding while you pick who speaks next.</p>
+          <p>Before each turn, you choose the next speaker and can add a note. Every Agent sees what the others said since its last turn.</p>
+          <p class="way-fit"><span>Use when</span> you want to compare ideas before anyone edits code.</p>
+        </div>
+      </li>
+      <li class="way" id="way-turns">
+        <h3>Take turns</h3>
+        <div class="way-score"><svg class="score score-turns" viewBox="0 0 500 98" role="img" aria-label="Take turns: Existing conversations pass a task back and forth in order.">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Conversation A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Conversation B</text>
+<rect class="bar tone-sky" x="133.2" y="27" width="94.1" height="14" rx="7" style="--from:2;--len:26"/>
+<text class="pop note-text" x="133.24" y="22" style="--from:2">implement</text>
+<g class="pop you" style="--from:32"><path class="gem" d="M241.84 6l6 6-6 6-6-6z"/></g>
+<g class="link" style="--from:32"><path d="M241.84 43V58"/><path d="M238.34 53L241.84 58L245.34 53"/></g>
+<rect class="bar tone-lilac" x="256.3" y="61" width="86.9" height="14" rx="7" style="--from:36;--len:24"/>
+<text class="pop note-text" x="256.32" y="56" style="--from:36">review</text>
+<g class="pop you" style="--from:64"><path class="gem" d="M357.68 6l6 6-6 6-6-6z"/></g>
+<g class="link" style="--from:64"><path d="M357.68 59V44"/><path d="M354.18 49L357.68 44L361.18 49"/></g>
+<rect class="bar tone-sky" x="372.2" y="27" width="108.6" height="14" rx="7" style="--from:68;--len:30"/>
+<text class="pop note-text" x="372.16" y="22" style="--from:68">revise</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">Existing conversations pass a task back and forth in order.</p>
+          <p>One conversation implements, another reviews the result, and the first revises, each keeping its own context. Before every step is sent, you can read and edit the prompt.</p>
+          <p class="way-fit"><span>Use when</span> existing threads already hold context and you want step-by-step control.</p>
+        </div>
+      </li>
+      <li class="way" id="way-several">
+        <h3>Ask several</h3>
+        <div class="way-score"><svg class="score score-several" viewBox="0 0 500 132" role="img" aria-label="Ask several: Send the same message to multiple conversations at once.">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Conversation A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Conversation B</text>
+<path class="rule" d="M122 102H492"/><text class="lane" x="108" y="106">Conversation C</text>
+<g class="pop you" style="--from:4"><path class="gem" d="M140.48 6l6 6-6 6-6-6z"/><text class="note-text" x="150.48" y="16">same prompt</text></g>
+<g class="pop chord" style="--from:4"><path d="M140.48 34V102"/><circle cx="140.48" cy="34" r="4"/><circle cx="140.48" cy="68" r="4"/><circle cx="140.48" cy="102" r="4"/></g>
+<rect class="bar tone-sky" x="155.0" y="27" width="115.8" height="14" rx="7" style="--from:8;--len:32"/>
+<rect class="bar tone-lilac" x="155.0" y="61" width="181.0" height="14" rx="7" style="--from:8;--len:50"/>
+<rect class="bar tone-pink" x="155.0" y="95" width="79.6" height="14" rx="7" style="--from:8;--len:22"/>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">Send the same message to multiple conversations at once.</p>
+          <p>Your prompt goes to every conversation you pick, each answering in its own folder with its own context. Replies stay in their threads for side-by-side comparison. No Git repository or code task is required.</p>
+          <p class="way-fit"><span>Use when</span> you want multiple Agents to answer the same question.</p>
+        </div>
+      </li>
+      <li class="way" id="way-comparison">
+        <h3>Comparison</h3>
+        <div class="way-score"><svg class="score score-comparison" viewBox="0 0 500 98" role="img" aria-label="Comparison: Place multiple conversations side by side in columns.">
+<path class="rule" d="M122 34H492"/><text class="lane" x="108" y="38">Conversation A</text>
+<path class="rule" d="M122 68H492"/><text class="lane" x="108" y="72">Conversation B</text>
+<path class="pop guide" d="M140.48 22V80" style="--from:4"/>
+<rect class="bar tone-sky" x="151.3" y="27" width="97.7" height="14" rx="7" style="--from:7;--len:27"/>
+<rect class="bar tone-lilac" x="151.3" y="61" width="133.9" height="14" rx="7" style="--from:7;--len:37"/>
+<path class="pop guide" d="M314.24 22V80" style="--from:52"/>
+<rect class="bar tone-sky" x="325.1" y="27" width="112.2" height="14" rx="7" style="--from:55;--len:31"/>
+<rect class="bar tone-lilac" x="325.1" y="61" width="68.8" height="14" rx="7" style="--from:55;--len:19"/>
+<text class="pop note-text" x="140.48" y="16" style="--from:4">compare</text>
+</svg></div>
+        <div class="way-text">
+          <p class="way-line">Place multiple conversations side by side in columns.</p>
+          <p>Each conversation gets its own column so you can scan prompts and answers across threads.</p>
+          
+        </div>
+      </li>
+    </ol>
+    <ul class="legend" aria-hidden="true">
+      <li><svg viewBox="0 0 34 14"><rect class="bar tone-sky" x="1" y="0" width="32" height="14" rx="7"/></svg>working Agent</li>
+      <li><svg viewBox="0 0 34 14"><rect class="bar is-hollow" x="1" y="0.75" width="32" height="12.5" rx="6.25"/></svg>read-only Agent</li>
+      <li><svg viewBox="0 0 14 14"><path class="gem" d="M7 1l6 6-6 6-6-6z"/></svg>You</li>
+    </ul>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">C</span><span>How it runs</span></p>
+  <h2>Local control, clear boundaries.</h2>
+  <p class="lede">Your accounts, machine, and decisions stay under your control. Synchord connects to the Agents you already run locally.</p>
+</header>
+    <div class="yours-grid">
+      <ul class="points">
+        <li><h3>Vendor programs and logins stay intact</h3><p>Every Agent runs as its vendor's own program (a CLI, or Antigravity's language server) under your own account. Each keeps its login in its own home directory. Synchord does not resell or proxy any models.</p></li>
+        <li><h3>agentd routes every approval</h3><p>The Rust service agentd runs Agent processes, stores conversations, and manages every approval. Your response goes back only to the service and Agent that asked.</p></li>
+        <li><h3>Run on Windows, in WSL 2, or both</h3><p>Choose on first launch whether Agents run directly on Windows or inside WSL 2. Both environments can run at the same time, and each stores its own projects and conversations.</p></li>
+        <li><h3>Explicit failure, never silent swaps</h3><p>Across turns, cancellations, approvals, and recovery, a conversation stays tied to its original workspace, Agent, and transport. If an Agent cannot resume it, Synchord tells you directly instead of silently starting a fresh one.</p></li>
+      </ul>
+      <figure class="stack">
+        <figcaption>Runtime layers</figcaption>
+        <ol>
+          <li class="stack-layer"><strong>Workbench UI</strong><span>React and TypeScript: the window you interact with</span></li>
+          <li class="stack-link"><span>single typed desktop-host contract</span></li>
+          <li class="stack-layer"><strong>Desktop host</strong><span>Electron: native windows, service lifecycle, Windows and WSL path translation</span></li>
+          <li class="stack-link"><span>JSON-RPC over stdio, one connection per service</span></li>
+          <li class="stack-layer is-core"><strong>agentd</strong><span>Rust: Agent processes, conversation records, approvals, Git, worktrees, and terminals; runs on Windows, in WSL, or both</span></li>
+          <li class="stack-link"><span>one adapter per Agent and transport</span></li>
+          <li class="stack-layer"><strong>Vendor Agent program</strong><span>CLI, app-server, or language server, plus its workspace</span></li>
+        </ol>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">D</span><span>More built in</span></p>
+  <h2>History, usage, phone access, and three languages.</h2>
+  
+</header>
+    <div class="more-grid">
+      <ul class="more-list">
+        <li><h3>Each Agent's own history</h3><p>Open and continue conversations that were started outside Synchord.</p></li>
+        <li><h3>Status and usage</h3><p>Inspect each Agent's version, sign-in state, plan allowance (where the vendor reports it), and token usage.</p></li>
+        <li><h3>Phone access</h3><p>No prebuilt Android APK is published; build the Android app from source. It connects to your desktop through a relay deployed to your own Cloudflare account so you can follow threads, handle approvals, and answer questions. Messages between phone and desktop are encrypted with keys the relay never holds.</p></li>
+        <li><h3>Three languages, light and dark</h3><p>Interface available in English, Simplified Chinese, and Japanese, with light and dark modes.</p></li>
+      </ul>
+      <figure class="relay" data-relay data-step="2">
+        <div class="stage relay-stage" role="img" aria-label="A drawing of how the phone connects: your desktop and your phone each connect out to your own relay, which passes sealed messages between them. In it, Claude Code on the desktop asks to run the unit tests, and the phone shows the same request with the choices Deny, Allow once and Allow for session.">
+          <div class="relay-node"><span class="relay-cloud"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.25 18.5z"/></svg></span><p><strong>Your relay</strong><small>on your own Cloudflare account</small></p></div>
+          <span class="wire wire-phone"><i class="packet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg></i></span>
+          <span class="wire wire-desk"><i class="packet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg></i></span>
+          <ul class="relay-notes">
+            <li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M5.5 5 2.5 8l3 3M10.5 5l3 3-3 3"/></svg><span>Both ends connect outbound: no VPN and no open ports.</span></li>
+            <li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg><span>Encrypted with keys the relay never holds. It only forwards messages and stores none.</span></li>
+          </ul>
+          <div class="relay-desk">
+            <div class="window"><div class="cam" style="--cx:360;--cy:233;--cw:720"><div class="cam-world">
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/phone-settings-dark@2x.webp"><img src="assets/shots/phone-settings@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="0" data-view="400,225,640"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/approval-command-dark@2x.webp"><img src="assets/shots/approval-command@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="1" data-view="360,233,720"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/conversation-dark@2x.webp"><img src="assets/shots/conversation@2x.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" data-desk="2" data-view="450,215,800"></picture>
+              <span class="relay-scan" style="left:29.44%;top:36.56%;width:12.29%;height:19.67%"><i></i></span>
+            </div></div></div>
+            <p class="relay-label">Your desktop</p>
+          </div>
+          <div class="relay-phone">
+            <div class="phone"><div class="phone-screen">
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/phone/pair-dark.webp"><img src="assets/phone/pair.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="0"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/phone/list-dark.webp"><img src="assets/phone/list.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="1"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/phone/approval-dark.webp"><img src="assets/phone/approval.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="2"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="assets/phone/done-dark.webp"><img src="assets/phone/done.webp" width="780" height="1600" loading="lazy" decoding="async" alt="" data-phone="3"></picture>
+              <i class="relay-tap tap-scan" style="left:50%;top:35.17%"></i><i class="relay-tap tap-open" style="left:50%;top:20.53%"></i><i class="relay-tap tap-allow" style="left:72%;top:32.13%"></i>
+            </div></div>
+            <p class="relay-label">Your phone</p>
+          </div>
+        </div>
+        <div class="relay-under">
+          <ol class="relay-steps" data-views="400,225,640;360,233,720;360,233,720;450,215,800">
+            <li class="relay-step" data-relay-step="0"><span class="relay-count" aria-hidden="true">1</span><span class="relay-text"><strong>Pair</strong><span>Scan the QR code in Settings &gt; Phone, or enter the pairing code manually. Each code works once and expires in five minutes.</span></span></li>
+            <li class="relay-step" data-relay-step="1"><span class="relay-count" aria-hidden="true">2</span><span class="relay-text"><strong>Forward request</strong><span>Claude Code asks to run tests on your desktop, and the approval request reaches your phone.</span></span></li>
+            <li class="relay-step" data-relay-step="2"><span class="relay-count" aria-hidden="true">3</span><span class="relay-text"><strong>Approve</strong><span>Tap Allow once on your phone.</span></span></li>
+            <li class="relay-step" data-relay-step="3"><span class="relay-count" aria-hidden="true">4</span><span class="relay-text"><strong>Resume</strong><span>The turn continues on your desktop until it finishes.</span></span></li>
+          </ol>
+          <button type="button" class="relay-toggle" data-play="Play" data-pause="Pause" hidden>Pause</button>
+        </div>
+        <figcaption>Both screens are real app views from the same demo conversation; the phone frame, relay node, and animated messages are drawn for this page. The pairing code shown is an example.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="companion" id="companion">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">E</span><span>Desktop companion</span></p>
+  <h2>Check Agent status at a glance.</h2>
+  <p class="lede">A small character on your desktop shows when an Agent is thinking, working, waiting for approval, or finished. You can also handle simple approvals and send short replies directly through her.</p>
+</header>
+    <div class="companion-grid">
+      <div class="stage companion-stage">
+        <div class="chan" data-chan="play" data-state="idle">
+  <div class="chan-says" role="status" hidden><strong></strong><small></small></div>
+  <span class="chan-status" aria-hidden="true"><span class="chan-pill"><span class="chan-glyph">○</span> <span class="chan-word">Idle</span></span><span class="chan-dots"></span></span>
+  <span class="chan-body">
+    <img class="chan-still" src="assets/companion/synchord-still.webp" width="584" height="1000" alt="Synchord-chan" decoding="async">
+    <canvas class="chan-canvas" width="374" height="640" aria-hidden="true"></canvas>
+    <span class="chan-zzz" aria-hidden="true" hidden>Zzz</span>
+  </span>
+</div>
+      </div>
+      <div class="companion-play">
+        <p class="try-label" id="try-label">Switch states to preview her reactions</p>
+        <ul class="moves" aria-labelledby="try-label">
+          <li><button type="button" data-try="idle" aria-pressed="true"><span class="move-name">Idle</span><span class="move-when">Nothing going on</span></button></li>
+          <li><button type="button" data-try="thinking" aria-pressed="false"><span class="move-name">Thinking</span><span class="move-when">An Agent is thinking</span></button></li>
+          <li><button type="button" data-try="working" aria-pressed="false"><span class="move-name">Working</span><span class="move-when">Running commands, editing files</span></button></li>
+          <li><button type="button" data-try="approval" aria-pressed="false"><span class="move-name">Approval</span><span class="move-when">Waiting for your approval</span></button></li>
+          <li><button type="button" data-try="completed" aria-pressed="false"><span class="move-name">Done</span><span class="move-when">A turn finished</span></button></li>
+          <li><button type="button" data-try="error" aria-pressed="false"><span class="move-name">Error</span><span class="move-when">A turn failed</span></button></li>
+          <li class="is-wide"><button type="button" data-try="agent" aria-pressed="false"><span class="move-name">Long task</span><span class="move-when">Focused after ~2 mins; relaxes when done</span></button></li>
+          <li class="is-wide"><button type="button" data-try="doze" aria-pressed="false"><span class="move-name">Dozing</span><span class="move-when">No input for 10 mins (2 mins from midnight to 6:00)</span></button></li>
+        </ul>
+        <ul class="companion-notes">
+          <li>Hover over her to make her wave; double-click to poke her. She behaves the same way on your desktop.</li>
+          <li class="is-quiet">Clips play when your browser supports them; otherwise she appears as a still image, just as in the app.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="cast-title">Available characters</h3>
+    <div class="cast" data-cast>
+      <ul class="cast-thumbs" aria-label="Select a character">
+        <li><button type="button" class="cast-thumb is-own" data-who="synchord" aria-pressed="true" aria-controls="who-synchord">
+          <span class="cast-avatar"><img src="assets/companion/avatars/synchord.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Synchord-chan</span>
+          <span class="cast-thumb-tag">Synchord's own</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="claude" aria-pressed="false" aria-controls="who-claude">
+          <span class="cast-avatar"><img src="assets/companion/avatars/claude.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Claude-chan</span>
+          <span class="cast-thumb-tag">Unofficial fan character</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="gpt" aria-pressed="false" aria-controls="who-gpt">
+          <span class="cast-avatar"><img src="assets/companion/avatars/gpt.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">GPT-chan</span>
+          <span class="cast-thumb-tag">Unofficial fan character</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="gemini" aria-pressed="false" aria-controls="who-gemini">
+          <span class="cast-avatar"><img src="assets/companion/avatars/gemini.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Gemini-chan</span>
+          <span class="cast-thumb-tag">Unofficial fan character</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="grok" aria-pressed="false" aria-controls="who-grok">
+          <span class="cast-avatar"><img src="assets/companion/avatars/grok.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Grok-chan</span>
+          <span class="cast-thumb-tag">Unofficial fan character</span>
+        </button></li>
+        <li><button type="button" class="cast-thumb" data-who="muse" aria-pressed="false" aria-controls="who-muse">
+          <span class="cast-avatar"><img src="assets/companion/avatars/muse.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span>
+          <span class="cast-thumb-name">Muse-chan</span>
+          <span class="cast-thumb-tag">Unofficial fan character</span>
+        </button></li>
+      </ul>
+      <article class="who is-own is-on" id="who-synchord">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/synchord.webp" alt="Synchord-chan · Everyday" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Everyday</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/synchord-agent.webp" alt="Synchord-chan · Focused" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Focused</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Synchord-chan</h4>
+          <p class="who-line">Synchord's own character, bundled with the app.</p>
+          <p class="who-long"><strong>Long task</strong><span>Focused after ~2 mins; relaxes when done</span></p>
+          <p class="who-note">Her clips are bundled with the app; they are the ones playing above.</p>
+        </div>
+      </article>
+      <article class="who" id="who-claude">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/claude.webp" alt="Claude-chan · Everyday" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Everyday</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/claude-agent.webp" alt="Claude-chan · Focused" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Focused</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Claude-chan</h4>
+          <p class="who-line">Unofficial fan character, inspired by Claude.</p>
+          <p class="who-long"><strong>Long task</strong><span>Focused after ~2 mins; relaxes when done</span></p>
+          <p class="who-note">Her clips download only when you select her; this page shows static images.</p>
+        </div>
+      </article>
+      <article class="who" id="who-gpt">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/gpt.webp" alt="GPT-chan · Everyday" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Everyday</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/gpt-agent.webp" alt="GPT-chan · Focused" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Focused</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">GPT-chan</h4>
+          <p class="who-line">Unofficial fan character, inspired by GPT.</p>
+          <p class="who-long"><strong>Long task</strong><span>Focused after ~2 mins; relaxes when done</span></p>
+          <p class="who-note">Her clips download only when you select her; this page shows static images.</p>
+        </div>
+      </article>
+      <article class="who" id="who-gemini">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/gemini.webp" alt="Gemini-chan · Everyday" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Everyday</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/gemini-agent.webp" alt="Gemini-chan · Focused" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Focused</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Gemini-chan</h4>
+          <p class="who-line">Unofficial fan character, inspired by Gemini.</p>
+          <p class="who-long"><strong>Long task</strong><span>Focused after ~2 mins; relaxes when done</span></p>
+          <p class="who-note">Her clips download only when you select her; this page shows static images.</p>
+        </div>
+      </article>
+      <article class="who" id="who-grok">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/grok.webp" alt="Grok-chan · Everyday" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Everyday</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/grok-agent.webp" alt="Grok-chan · Focused" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Focused</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Grok-chan</h4>
+          <p class="who-line">Unofficial fan character, inspired by Grok.</p>
+          <p class="who-long"><strong>Long task</strong><span>Focused after ~2 mins; relaxes when done</span></p>
+          <p class="who-note">Her clips download only when you select her; this page shows static images.</p>
+        </div>
+      </article>
+      <article class="who" id="who-muse">
+        <div class="who-looks">
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/muse.webp" alt="Muse-chan · Everyday" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Everyday</figcaption></figure>
+          <figure class="who-look"><div class="who-art"><img src="assets/companion/art/muse-agent.webp" alt="Muse-chan · Focused" width="500" height="800" loading="lazy" decoding="async"></div><figcaption>Focused</figcaption></figure>
+        </div>
+        <div class="who-text">
+          <h4 class="who-name">Muse-chan</h4>
+          <p class="who-line">Unofficial fan character, inspired by Muse.</p>
+          <p class="who-long"><strong>Long task</strong><span>Focused after ~2 mins; relaxes when done</span></p>
+          <p class="who-note">Her clips download only when you select her; this page shows static images.</p>
+        </div>
+      </article>
+    </div>
+    <p class="notice">Synchord-chan is Synchord's own character and comes with the app. Claude-chan, GPT-chan, Gemini-chan, Grok-chan and Muse-chan are unofficial fan characters inspired by the AI products they are named after; they are not made, approved, or endorsed by Anthropic, OpenAI, Google, SpaceXSI, or Meta, and each is downloaded when you choose her. All six were made with AI image and video tools. Their pictures and clips are not under the MIT license: they may be used only as part of Synchord, and not commercially.</p>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <header class="head">
+  <p class="kicker"><span class="rehearsal" aria-hidden="true">F</span><span>Download and setup</span></p>
+  <h2>Install and run Synchord.</h2>
+  
+</header>
+    <div class="get-grid">
+      <ol class="get-steps">
+        <li><span class="get-count" aria-hidden="true">1</span><h3>Download the Windows installer</h3><p>Get the installer from the repository's Releases page.</p></li>
+        <li><span class="get-count" aria-hidden="true">2</span><h3>Get past SmartScreen</h3><p>The installer is not code-signed, so Windows SmartScreen warns on first run: click <strong>More info</strong>, then <strong>Run anyway</strong>.</p></li>
+        <li><span class="get-count" aria-hidden="true">3</span><h3>Install and sign in to your Agents</h3><p>Install the Agents you want to use and sign in with your own accounts. Synchord detects them automatically.</p></li>
+        <li><span class="get-count" aria-hidden="true">4</span><h3>Choose the runtime environment</h3><p>On first launch, choose whether Agents run directly on Windows or inside WSL 2.</p></li>
+      </ol>
+      <div class="get-side">
+        <div class="actions">
+          <a class="button primary" href="https://github.com/lkq9873/Synchord/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Download from Releases</a>
+          <a class="button" href="https://github.com/lkq9873/Synchord">View source<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        </div>
+        <dl class="get-notes">
+          <div><dt>Permissions</dt><dd>New conversations default to each Agent's own full-access mode, with no approval prompts and no sandbox; you can switch to another permission mode under the message box. The first time an Agent is about to start that way, Synchord asks you to confirm.</dd></div>
+          <div><dt>Linux</dt><dd>The Linux desktop builds from the same source, though it is rarely tested.</dd></div>
+          <div><dt>Android</dt><dd>No prebuilt Android APK is published; build apps/mobile from source with your own signing key.</dd></div>
+          <div><dt>Personal project</dt><dd>Shared as-is as a personal project with no promise of support. Issues are welcome; pull requests may be read without being merged.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="built">
+      <div class="built-text"><h3>Stack and tests</h3><p>An Electron desktop app (React and TypeScript) communicates with agentd, a Rust service. Building and running tests require no Agents installed: the test suite uses fixtures and makes no model calls.</p></div>
+      <blockquote><p>Most of this codebase was written by the coding Agents Synchord runs.</p></blockquote>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-tile"><img src="assets/brand/ribbon.svg" width="34" height="34" alt=""></span>
+        <span class="wordmark">Synchord</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="https://github.com/lkq9873/Synchord">Repository</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/releases">Releases</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/README.md">README</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/docs/ARCHITECTURE.md">Architecture</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/blob/HEAD/docs/DEVELOPMENT.md">Development</a></li>
+        <li><a href="https://github.com/lkq9873/Synchord/issues">Issues</a></li>
+      </ul>
+    </div>
+    <div class="foot-notes">
+      <section><h2>Trademarks</h2><p>Codex and OpenAI are trademarks of OpenAI. Claude and Claude Code are trademarks of Anthropic. Antigravity, Gemini, and Google are trademarks of Google LLC. Grok is a trademark of SpaceX Super Intelligence LLC. Muse and Meta are trademarks of Meta Platforms, Inc. Synchord is an independent project, not affiliated with or endorsed by any of them. Their names and marks appear only to say which Agent a conversation uses; a trademark owner who wants a mark removed can open an issue and it will be removed.</p></section>
+      <section><h2>License</h2><p>The code and documentation are under the MIT license. The companion characters' pictures and clips, and the Agents' names and marks, are not; ASSETS.md explains what they may be used for. <a href="https://github.com/lkq9873/Synchord/blob/HEAD/LICENSE">MIT license</a> · <a href="https://github.com/lkq9873/Synchord/blob/HEAD/ASSETS.md">ASSETS.md</a></p>
+      <h2>About this page</h2><p>It loads nothing from other sites and keeps no analytics. Its screenshots are of the app as it is.</p></section>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="page-data">{"base":"","clips":"assets/companion/clips/","ui":{"agent":"Claude Code","session":"Notes.py search function","idle":"Idle","thinking":"Thinking","tool":"Tool","approval":"Approval needed","completed":"Completed","error":"Error","saysApproval":"Claude Code is waiting for your approval","saysCompleted":"Claude Code is done","saysError":"Claude Code ran into an error","companionTitle":"Synchord companion"},"agents":[{"id":"codex","name":"Codex"},{"id":"claude","name":"Claude Code"},{"id":"antigravity","name":"Antigravity"},{"id":"grok","name":"Grok Build"},{"id":"muse","name":"Muse Code"}]}</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
